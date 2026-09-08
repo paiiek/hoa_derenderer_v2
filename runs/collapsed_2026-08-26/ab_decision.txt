@@ -1,0 +1,1 @@
+winner=A loser=B valA=0.2574205622076988 valB=0.10326172970235348 gpu_for_pit=1

@@ -1,0 +1,2 @@
+09-07 18:44:11 === chain_R driver start (gpu 1, steps 40000) ===
+09-07 18:44:12 TRAIN pit_q4 start (resume from 0) args: --cost pit --n-queries 4

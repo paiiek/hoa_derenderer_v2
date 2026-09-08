@@ -1,0 +1,21 @@
+09-01 12:05:08 === chain B->A start (pid 469150) ===
+09-01 13:28:18 === chain B->A start (pid 686115) ===
+09-02 18:28:50 === chain B->A start (pid 1750760) ===
+09-02 18:29:21 === chain B->A start (pid 1752965) ===
+09-04 12:39:25 B ALL_DONE -> report
+09-04 12:39:28 report ok (runs/ablate_B_report.json)
+09-04 12:39:28 -> seed-1 driver (serial, same GPU; docs/S_seed_prereg.md)
+09-04 12:39:28 === seed_check driver start (gpu 1, steps 40000) ===
+tools/seed_check.sh: line 23: [: 0
+0: integer expression expected
+09-04 12:39:28 TRAIN setA_seed1 already at 0
+0, skip
+09-04 12:39:28 EVAL synth setA_seed1
+09-04 12:39:30 EVAL synth setA_seed1 FAILED
+09-04 12:39:30 EVAL dml val setA_seed1
+09-04 12:39:32 EVAL dml setA_seed1 FAILED
+09-04 12:39:32 DONE setA_seed1
+09-04 12:39:32 === seed_check ALL_DONE ===
+09-04 12:39:32 -> A driver
+09-04 12:39:32 === ablate_A driver start (gpu 1, steps 40000) ===
+09-04 12:39:32 TRAIN a_q8 start (resume from 0) args: --n-queries 8

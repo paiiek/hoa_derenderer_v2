@@ -1,0 +1,66 @@
+running v1 arm: /usr/bin/python3 tools/b4_real_eval.py --joint runs/joint_allcond2/last.pt --side val --n 6 --k 2 3 --seed 7 --classic-spec nbmusic --classic-tracker soft --device cuda:0 --out /home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/v1arm_val_s7_n6.json
+11 scenes usable (paired, calibrated, fit R^2 >= 0.95), side=val
+  mix   1 k=3 ids=[58, 104, 80]  oracle_ref  +2.90  head  +1.78  classic  +4.42  ang h/c  11.3/  3.2
+  mix   2 k=2 ids=[50, 107]  oracle_ref +10.26  head  +8.55  classic +10.11  ang h/c  12.8/  4.8
+  mix   3 k=2 ids=[96, 38]  oracle_ref  +4.24  head  +3.75  classic  +4.52  ang h/c  14.2/  4.7
+  mix   4 k=3 ids=[50, 41, 107]  oracle_ref  +5.34  head  +1.50  classic  +4.63  ang h/c  10.9/  6.2
+  mix   5 k=2 ids=[58, 80]  oracle_ref  +3.75  head  +0.58  classic  +3.78  ang h/c   5.8/  3.7
+  mix   6 k=3 ids=[84, 80, 104]  oracle_ref  +1.91  head  -3.69  classic  -5.39  ang h/c  21.7/ 22.0
+
+| arm | SI-SDR median [95% CI] | SA-SDR |
+|---|---|---|
+| oracle_ref | +3.99 [+2.41, +7.80] | +5.09 |
+| head_blind | +1.64 [-1.56, +6.15] | +3.88 |
+| classic_cond | +4.47 [-0.81, +7.37] | +3.73 |
+
+paired head_blind - oracle_ref: -2.43 dB [-4.72, -0.80]
+paired classic_cond - oracle_ref: -0.06 dB [-4.00, +0.90]
+paired head_blind - classic_cond: -2.09 dB [-3.16, +0.46]
+
+angular error vs the isolated-render reference, both conventions:
+| arm | per-frame Hungarian | one permutation per window |
+|---|---|---|
+| head | 12.1 [8.3, 18.0] | 11.0 [7.1, 13.8] |
+| classic | 4.8 [3.4, 14.1] | 4.4 [3.3, 4.8] |
+(head, unmatched -- what the first pass reported: 79.9 deg)
+paired head - classic, per-frame Hungarian: +6.4 deg [+0.9, +8.8]
+classical arm: mean NaN-filled frames 0.0%
+wrote /home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/v1arm_val_s7_n6.json
+  1 k=3 khat=3 classic=  4.42 model_k= -2.60 blind= -2.60 oracle=  2.90 deg cl/m=  3.2/100.5
+  2 k=2 khat=2 classic= 10.11 model_k= -0.15 blind= -0.15 oracle= 10.26 deg cl/m=  4.8/ 54.9
+  3 k=2 khat=2 classic=  4.52 model_k=  1.92 blind=  1.92 oracle=  4.24 deg cl/m=  4.7/ 95.3
+  4 k=3 khat=3 classic=  4.63 model_k=  0.13 blind=  0.13 oracle=  5.34 deg cl/m=  6.2/ 66.7
+  5 k=2 khat=2 classic=  3.78 model_k=  0.69 blind=  0.69 oracle=  3.75 deg cl/m=  3.7/111.4
+  6 k=3 khat=2 classic= -5.39 model_k= -1.43 blind= -2.08 oracle=  1.91 deg cl/m= 22.0/100.7
+{
+ "ckpt": "runs/setA/last.pt",
+ "step": 250,
+ "side": "val",
+ "n": 6,
+ "v1_json": "/home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/v1arm_val_s7_n6.json",
+ "median": {
+  "classic_cond": 4.471321841080984,
+  "oracle_ref": 3.9913623332977295,
+  "model_k": -0.01107923438151677,
+  "model_blind": -0.01107923438151677,
+  "classic_deg": 4.760690068797059,
+  "model_k_deg": 97.90064042092342,
+  "model_blind_deg": 95.10049542494059
+ },
+ "paired_median_model_k_minus_classic_db": [
+  -3.789049319922924,
+  -8.642096646130085,
+  0.6782743015016117
+ ],
+ "paired_median_model_k_minus_classic_deg": [
+  84.64599471264945,
+  55.31794288736596,
+  102.52639648210571
+ ],
+ "paired_median_model_blind_minus_classic_db": [
+  -3.789049319922924,
+  -8.642096646130085,
+  0.35131417494267225
+ ],
+ "k_acc": 0.8333333333333334
+}

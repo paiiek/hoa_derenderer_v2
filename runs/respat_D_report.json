@@ -1,0 +1,401 @@
+{
+ "n": 40,
+ "k_counts": {
+  "2": 21,
+  "3": 19
+ },
+ "median": {
+  "model_si_identity": {
+   "all": 3.4747157235482593,
+   "k=2": 3.3558771793998488,
+   "k=3": 3.4860124150877816
+  },
+  "model_si_truetraj_identity": {
+   "all": 10.236598803465967,
+   "k=2": 11.694866391700604,
+   "k=3": 8.022650867056576
+  },
+  "truestems_modeltraj_identity": {
+   "all": 4.230590971686146,
+   "k=2": 4.113456771467502,
+   "k=3": 4.604169031548316
+  },
+  "model_si_classictraj_identity": {
+   "all": 5.646025750903429,
+   "k=2": 5.677422291067651,
+   "k=3": 5.106527263899405
+  },
+  "model_si_classictraj_oassoc_identity": {
+   "all": 5.6890951947429755,
+   "k=2": 5.886507809670127,
+   "k=3": 5.106527263899405
+  },
+  "truestems_classictraj_identity": {
+   "all": 8.916981630610259,
+   "k=2": 11.362159418833969,
+   "k=3": 7.681469609212728
+  },
+  "classic_si_identity": {
+   "all": 5.420426855457599,
+   "k=2": 6.74441413325124,
+   "k=3": 4.790553170438497
+  },
+  "beam_si_identity": {
+   "all": 9.70779924249912,
+   "k=2": 10.53527315709304,
+   "k=3": 8.905826659037904
+  },
+  "model_si_swap": {
+   "all": 3.1474273442793512,
+   "k=2": 3.1075819231835338,
+   "k=3": 3.187272765375169
+  },
+  "model_si_truetraj_swap": {
+   "all": 9.62123527732709,
+   "k=2": 11.69482699440978,
+   "k=3": 6.904939032126466
+  },
+  "truestems_modeltraj_swap": {
+   "all": 4.1247216623721865,
+   "k=2": 4.565844056383348,
+   "k=3": 4.107358776166004
+  },
+  "model_si_classictraj_swap": {
+   "all": 4.21094638321585,
+   "k=2": 5.121285309491618,
+   "k=3": 3.1924096173885683
+  },
+  "model_si_classictraj_oassoc_swap": {
+   "all": 4.21094638321585,
+   "k=2": 5.524195453855059,
+   "k=3": 3.6827359424757966
+  },
+  "truestems_classictraj_swap": {
+   "all": 5.238017034033286,
+   "k=2": 6.973633422706049,
+   "k=3": 4.380599614598226
+  },
+  "classic_si_swap": {
+   "all": 3.2361701908974334,
+   "k=2": 3.4909684397441163,
+   "k=3": 2.7664203364073576
+  },
+  "beam_si_swap": {
+   "all": 8.809819880395766,
+   "k=2": 10.535218991254489,
+   "k=3": 6.075316677658227
+  },
+  "model_si_orbit": {
+   "all": 5.394855380314519,
+   "k=2": 5.444644377773164,
+   "k=3": 4.875319195415786
+  },
+  "model_si_truetraj_orbit": {
+   "all": 8.695836661972654,
+   "k=2": 11.952282301332637,
+   "k=3": 7.133048381493259
+  },
+  "truestems_modeltraj_orbit": {
+   "all": 7.634925828539978,
+   "k=2": 8.930928118146904,
+   "k=3": 6.580050337478557
+  },
+  "model_si_classictraj_orbit": {
+   "all": 6.17878252339886,
+   "k=2": 7.356249602550246,
+   "k=3": 6.123194218753639
+  },
+  "model_si_classictraj_oassoc_orbit": {
+   "all": 6.806706730113074,
+   "k=2": 8.31248028145765,
+   "k=3": 6.123194218753639
+  },
+  "truestems_classictraj_orbit": {
+   "all": 13.903106235355786,
+   "k=2": 20.669069671863205,
+   "k=3": 8.73093277423833
+  },
+  "classic_si_orbit": {
+   "all": 5.3662994206284935,
+   "k=2": 5.828615000509039,
+   "k=3": 4.763217743018372
+  },
+  "beam_si_orbit": {
+   "all": 8.408500007092034,
+   "k=2": 10.668674592726944,
+   "k=3": 7.319173912988529
+  }
+ },
+ "paired": {
+  "model_si_truetraj-model_si_identity_all": [
+   6.819342716562804,
+   4.42229132957765,
+   8.351390205716577
+  ],
+  "model_si_truetraj-model_si_identity_k=2": [
+   8.20068365503695,
+   6.930911541999529,
+   9.26060118021298
+  ],
+  "model_si_truetraj-model_si_identity_k=3": [
+   3.963856877375094,
+   3.3498949228881796,
+   6.707773891126081
+  ],
+  "truestems_modeltraj-model_si_identity_all": [
+   0.418760550778839,
+   0.2156960651164428,
+   0.7400287265751468
+  ],
+  "truestems_modeltraj-model_si_identity_k=2": [
+   0.4278770354225556,
+   0.26342120859180085,
+   0.7379846245966695
+  ],
+  "truestems_modeltraj-model_si_identity_k=3": [
+   0.3599354979795768,
+   0.1550530298091708,
+   1.118156616460534
+  ],
+  "model_si_classictraj-model_si_identity_all": [
+   1.3397523576265267,
+   -0.11213376020872945,
+   3.8431018567162956
+  ],
+  "model_si_classictraj-model_si_identity_k=2": [
+   2.321545111667802,
+   -0.21754914224974287,
+   6.5532585895509685
+  ],
+  "model_si_classictraj-model_si_identity_k=3": [
+   0.48442583727088895,
+   -0.4327361768439246,
+   2.785204528718129
+  ],
+  "model_si_classictraj-classic_si_identity_all": [
+   0.01254997645697431,
+   -0.9151382793231476,
+   0.8289964076276464
+  ],
+  "model_si_classictraj-classic_si_identity_k=2": [
+   -0.16343680844926745,
+   -1.8104735376104677,
+   0.6655451336014
+  ],
+  "model_si_classictraj-classic_si_identity_k=3": [
+   0.08083784607955558,
+   -0.7254577938163806,
+   1.145328618347012
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_identity_all": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_identity_k=2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_identity_k=3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_truetraj-beam_si_identity_all": [
+   1.4262513239521342,
+   0.5319015303856958,
+   2.15641714156997
+  ],
+  "model_si_truetraj-beam_si_identity_k=2": [
+   1.8189173337353353,
+   0.5404079030186892,
+   2.1755843976104945
+  ],
+  "model_si_truetraj-beam_si_identity_k=3": [
+   1.0085426943395346,
+   0.10187814375438231,
+   3.499500566459707
+  ],
+  "model_si_truetraj-model_si_swap_all": [
+   6.466466257625759,
+   4.536610910721819,
+   8.055768231574403
+  ],
+  "model_si_truetraj-model_si_swap_k=2": [
+   7.547291421766484,
+   6.4005618313440795,
+   8.685959398831963
+  ],
+  "model_si_truetraj-model_si_swap_k=3": [
+   4.46799879790728,
+   3.1717692138999762,
+   6.5323706839074385
+  ],
+  "truestems_modeltraj-model_si_swap_all": [
+   0.6431412460099346,
+   0.3992792779145544,
+   0.967732331733402
+  ],
+  "truestems_modeltraj-model_si_swap_k=2": [
+   0.4697193963155417,
+   0.33524077563633803,
+   0.755081833972346
+  ],
+  "truestems_modeltraj-model_si_swap_k=3": [
+   1.0419568768021468,
+   0.3490972476026295,
+   1.439927729723124
+  ],
+  "model_si_classictraj-model_si_swap_all": [
+   0.7839954580657187,
+   -0.532345713864307,
+   2.465378616682762
+  ],
+  "model_si_classictraj-model_si_swap_k=2": [
+   1.017689254180941,
+   -2.049871932358312,
+   5.314095831707393
+  ],
+  "model_si_classictraj-model_si_swap_k=3": [
+   0.5503016619504963,
+   -0.7379030433921553,
+   2.5404492675313426
+  ],
+  "model_si_classictraj-classic_si_swap_all": [
+   0.6589968074475391,
+   0.19767689897432983,
+   1.1631538600327807
+  ],
+  "model_si_classictraj-classic_si_swap_k=2": [
+   0.5692538301482326,
+   0.19797164918903176,
+   2.0332270141109428
+  ],
+  "model_si_classictraj-classic_si_swap_k=3": [
+   0.8980360937633959,
+   0.06280605811131755,
+   1.1814243773039732
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_swap_all": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_swap_k=2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_swap_k=3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_truetraj-beam_si_swap_all": [
+   1.3489176729358556,
+   0.6234060677266404,
+   2.1564276091168693
+  ],
+  "model_si_truetraj-beam_si_swap_k=2": [
+   1.8189056142543691,
+   0.5404013149413087,
+   2.17559130996208
+  ],
+  "model_si_truetraj-beam_si_swap_k=3": [
+   1.2454910902007157,
+   0.23037311762320467,
+   3.4997170822610926
+  ],
+  "model_si_truetraj-model_si_orbit_all": [
+   3.4364854139766767,
+   2.6084844272650307,
+   5.375998853267793
+  ],
+  "model_si_truetraj-model_si_orbit_k=2": [
+   4.886539733073221,
+   2.102831724955462,
+   7.866638651046987
+  ],
+  "model_si_truetraj-model_si_orbit_k=3": [
+   2.8858073711973367,
+   2.1615569618996737,
+   3.623893709132137
+  ],
+  "truestems_modeltraj-model_si_orbit_all": [
+   1.465568647986721,
+   0.6252573495063771,
+   1.9983642589882802
+  ],
+  "truestems_modeltraj-model_si_orbit_k=2": [
+   1.1449059940874786,
+   0.4430436582737789,
+   3.513395812442454
+  ],
+  "truestems_modeltraj-model_si_orbit_k=3": [
+   1.5503474324603106,
+   0.6153775609111598,
+   2.039761437619772
+  ],
+  "model_si_classictraj-model_si_orbit_all": [
+   0.6947321544936265,
+   -0.2432898580310887,
+   2.143620147320851
+  ],
+  "model_si_classictraj-model_si_orbit_k=2": [
+   1.417632416387196,
+   -0.4147491932597749,
+   4.578297867629764
+  ],
+  "model_si_classictraj-model_si_orbit_k=3": [
+   0.3106798251121652,
+   -1.2863903431880737,
+   2.3352783678711333
+  ],
+  "model_si_classictraj-classic_si_orbit_all": [
+   0.7888115184172539,
+   -0.1385107033442694,
+   1.7238788628084358
+  ],
+  "model_si_classictraj-classic_si_orbit_k=2": [
+   0.5703460911622225,
+   -0.5963877660627759,
+   1.8893726469893632
+  ],
+  "model_si_classictraj-classic_si_orbit_k=3": [
+   0.9315394052802537,
+   -0.4726840634422249,
+   1.794988310320634
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_orbit_all": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_orbit_k=2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_classictraj_oassoc-model_si_classictraj_orbit_k=3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_si_truetraj-beam_si_orbit_all": [
+   1.2785559249916223,
+   0.6324679118521765,
+   2.246231280736559
+  ],
+  "model_si_truetraj-beam_si_orbit_k=2": [
+   1.9041872353673917,
+   0.5498825259533202,
+   2.2515585071605404
+  ],
+  "model_si_truetraj-beam_si_orbit_k=3": [
+   0.9712109083768237,
+   0.3371040439095081,
+   3.6417582865160547
+  ]
+ }
+}

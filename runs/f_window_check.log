@@ -1,0 +1,34 @@
+  dialogue1      control   windows   61 returned   61 (1.0) align min/p10/med 0.4767/0.6817/0.7577
+  dialogue2      control   windows   30 returned   30 (1.0) align min/p10/med 0.5035/0.6832/0.7478
+  dialogue3      control   windows    8 returned    8 (1.0) align min/p10/med 0.5322/0.6377/0.7292
+  expedition1    PRE        windows   40 returned   40 (1.0) align min/p10/med 0.6322/0.6527/0.7177 | SEAM windows 7 returned 7 align min/med 0.4197/0.5521 locked pre/post 4/3
+  expedition2    PRE        windows   82 returned   81 (0.988) align min/p10/med 0.3459/0.5248/0.741 | SEAM windows 7 returned 7 align min/med 0.6241/0.7327 locked pre/post 2/2
+  expedition3    PRE        windows   82 returned   81 (0.988) align min/p10/med 0.3386/0.5267/0.7456 | SEAM windows 7 returned 7 align min/med 0.62/0.7352 locked pre/post 4/2
+  expedition4    PRE        windows   41 returned   40 (0.976) align min/p10/med 0.4156/0.4772/0.8163 | SEAM windows 7 returned 7 align min/med 0.3724/0.6901 locked pre/post 0/6
+  expedition5    PRE        windows   18 returned   17 (0.944) align min/p10/med 0.4981/0.6317/0.7643 | SEAM windows 6 returned 2 align min/med 0.362/0.5729 locked pre/post 0/2
+  expedition6    PRE        windows    2 returned    2 (1.0) align min/p10/med 0.7981/0.7981/0.7981 | SEAM windows 7 returned 7 align min/med 0.6912/0.7981 locked pre/post 0/7
+  expedition7    PRE        windows   51 returned   51 (1.0) align min/p10/med 0.7075/0.718/0.7605 | SEAM windows 7 returned 7 align min/med 0.391/0.5625 locked pre/post 4/3
+  expedition8    PRE        windows   51 returned   51 (1.0) align min/p10/med 0.7081/0.7216/0.7587 | SEAM windows 7 returned 7 align min/med 0.392/0.5657 locked pre/post 3/4
+  expedition9    PRE        windows   16 returned   16 (1.0) align min/p10/med 0.587/0.6141/0.8051 | SEAM windows 7 returned 7 align min/med 0.4715/0.5766 locked pre/post 6/1
+  expedition10   PRE        windows   20 returned   20 (1.0) align min/p10/med 0.6108/0.6229/0.7965 | SEAM windows 7 returned 7 align min/med 0.418/0.54 locked pre/post 6/1
+  dialogue45     ORIGINAL   windows   33 returned   33 (1.0) align min/p10/med 0.6541/0.692/0.7625
+  dialogue46     PRE hoa +  windows   32 returned   32 (1.0) align min/p10/med 0.3844/0.5728/0.7468
+  dialogue47     PRE hoa +  windows   34 returned   34 (1.0) align min/p10/med 0.419/0.4986/0.7831
+  dialogue48     PRE        windows    4 returned    3 (0.75) align min/p10/med 0.5886/0.634/0.8156
+  dialogue65     ORIGINAL   windows   70 returned   69 (0.986) align min/p10/med 0.3371/0.5251/0.7514
+  dialogue66     ORIGINAL   windows   64 returned   63 (0.984) align min/p10/med 0.3141/0.5578/0.7464
+  dialogue67     ORIGINAL   windows   67 returned   67 (1.0) align min/p10/med 0.5227/0.7051/0.7617
+  dialogue68     ORIGINAL   windows   32 returned   32 (1.0) align min/p10/med 0.5678/0.7087/0.7448
+  dialogue69     ORIGINAL   windows   10 returned    9 (0.9) align min/p10/med 0.3838/0.4297/0.7838
+  dialogue70     ORIGINAL   windows   56 returned   56 (1.0) align min/p10/med 0.5944/0.6514/0.768
+  dialogue71     ORIGINAL   windows   26 returned   25 (0.962) align min/p10/med 0.504/0.5392/0.8084
+  dialogue72     ORIGINAL   windows   26 returned   26 (1.0) align min/p10/med 0.3241/0.466/0.7503
+  dialogue73     ORIGINAL   windows   17 returned   17 (1.0) align min/p10/med 0.3665/0.7047/0.766
+  dialogue74     ORIGINAL   windows   17 returned   16 (0.941) align min/p10/med 0.6189/0.645/0.7421
+  dialogue75     ORIGINAL   windows   48 returned   47 (0.979) align min/p10/med 0.7157/0.7235/0.7586
+  dialogue76     ORIGINAL   windows   70 returned   69 (0.986) align min/p10/med 0.7182/0.7359/0.7565
+  dialogue77     ORIGINAL   windows   65 returned   65 (1.0) align min/p10/med 0.5676/0.7171/0.754
+  dialogue78     ORIGINAL   windows   55 returned   54 (0.982) align min/p10/med 0.7292/0.7403/0.7545
+
+recovered: 1116/1129 windows returned; controls: 99/99
+wrote /home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/f_window_check.json

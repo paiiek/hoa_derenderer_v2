@@ -1,0 +1,9 @@
+# B ablations vs setA@38000 (DML val n=80, synth n=200)
+
+| run | change | step | DML val model_blind median | paired Δ vs setA (median [95% CI]) | verdict | k_acc (k=3 acc / over-count) | strict Δ | synth model_k (Δ) | angle model_blind° (Δ) |
+|---|---|---|---|---|---|---|---|---|---|
+| setA | baseline | 38000 | 13.04 | — | — | 0.66 (0.53 / 14/43) | — | 8.30 | 20.2 |
+| abl_noang | w_ang 0 (no direction loss) | 40000 | 8.60 | -2.04 [-3.27, -1.21] | **differs** | 0.45 (0.26 / 28/43) | -2.42 [-3.25, -1.12] | 5.72 (-2.58) | 86.7 (+64.93 [+57.01, +72.18]) |
+| abl_q4 | 4 queries (= kmax) | 39000 | 11.63 | -0.82 [-1.32, +0.02] | **indistinguishable** | 0.55 (0.37 / 19/43) | -0.82 [-1.39, -0.21] | 8.65 (+0.34) | 20.7 (+0.09 [-0.86, +0.72]) |
+| abl_l2 | 2 GridNet blocks (cfg A2) | 37000 | 8.12 | -1.87 [-2.97, -0.93] | **differs** | 0.53 (0.40 / 16/43) | -2.22 [-3.41, -1.03] | 6.72 (-1.58) | 20.9 (+0.44 [+0.14, +1.19]) |
+| abl_half | 18 000 scenes (half) | 40000 | 12.74 | -0.26 [-0.82, +0.00] | **indistinguishable** | 0.54 (0.44 / 19/43) | -0.38 [-0.88, +0.00] | 8.73 (+0.42) | 18.5 (-1.13 [-1.99, +0.21]) |

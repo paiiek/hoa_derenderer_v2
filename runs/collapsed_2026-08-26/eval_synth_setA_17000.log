@@ -1,0 +1,123 @@
+  0 k=2 khat=0 mixW= -0.51 oracle=  4.69 classic=  3.87 model_k= -0.32 blind=  -inf deg cl/m=  7.4/ 21.4
+  1 k=3 khat=6 mixW= -5.99 oracle=  4.55 classic= -0.39 model_k= -4.77 blind= -4.77 deg cl/m= 28.8/ 70.0
+  2 k=4 khat=6 mixW= -6.95 oracle=  2.27 classic= -1.87 model_k= -6.18 blind= -6.18 deg cl/m= 16.0/ 71.1
+  3 k=2 khat=0 mixW= -0.34 oracle= 13.13 classic= 13.10 model_k= -0.28 blind=  -inf deg cl/m=  2.6/ 57.4
+  4 k=3 khat=0 mixW= -4.08 oracle= -0.24 classic= -1.79 model_k= -3.91 blind=  -inf deg cl/m= 22.3/ 20.3
+  5 k=1 khat=0 mixW=307.37 oracle= 82.85 classic= 44.50 model_k= 23.38 blind=  -inf deg cl/m=  3.1/ 10.4
+  6 k=4 khat=6 mixW= -5.45 oracle=  6.18 classic=  4.95 model_k= -5.25 blind= -5.25 deg cl/m=  4.8/ 81.4
+  7 k=1 khat=0 mixW= 11.74 oracle= 14.72 classic= 14.63 model_k= 14.47 blind=  -inf deg cl/m=  2.6/ 11.5
+  8 k=2 khat=0 mixW= -9.33 oracle= -0.35 classic= -5.88 model_k= -8.60 blind=  -inf deg cl/m= 29.2/ 43.0
+  9 k=4 khat=6 mixW= -7.18 oracle= -0.24 classic= -3.50 model_k= -6.29 blind= -6.29 deg cl/m= 42.1/ 66.7
+ 10 k=2 khat=0 mixW= -0.08 oracle=  2.52 classic=  1.88 model_k=  0.02 blind=  -inf deg cl/m=  4.2/ 18.4
+ 11 k=1 khat=0 mixW= -1.71 oracle=  3.07 classic=  0.61 model_k=  2.58 blind=  -inf deg cl/m= 35.8/  8.6
+ 12 k=3 khat=0 mixW= -3.50 oracle= 11.96 classic=  4.00 model_k= -3.43 blind=  -inf deg cl/m= 40.0/ 65.8
+ 13 k=4 khat=6 mixW= -9.24 oracle= -0.85 classic= -5.82 model_k= -8.02 blind= -8.02 deg cl/m= 24.1/ 74.4
+ 14 k=3 khat=0 mixW= -3.79 oracle=  9.09 classic=  8.94 model_k= -3.77 blind=  -inf deg cl/m=  3.8/ 46.8
+ 15 k=3 khat=0 mixW= -4.85 oracle=  4.42 classic=  4.50 model_k= -4.59 blind=  -inf deg cl/m=  4.6/ 56.2
+ 16 k=4 khat=6 mixW= -5.36 oracle=  6.88 classic=  2.76 model_k= -5.16 blind= -5.16 deg cl/m= 25.5/ 67.0
+ 17 k=1 khat=0 mixW= 12.89 oracle= 20.21 classic= 20.11 model_k= 16.90 blind=  -inf deg cl/m=  3.4/  9.6
+ 18 k=4 khat=0 mixW= -4.85 oracle=  1.43 classic=  1.43 model_k= -4.94 blind=  -inf deg cl/m=  7.5/ 49.6
+ 19 k=1 khat=0 mixW=  7.30 oracle= 15.10 classic= 13.56 model_k= 13.18 blind=  -inf deg cl/m=  8.2/  5.1
+ 20 k=3 khat=0 mixW= -3.45 oracle=  7.42 classic=  0.16 model_k= -3.61 blind=  -inf deg cl/m= 10.6/ 40.2
+ 21 k=2 khat=6 mixW= -4.45 oracle=  5.37 classic=  5.19 model_k= -2.91 blind= -2.91 deg cl/m=  4.2/ 52.7
+ 22 k=1 khat=0 mixW= 29.17 oracle= 26.53 classic= 26.54 model_k= 20.57 blind=  -inf deg cl/m=  2.8/ 16.2
+ 23 k=2 khat=0 mixW= -1.56 oracle=  4.53 classic= -0.40 model_k= -1.12 blind=  -inf deg cl/m= 10.9/ 27.1
+ 24 k=4 khat=0 mixW=-10.35 oracle= -1.74 classic= -5.79 model_k= -6.85 blind=  -inf deg cl/m= 26.6/ 44.9
+ 25 k=1 khat=0 mixW= -0.31 oracle=  5.03 classic= -0.31 model_k=  6.13 blind=  -inf deg cl/m=  4.7/  9.8
+ 26 k=3 khat=6 mixW= -7.03 oracle=  3.61 classic=  3.32 model_k= -5.39 blind= -5.39 deg cl/m=  5.2/ 63.6
+ 27 k=4 khat=6 mixW= -8.03 oracle=  2.17 classic= -2.19 model_k= -7.04 blind= -7.04 deg cl/m= 26.2/ 96.3
+ 28 k=4 khat=6 mixW= -6.63 oracle=  4.73 classic= -4.22 model_k= -5.81 blind= -5.81 deg cl/m= 30.9/ 91.4
+ 29 k=4 khat=6 mixW= -5.23 oracle=  4.31 classic=  3.93 model_k= -5.09 blind= -5.09 deg cl/m=  3.8/ 80.4
+ 30 k=2 khat=0 mixW= -2.59 oracle=  7.34 classic=  3.95 model_k= -0.60 blind=  -inf deg cl/m= 22.9/ 45.8
+ 31 k=2 khat=0 mixW= -0.67 oracle= 11.50 classic= 11.24 model_k= -0.24 blind=  -inf deg cl/m=  3.4/ 37.0
+ 32 k=4 khat=6 mixW= -5.62 oracle=  3.67 classic=  3.58 model_k= -5.34 blind= -5.34 deg cl/m=  5.9/ 38.6
+ 33 k=3 khat=0 mixW= -6.25 oracle=  2.10 classic= -3.74 model_k= -5.35 blind=  -inf deg cl/m= 44.3/ 64.2
+ 34 k=2 khat=0 mixW= -3.29 oracle=  2.68 classic=  0.70 model_k= -2.33 blind=  -inf deg cl/m=  6.4/ 24.8
+ 35 k=2 khat=0 mixW= -2.17 oracle=  3.07 classic=  1.20 model_k= -1.26 blind=  -inf deg cl/m= 10.6/ 25.2
+ 36 k=3 khat=0 mixW= -4.81 oracle=  4.33 classic=  2.07 model_k= -4.25 blind=  -inf deg cl/m= 11.2/ 39.0
+ 37 k=1 khat=0 mixW=  2.46 oracle=  8.03 classic=  7.79 model_k=  9.09 blind=  -inf deg cl/m=  3.4/  8.7
+ 38 k=2 khat=0 mixW= -1.76 oracle=  9.38 classic=  9.37 model_k= -1.08 blind=  -inf deg cl/m=  3.2/ 80.1
+ 39 k=1 khat=0 mixW=310.58 oracle= 60.36 classic= 47.90 model_k= 25.68 blind=  -inf deg cl/m=  2.7/  6.8
+ 40 k=3 khat=0 mixW= -4.78 oracle=  8.19 classic=  7.80 model_k= -3.79 blind=  -inf deg cl/m=  3.6/ 71.9
+ 41 k=1 khat=0 mixW=  6.94 oracle= 12.23 classic= 12.12 model_k= 10.72 blind=  -inf deg cl/m=  2.9/  8.4
+ 42 k=1 khat=0 mixW=  5.51 oracle= 10.29 classic= 10.25 model_k= 10.57 blind=  -inf deg cl/m=  3.0/ 12.2
+ 43 k=3 khat=6 mixW= -4.37 oracle= 10.13 classic=  9.84 model_k= -3.81 blind= -3.81 deg cl/m=  3.6/ 64.5
+ 44 k=3 khat=6 mixW= -9.07 oracle= -0.24 classic= -7.05 model_k= -7.25 blind= -7.25 deg cl/m= 50.4/ 84.3
+ 45 k=1 khat=0 mixW= 13.34 oracle= 16.67 classic= 16.65 model_k= 16.09 blind=  -inf deg cl/m=  3.0/  5.9
+ 46 k=1 khat=0 mixW= -8.73 oracle=  2.64 classic=  2.73 model_k=  1.56 blind=  -inf deg cl/m=  3.0/ 12.3
+ 47 k=4 khat=6 mixW= -5.96 oracle=  5.58 classic=  4.97 model_k= -5.70 blind= -5.70 deg cl/m=  4.3/ 80.6
+ 48 k=3 khat=0 mixW= -3.25 oracle=  8.53 classic=  8.63 model_k= -3.21 blind=  -inf deg cl/m=  2.9/ 63.4
+ 49 k=2 khat=0 mixW= -0.28 oracle= 11.20 classic=  9.79 model_k= -0.20 blind=  -inf deg cl/m=  3.7/ 30.9
+ 50 k=3 khat=0 mixW= -8.26 oracle=  1.73 classic=-11.22 model_k= -6.53 blind=  -inf deg cl/m= 46.2/ 84.0
+ 51 k=2 khat=0 mixW= -0.30 oracle=  8.62 classic=  8.29 model_k= -0.14 blind=  -inf deg cl/m=  3.4/ 27.6
+ 52 k=4 khat=6 mixW= -5.89 oracle=  9.23 classic=  6.84 model_k= -5.67 blind= -5.67 deg cl/m= 13.1/ 58.2
+ 53 k=1 khat=0 mixW=  0.71 oracle=  4.17 classic=  3.85 model_k=  5.80 blind=  -inf deg cl/m=  4.2/ 14.6
+ 54 k=3 khat=0 mixW= -6.86 oracle=  0.59 classic= -0.46 model_k= -5.63 blind=  -inf deg cl/m= 13.5/ 37.5
+ 55 k=1 khat=0 mixW=  1.43 oracle=  6.01 classic=  5.75 model_k=  4.80 blind=  -inf deg cl/m=  4.3/ 10.3
+ 56 k=1 khat=0 mixW= 11.06 oracle= 16.34 classic= 16.24 model_k= 14.86 blind=  -inf deg cl/m=  2.2/  6.1
+ 57 k=4 khat=6 mixW= -6.82 oracle=  3.27 classic= -0.60 model_k= -5.93 blind= -5.93 deg cl/m= 12.1/ 59.9
+ 58 k=1 khat=0 mixW= 12.02 oracle= 16.98 classic= 16.98 model_k= 15.70 blind=  -inf deg cl/m=  2.2/  4.8
+ 59 k=1 khat=0 mixW=  0.61 oracle=  5.52 classic=  5.67 model_k=  3.98 blind=  -inf deg cl/m=  4.4/ 18.3
+{
+ "ckpt": "runs/setA/best.pt",
+ "step": 17000,
+ "n": 60,
+ "median": {
+  "mixW": -3.4735423175093914,
+  "beam_oracle": 5.445153956707962,
+  "beam_classic": 3.938237871696418,
+  "model_k": -3.0612850289448987,
+  "model_blind": -5.665472356624735,
+  "classic_deg": 4.735844176832501,
+  "model_k_deg": 39.621704618861614,
+  "model_blind_deg": 180.0
+ },
+ "by_k": {
+  "1": {
+   "mixW": 7.120719114224326,
+   "beam_oracle": 13.478157717419242,
+   "beam_classic": 12.840094676360035,
+   "model_k": 11.95302918892316,
+   "model_blind": null,
+   "classic_deg": 3.0829132084756794,
+   "model_k_deg": 9.658445236523047,
+   "model_blind_deg": 180.0
+  },
+  "2": {
+   "mixW": -1.5646225637796314,
+   "beam_oracle": 5.372753800115514,
+   "beam_classic": 3.9500715257877252,
+   "model_k": -0.6023301357468231,
+   "model_blind": -2.9130700839957413,
+   "classic_deg": 4.229663668744516,
+   "model_k_deg": 30.905582913182194,
+   "model_blind_deg": 180.0
+  },
+  "3": {
+   "mixW": -4.812885231416213,
+   "beam_oracle": 4.417285669626765,
+   "beam_classic": 2.0690334746814187,
+   "model_k": -4.250952089075475,
+   "model_blind": -5.078398642552459,
+   "classic_deg": 11.210927150532482,
+   "model_k_deg": 63.55541144515272,
+   "model_blind_deg": 180.0
+  },
+  "4": {
+   "mixW": -6.292018167358515,
+   "beam_oracle": 3.4693011126456375,
+   "beam_classic": 0.4146922698566442,
+   "model_k": -5.75470097044651,
+   "model_blind": -5.75470097044651,
+   "classic_deg": 14.572896863502896,
+   "model_k_deg": 69.07030906268275,
+   "model_blind_deg": 77.4009988302869
+  }
+ },
+ "k_acc": 0.0,
+ "paired_model_k_minus_classic_mean": [
+  -5.207995638622716,
+  -6.6719621272310246,
+  -3.850458604213783
+ ]
+}

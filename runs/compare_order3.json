@@ -1,0 +1,58 @@
+{
+ "inputs": {
+  "order5": "/home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/v1arm_val_s0_n80.json",
+  "order3": "/home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/v1arm_val_s0_n80_order3.json",
+  "model": "/home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/final_dml_A.json"
+ },
+ "n": 80,
+ "n_boot": 2000,
+ "join": {
+  "max_classic_cond_drift_db": 0.0
+ },
+ "median": {
+  "classic_order5_db": 4.405758380889893,
+  "classic_order3_db": 2.594108710686366,
+  "model_blind_db": 13.04140567779541,
+  "model_k_db": 13.333876341581345,
+  "classic_order5_deg": 5.035033523919012,
+  "classic_order3_deg": 4.6435560596326475,
+  "model_blind_deg": 20.17958552893804
+ },
+ "paired": {
+  "classic_order3_minus_order5_db": {
+   "median": -1.180405855178833,
+   "lo": -1.7875908215840655,
+   "hi": -0.7498343586921692
+  },
+  "model_blind_minus_classic_order3_db": {
+   "median": 10.84327239356935,
+   "lo": 9.541203022003174,
+   "hi": 13.074845686554909
+  },
+  "model_blind_minus_classic_order5_db": {
+   "median": 9.515107830365498,
+   "lo": 8.432337403297424,
+   "hi": 12.045352707306543
+  },
+  "model_k_minus_classic_order3_db": {
+   "median": 10.84327239356935,
+   "lo": 9.468765775362652,
+   "hi": 12.98124572634697
+  },
+  "classic_order3_minus_order5_deg": {
+   "median": -0.5334547934718887,
+   "lo": -0.6436872542118983,
+   "hi": -0.11924990339285316
+  },
+  "model_blind_minus_classic_order3_deg": {
+   "median": 12.773141357130491,
+   "lo": 11.080686537895133,
+   "hi": 14.396419088059798
+  }
+ },
+ "wins": {
+  "model_blind_gt_classic_order3": 78,
+  "model_blind_gt_classic_order5": 75,
+  "classic_order3_gt_order5": 17
+ }
+}

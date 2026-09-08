@@ -1,0 +1,40 @@
+  expedition1    PRE                        lag   -1024 corr 0.9398 span [0.032, 87.032] coherent 86/87 excl 3 OK
+  expedition2    PRE                        lag   -1024 corr 0.9957 span [0.032, 172.032] coherent 171/174 excl 3 OK
+  expedition3    PRE                        lag   -1024 corr 0.9962 span [0.032, 172.032] coherent 171/174 excl 3 OK
+  expedition4    PRE                        lag   -1024 corr 0.9999 span [0.032, 93.032] coherent 80/93 excl 4 OK
+  expedition5    PRE                        lag   -1024 corr 1.0000 span [0.032, 43.032] coherent 41/43 excl 3 OK
+  expedition6    PRE                        lag   -1024 corr 0.9775 span [1.032, 130.032] coherent 39/174 excl 8 OK
+  expedition7    PRE                        lag   -1024 corr 0.9977 span [0.032, 108.032] coherent 108/108 excl 3 OK
+  expedition8    PRE                        lag   -1024 corr 0.9979 span [0.032, 108.032] coherent 108/108 excl 3 OK
+  expedition9    PRE                        lag   -1024 corr 1.0000 span [0.032, 46.032] coherent 42/46 excl 5 OK
+  expedition10   PRE                        lag   -1024 corr 1.0000 span [0.032, 46.032] coherent 45/46 excl 3 OK
+  dialogue45     ORIGINAL                   lag  -12288 corr 1.0000 span [0.256, 69.256] coherent 69/313 excl 2 OK
+  dialogue46     PRE hoa + ORIGINAL dry     lag  -12288 corr 0.9998 span [0.256, 70.256] coherent 70/313 excl 3 OK
+  dialogue47     PRE hoa + ORIGINAL dry     lag  -12288 corr 1.0000 span [0.256, 71.256] coherent 71/313 excl 2 OK
+  dialogue48     PRE                        lag  -12288 corr 0.7494 span [0.256, 20.256] coherent 13/20 excl 3 corr 0.749 < 0.9
+  dialogue65     ORIGINAL                   lag  -10240 corr 0.9994 span [0.213, 145.213] coherent 145/313 excl 2 OK
+  dialogue66     ORIGINAL                   lag  -10240 corr 1.0000 span [4.213, 137.213] coherent 133/313 excl 2 OK
+  dialogue67     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 137.213] coherent 137/313 excl 2 OK
+  dialogue68     ORIGINAL                   lag  -10245 corr 0.9876 span [0.213, 68.213] coherent 68/313 excl 2 OK
+  dialogue69     ORIGINAL                   lag  -10240 corr 0.9996 span [0.213, 115.213] coherent 46/313 excl 7 OK
+  dialogue70     ORIGINAL                   lag  -10240 corr 0.9998 span [0.213, 115.213] coherent 115/313 excl 2 OK
+  dialogue71     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 55.213] coherent 55/313 excl 2 OK
+  dialogue72     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 55.213] coherent 55/313 excl 2 OK
+  dialogue73     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 38.213] coherent 38/313 excl 2 OK
+  dialogue74     ORIGINAL                   lag  -10240 corr 0.9999 span [0.213, 38.213] coherent 38/313 excl 2 OK
+  dialogue75     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 100.213] coherent 100/313 excl 2 OK
+  dialogue76     ORIGINAL                   lag -208861 corr 0.9968 span [4.351, 147.351] coherent 143/309 excl 2 OK
+  dialogue77     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 133.213] coherent 133/313 excl 2 OK
+  dialogue78     ORIGINAL                   lag  -10240 corr 0.9998 span [0.213, 133.213] coherent 118/313 excl 3 OK
+
+kept 27  rejected 1  usable 40.4 min  -> /home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/data/splits/dml_pairs_recovered.json
+  REJECT dialogue48: corr 0.749 < 0.9
+maxrss 537876 KB, 106.06 s
+  dialogue73     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 38.213] coherent 38/313 excl 2 OK
+  dialogue74     ORIGINAL                   lag  -10240 corr 0.9999 span [0.213, 38.213] coherent 38/313 excl 2 OK
+  dialogue75     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 100.213] coherent 100/313 excl 2 OK
+  dialogue76     ORIGINAL                   lag -208861 corr 0.9968 span [4.351, 147.351] coherent 143/309 excl 2 OK
+  dialogue77     ORIGINAL                   lag  -10240 corr 1.0000 span [0.213, 133.213] coherent 133/313 excl 2 OK
+  dialogue78     ORIGINAL                   lag  -10240 corr 0.9999 span [0.213, 133.213] coherent 118/313 excl 3 OK
+
+kept 28  rejected 0  usable 40.7 min  -> /home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/data/splits/dml_pairs_recovered.json

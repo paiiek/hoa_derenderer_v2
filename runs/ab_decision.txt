@@ -1,0 +1,1 @@
+winner=A loser=B valA=n/a valB=n/a gpu_for_pit=1 (A/B stage retired after collapse fix)

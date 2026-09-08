@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rendered corpus, dry stems and checkpoints are never committed.
+data/
+render/out/
+*.pt
+*.pth
+*.wav
+*.flac
+*.npy
+*.npz
+
+# LaTeX build products
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.out
+.omc/

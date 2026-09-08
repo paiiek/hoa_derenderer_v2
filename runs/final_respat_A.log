@@ -1,0 +1,56 @@
+  0 k=3 model_identity=  4.13 model_si_identity=  3.44 beam_si_identity=  9.49 model_swap=  2.58 model_si_swap=  2.47 beam_si_swap=  8.24 model_orbit=  4.55 model_si_orbit=  4.47 beam_si_orbit=  9.13
+  1 k=2 model_identity=  4.91 model_si_identity=  6.42 beam_si_identity= 13.29 model_swap=  4.27 model_si_swap=  4.83 beam_si_swap= 13.29 model_orbit=  5.16 model_si_orbit=  7.42 beam_si_orbit= 13.42
+  2 k=2 model_identity=  3.31 model_si_identity=  2.72 beam_si_identity=  7.52 model_swap=  1.76 model_si_swap=  2.41 beam_si_swap=  7.52 model_orbit=  3.99 model_si_orbit=  3.38 beam_si_orbit=  5.73
+  3 k=3 model_identity=  4.01 model_si_identity=  4.73 beam_si_identity=  7.38 model_swap=  1.69 model_si_swap=  1.44 beam_si_swap=  7.34 model_orbit=  4.18 model_si_orbit=  4.95 beam_si_orbit=  7.32
+  4 k=2 model_identity=  1.38 model_si_identity=  1.23 beam_si_identity=  9.62 model_swap=  2.07 model_si_swap=  2.04 beam_si_swap=  9.62 model_orbit=  1.97 model_si_orbit=  1.73 beam_si_orbit=  9.63
+  5 k=3 model_identity=  0.21 model_si_identity=  2.13 beam_si_identity=  6.54 model_swap= -0.48 model_si_swap=  0.72 beam_si_swap=  4.69 model_orbit=  0.92 model_si_orbit=  2.28 beam_si_orbit=  4.43
+  6 k=3 model_identity=  3.33 model_si_identity=  2.56 beam_si_identity= 11.16 model_swap=  3.40 model_si_swap=  3.99 beam_si_swap= 10.82 model_orbit=  5.88 model_si_orbit=  7.66 beam_si_orbit= 11.29
+  7 k=3 model_identity=  6.72 model_si_identity=  4.82 beam_si_identity=  8.91 model_swap=  5.65 model_si_swap=  4.17 beam_si_swap=  8.14 model_orbit=  4.82 model_si_orbit=  3.73 beam_si_orbit=  7.71
+  8 k=2 model_identity=  3.90 model_si_identity=  3.50 beam_si_identity= 12.74 model_swap=  3.47 model_si_swap=  3.04 beam_si_swap= 12.74 model_orbit=  4.18 model_si_orbit=  3.88 beam_si_orbit= 12.75
+  9 k=2 model_identity=  2.55 model_si_identity=  2.29 beam_si_identity= 12.03 model_swap=  1.95 model_si_swap=  1.76 beam_si_swap= 12.03 model_orbit=  3.15 model_si_orbit=  3.34 beam_si_orbit= 12.37
+ 10 k=3 model_identity=  4.40 model_si_identity=  4.53 beam_si_identity=  5.90 model_swap=  3.47 model_si_swap=  3.39 beam_si_swap=  5.35 model_orbit=  4.76 model_si_orbit=  4.88 beam_si_orbit=  5.80
+ 11 k=3 model_identity= -1.82 model_si_identity=  1.96 beam_si_identity=  4.12 model_swap= -1.98 model_si_swap=  1.60 beam_si_swap=  4.14 model_orbit= -1.53 model_si_orbit=  2.35 beam_si_orbit=  4.02
+ 12 k=3 model_identity=  7.56 model_si_identity=  8.20 beam_si_identity= 11.41 model_swap=  2.36 model_si_swap=  2.24 beam_si_swap= 11.41 model_orbit=  8.97 model_si_orbit= 10.23 beam_si_orbit= 11.25
+ 13 k=3 model_identity=  3.33 model_si_identity=  3.49 beam_si_identity=  6.22 model_swap=  2.71 model_si_swap=  2.93 beam_si_swap=  5.66 model_orbit=  3.42 model_si_orbit=  3.48 beam_si_orbit=  5.76
+ 14 k=2 model_identity=  4.80 model_si_identity=  4.81 beam_si_identity= 12.76 model_swap=  3.95 model_si_swap=  5.92 beam_si_swap= 12.76 model_orbit=  7.31 model_si_orbit= 12.87 beam_si_orbit= 12.87
+ 15 k=3 model_identity=  3.16 model_si_identity=  3.46 beam_si_identity=  5.44 model_swap=  2.85 model_si_swap=  3.19 beam_si_swap=  5.44 model_orbit=  3.72 model_si_orbit=  3.95 beam_si_orbit=  5.42
+ 16 k=2 model_identity=  8.53 model_si_identity= 11.20 beam_si_identity= 14.92 model_swap=  7.23 model_si_swap=  9.04 beam_si_swap= 14.92 model_orbit=  8.98 model_si_orbit= 12.22 beam_si_orbit= 14.87
+ 17 k=3 model_identity=  5.47 model_si_identity=  5.12 beam_si_identity=  9.08 model_swap=  4.12 model_si_swap=  4.19 beam_si_swap=  5.52 model_orbit=  4.03 model_si_orbit=  4.10 beam_si_orbit=  5.68
+ 18 k=2 model_identity= -1.11 model_si_identity=  1.49 beam_si_identity=  6.08 model_swap=  0.63 model_si_swap=  3.11 beam_si_swap=  6.08 model_orbit=  2.40 model_si_orbit=  5.44 beam_si_orbit=  5.90
+ 19 k=3 model_identity=  3.24 model_si_identity=  2.41 beam_si_identity= 11.30 model_swap= -1.15 model_si_swap= -0.89 beam_si_swap=  7.64 model_orbit=  1.79 model_si_orbit=  1.85 beam_si_orbit=  8.42
+ 20 k=2 model_identity=  2.82 model_si_identity=  2.45 beam_si_identity= 13.93 model_swap=  2.38 model_si_swap=  1.67 beam_si_swap= 13.93 model_orbit=  5.55 model_si_orbit=  8.73 beam_si_orbit= 13.93
+ 21 k=3 model_identity=  0.71 model_si_identity=  2.92 beam_si_identity=  3.62 model_swap= -0.30 model_si_swap=  1.65 beam_si_swap=  2.70 model_orbit=  0.93 model_si_orbit=  3.18 beam_si_orbit=  3.60
+ 22 k=2 model_identity=  6.16 model_si_identity=  5.87 beam_si_identity= 10.54 model_swap=  6.04 model_si_swap=  5.68 beam_si_swap= 10.54 model_orbit=  5.32 model_si_orbit=  5.37 beam_si_orbit=  8.40
+ 23 k=2 model_identity=  1.29 model_si_identity=  1.57 beam_si_identity=  8.03 model_swap=  3.64 model_si_swap=  3.68 beam_si_swap=  8.03 model_orbit=  1.76 model_si_orbit=  2.14 beam_si_orbit=  7.94
+ 24 k=2 model_identity=  7.40 model_si_identity=  7.56 beam_si_identity= 13.76 model_swap=  4.39 model_si_swap=  4.40 beam_si_swap= 13.76 model_orbit=  8.89 model_si_orbit= 10.73 beam_si_orbit= 13.72
+ 25 k=2 model_identity=  3.02 model_si_identity=  2.43 beam_si_identity= 10.35 model_swap=  4.26 model_si_swap=  5.37 beam_si_swap= 10.35 model_orbit=  9.05 model_si_orbit= 12.22 beam_si_orbit= 10.67
+ 26 k=3 model_identity=  5.92 model_si_identity=  6.60 beam_si_identity= 10.61 model_swap=  5.38 model_si_swap=  5.82 beam_si_swap= 10.52 model_orbit=  6.26 model_si_orbit=  7.44 beam_si_orbit= 10.61
+ 27 k=3 model_identity=  6.48 model_si_identity=  6.66 beam_si_identity=  6.66 model_swap=  6.36 model_si_swap=  6.96 beam_si_swap=  5.80 model_orbit=  7.50 model_si_orbit=  8.18 beam_si_orbit=  5.92
+ 28 k=2 model_identity=  3.83 model_si_identity=  3.77 beam_si_identity=  9.80 model_swap=  4.93 model_si_swap=  5.57 beam_si_swap=  9.80 model_orbit=  6.68 model_si_orbit=  8.23 beam_si_orbit=  9.62
+ 29 k=2 model_identity=  5.36 model_si_identity=  5.39 beam_si_identity= 12.25 model_swap=  4.56 model_si_swap=  5.35 beam_si_swap= 12.25 model_orbit=  6.26 model_si_orbit=  6.38 beam_si_orbit= 12.30
+ 30 k=2 model_identity=  3.34 model_si_identity=  3.76 beam_si_identity=  6.99 model_swap=  1.24 model_si_swap=  2.03 beam_si_swap=  6.99 model_orbit=  4.43 model_si_orbit=  5.42 beam_si_orbit=  6.97
+ 31 k=2 model_identity=  1.49 model_si_identity=  1.11 beam_si_identity= 18.16 model_swap=  1.37 model_si_swap=  0.83 beam_si_swap= 18.16 model_orbit=  2.45 model_si_orbit=  3.73 beam_si_orbit= 18.24
+ 32 k=3 model_identity=  2.47 model_si_identity=  1.41 beam_si_identity= 10.77 model_swap=  2.66 model_si_swap=  2.73 beam_si_swap=  5.89 model_orbit=  4.98 model_si_orbit=  5.79 beam_si_orbit=  7.10
+ 33 k=3 model_identity=  3.14 model_si_identity=  3.18 beam_si_identity=  7.64 model_swap=  2.23 model_si_swap=  3.51 beam_si_swap=  6.08 model_orbit=  5.45 model_si_orbit=  6.63 beam_si_orbit=  7.74
+ 34 k=2 model_identity=  4.05 model_si_identity=  3.36 beam_si_identity=  9.38 model_swap=  3.63 model_si_swap=  2.92 beam_si_swap=  9.38 model_orbit=  5.24 model_si_orbit=  6.55 beam_si_orbit=  5.63
+ 35 k=3 model_identity=  6.10 model_si_identity=  6.65 beam_si_identity= 11.21 model_swap=  6.33 model_si_swap=  6.94 beam_si_swap= 11.18 model_orbit=  7.67 model_si_orbit=  8.80 beam_si_orbit= 11.10
+ 36 k=2 model_identity=  2.57 model_si_identity=  3.18 beam_si_identity=  4.59 model_swap=  0.37 model_si_swap=  0.99 beam_si_swap=  4.59 model_orbit=  3.14 model_si_orbit=  3.61 beam_si_orbit=  4.59
+ 37 k=2 model_identity= -2.04 model_si_identity=  1.26 beam_si_identity=  3.02 model_swap= -2.04 model_si_swap=  1.23 beam_si_swap=  3.02 model_orbit= -0.65 model_si_orbit=  2.20 beam_si_orbit=  3.07
+ 38 k=3 model_identity=  4.80 model_si_identity=  4.11 beam_si_identity= 10.81 model_swap=  4.51 model_si_swap=  3.98 beam_si_swap= 10.85 model_orbit=  7.68 model_si_orbit=  8.92 beam_si_orbit= 10.67
+ 39 k=2 model_identity=  7.01 model_si_identity=  8.04 beam_si_identity= 14.87 model_swap=  7.58 model_si_swap=  8.87 beam_si_swap= 14.87 model_orbit=  7.40 model_si_orbit=  8.83 beam_si_orbit= 14.88
+{
+ "ckpt": "runs/setA/best.pt",
+ "step": 38000,
+ "n": 40,
+ "median": {
+  "model_identity": 3.58476582233674,
+  "model_si_identity": 3.4747157235482593,
+  "beam_si_identity": 9.70779924249912,
+  "model_swap": 3.126791652183318,
+  "model_si_swap": 3.1474273442793512,
+  "beam_si_swap": 8.809819880395766,
+  "model_orbit": 4.787571058965733,
+  "model_si_orbit": 5.394855380314519,
+  "beam_si_orbit": 8.408500007092034
+ }
+}

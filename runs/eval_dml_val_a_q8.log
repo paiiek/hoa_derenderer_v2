@@ -1,0 +1,124 @@
+  1 k=3 khat=3 classic=  7.86 model_k= 18.05 blind= 18.05 oracle=  7.81 deg cl/m=  3.4/ 19.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  2 k=2 khat=2 classic=  7.70 model_k= 24.96 blind= 24.96 oracle=  7.62 deg cl/m=  3.3/ 18.8 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  3 k=3 khat=2 classic=  4.08 model_k= 10.44 blind=  0.59 oracle=  4.03 deg cl/m=  4.9/ 16.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  4 k=3 khat=3 classic= -0.48 model_k=  2.64 blind=  2.64 oracle=  3.32 deg cl/m=  6.6/ 31.1 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  5 k=3 khat=3 classic=  4.46 model_k= 16.88 blind= 16.88 oracle=  5.25 deg cl/m=  5.7/ 13.3 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  6 k=2 khat=3 classic=  0.83 model_k=  1.15 blind=  4.41 oracle=  4.64 deg cl/m=  6.6/ 22.6 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  7 k=2 khat=2 classic=  5.44 model_k= 23.90 blind= 23.90 oracle=  5.49 deg cl/m=  3.8/ 18.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  8 k=3 khat=4 classic=  0.20 model_k=  8.80 blind=  8.80 oracle=  1.30 deg cl/m=  7.8/ 25.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+  9 k=3 khat=4 classic=  5.60 model_k= 20.61 blind= 20.61 oracle=  6.32 deg cl/m=  4.0/ 14.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 10 k=3 khat=4 classic=  6.59 model_k= 18.59 blind= 18.59 oracle=  6.44 deg cl/m=  3.5/ 15.6 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 11 k=3 khat=4 classic= -1.60 model_k=  4.69 blind=  4.69 oracle=  0.67 deg cl/m= 39.7/ 34.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 12 k=2 khat=2 classic= 12.74 model_k= 25.27 blind= 25.27 oracle= 12.82 deg cl/m=  4.6/ 25.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 13 k=3 khat=4 classic=  6.10 model_k= 18.00 blind= 18.00 oracle=  5.75 deg cl/m=  5.5/ 19.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 14 k=2 khat=3 classic=  0.15 model_k=  3.50 blind=  5.19 oracle=  7.60 deg cl/m= 23.5/ 39.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 15 k=2 khat=2 classic=  7.06 model_k= 15.85 blind= 15.85 oracle=  7.06 deg cl/m=  4.4/ 22.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 16 k=3 khat=3 classic=  4.14 model_k=  7.93 blind=  7.93 oracle=  3.89 deg cl/m=  4.6/ 15.8 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 17 k=3 khat=3 classic=  5.98 model_k= 17.41 blind= 17.41 oracle=  7.48 deg cl/m= 10.5/ 27.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 18 k=3 khat=4 classic=  2.78 model_k=  7.03 blind=  8.69 oracle=  4.29 deg cl/m= 16.8/ 45.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 19 k=3 khat=4 classic= -1.44 model_k= 13.33 blind= 20.25 oracle=  5.66 deg cl/m=  5.6/ 26.6 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 20 k=3 khat=4 classic= -4.96 model_k= 16.46 blind= 16.46 oracle=  3.36 deg cl/m= 18.4/ 19.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 21 k=2 khat=2 classic= -2.33 model_k=  4.04 blind=  4.04 oracle=  4.45 deg cl/m= 37.5/ 51.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 22 k=2 khat=2 classic=  6.21 model_k= 15.43 blind= 15.43 oracle=  5.36 deg cl/m=  3.5/ 24.6 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 23 k=3 khat=4 classic=  1.00 model_k=  6.27 blind=  6.40 oracle=  2.34 deg cl/m=  4.4/ 24.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 24 k=2 khat=2 classic=  2.71 model_k=  2.32 blind=  2.32 oracle=  2.66 deg cl/m=  6.3/ 27.0 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 25 k=2 khat=2 classic=  7.14 model_k= 19.16 blind= 19.16 oracle=  7.14 deg cl/m=  5.3/ 22.3 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 26 k=3 khat=2 classic=  1.09 model_k= -0.94 blind=  1.48 oracle=  3.85 deg cl/m=  7.8/ 25.0 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 27 k=3 khat=4 classic=  3.61 model_k= 13.76 blind= 13.76 oracle=  3.34 deg cl/m=  9.5/ 17.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 28 k=2 khat=2 classic=  4.18 model_k= 20.81 blind= 20.81 oracle=  4.30 deg cl/m=  3.8/ 18.3 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 29 k=2 khat=2 classic= -6.62 model_k=  5.65 blind=  5.65 oracle=  2.85 deg cl/m= 52.6/ 34.1 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 30 k=3 khat=4 classic=  3.15 model_k= -2.01 blind=  7.30 oracle=  3.40 deg cl/m= 17.6/ 34.6 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 31 k=3 khat=4 classic=  7.90 model_k= 14.04 blind= 14.04 oracle=  8.60 deg cl/m=  4.9/ 31.3 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 32 k=3 khat=2 classic=  5.42 model_k= 14.74 blind=  4.23 oracle=  4.80 deg cl/m=  4.9/ 18.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 33 k=2 khat=2 classic=  7.09 model_k= 20.44 blind= 20.44 oracle=  7.00 deg cl/m=  4.8/  9.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 34 k=3 khat=3 classic=  6.49 model_k=  9.06 blind=  9.06 oracle=  6.38 deg cl/m=  3.8/ 22.1 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 35 k=2 khat=3 classic=  4.42 model_k= -2.22 blind=  0.92 oracle=  4.48 deg cl/m=  4.1/ 26.3 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 36 k=3 khat=3 classic=  7.45 model_k= 11.71 blind= 11.71 oracle=  7.42 deg cl/m=  4.1/ 25.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 37 k=2 khat=2 classic=  6.50 model_k= 22.99 blind= 22.99 oracle=  6.52 deg cl/m=  5.2/ 15.1 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 38 k=2 khat=2 classic=  9.44 model_k= 23.07 blind= 23.07 oracle=  9.51 deg cl/m=  4.7/ 14.0 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 39 k=3 khat=2 classic=  7.77 model_k= -5.47 blind=  7.46 oracle=  7.53 deg cl/m=  4.2/ 32.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 40 k=2 khat=2 classic=  4.39 model_k= 15.04 blind= 15.04 oracle=  4.89 deg cl/m=  5.8/ 24.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 41 k=3 khat=3 classic=  3.22 model_k= 10.41 blind= 10.41 oracle=  4.15 deg cl/m=  5.4/ 20.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 42 k=2 khat=2 classic=  1.75 model_k= 17.50 blind= 17.50 oracle=  1.43 deg cl/m=  4.9/ 18.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 43 k=2 khat=2 classic=  6.72 model_k= 11.06 blind= 11.06 oracle=  6.78 deg cl/m=  4.1/ 20.6 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 44 k=2 khat=2 classic= -0.59 model_k= 12.65 blind= 12.65 oracle= -0.07 deg cl/m= 13.4/ 22.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 45 k=3 khat=4 classic=  3.89 model_k= 17.33 blind= 17.33 oracle=  3.79 deg cl/m=  3.8/ 15.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 46 k=3 khat=4 classic= -2.77 model_k= 10.69 blind= 11.33 oracle=  4.04 deg cl/m= 44.2/ 35.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 47 k=2 khat=2 classic=  0.87 model_k= 12.24 blind= 12.24 oracle=  1.92 deg cl/m=  5.0/ 19.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 48 k=3 khat=4 classic=  6.52 model_k= 18.33 blind= 18.33 oracle=  6.59 deg cl/m=  4.1/ 18.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 49 k=2 khat=3 classic= -0.59 model_k= 14.49 blind= 14.49 oracle=  4.12 deg cl/m= 52.2/ 20.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 50 k=3 khat=2 classic= 10.22 model_k= -7.55 blind=  8.07 oracle= 10.14 deg cl/m=  5.1/ 36.0 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 51 k=3 khat=3 classic=  4.20 model_k= 18.96 blind= 18.96 oracle=  4.41 deg cl/m=  7.0/ 16.3 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 52 k=3 khat=3 classic= -2.86 model_k=  4.89 blind=  4.89 oracle=  2.13 deg cl/m= 10.6/ 22.0 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 53 k=3 khat=4 classic=  4.68 model_k= 19.51 blind= 19.51 oracle=  4.32 deg cl/m=  3.9/ 16.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 54 k=2 khat=2 classic=  6.73 model_k= 18.48 blind= 18.48 oracle=  6.77 deg cl/m=  5.0/ 21.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 55 k=3 khat=4 classic=  5.34 model_k= 20.00 blind= 20.00 oracle=  5.53 deg cl/m=  4.3/ 14.8 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 56 k=3 khat=3 classic=  7.76 model_k= 21.72 blind= 21.72 oracle=  7.88 deg cl/m=  3.9/ 19.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 57 k=3 khat=2 classic= -3.73 model_k=  3.18 blind=  1.79 oracle=  3.10 deg cl/m= 35.5/ 26.8 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 58 k=2 khat=3 classic=  4.58 model_k=  4.57 blind=  9.35 oracle=  4.65 deg cl/m=  4.4/ 33.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 59 k=3 khat=4 classic=  6.79 model_k= 17.41 blind= 17.41 oracle=  6.88 deg cl/m=  4.1/ 18.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 60 k=2 khat=2 classic=  5.88 model_k= 25.68 blind= 25.68 oracle=  5.79 deg cl/m=  3.3/ 17.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 61 k=2 khat=2 classic=  7.35 model_k= 17.80 blind= 17.80 oracle=  7.29 deg cl/m=  5.2/ 23.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 62 k=2 khat=2 classic=  0.72 model_k= -1.93 blind= -1.93 oracle=  6.96 deg cl/m= 66.4/ 45.6 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 63 k=3 khat=3 classic=  0.53 model_k= 20.25 blind= 20.25 oracle=  7.21 deg cl/m= 50.0/ 24.0 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 64 k=3 khat=2 classic=  4.19 model_k= 19.76 blind=  6.79 oracle=  7.34 deg cl/m=  5.0/ 17.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 65 k=2 khat=2 classic= -5.28 model_k=  5.22 blind=  5.22 oracle=  1.54 deg cl/m= 46.0/ 34.1 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 66 k=3 khat=2 classic= -1.33 model_k=  0.52 blind=  0.85 oracle= -0.12 deg cl/m= 22.7/ 29.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 67 k=3 khat=4 classic= -1.61 model_k= 17.22 blind= 17.22 oracle=  6.87 deg cl/m= 37.0/ 23.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 68 k=3 khat=2 classic= 10.22 model_k=  7.34 blind=  7.35 oracle= 10.58 deg cl/m=  4.7/ 20.8 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 69 k=2 khat=2 classic=  6.91 model_k= 20.64 blind= 20.64 oracle=  7.19 deg cl/m=  5.4/ 16.5 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 70 k=2 khat=1 classic=  5.89 model_k=  2.21 blind= -0.00 oracle=  5.22 deg cl/m=  4.8/ 20.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 71 k=3 khat=2 classic= -5.06 model_k=  1.73 blind=  0.10 oracle=  4.78 deg cl/m=  5.0/ 27.8 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 72 k=2 khat=2 classic=  5.02 model_k= 23.83 blind= 23.83 oracle=  4.97 deg cl/m=  3.4/ 18.3 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 73 k=2 khat=4 classic=  1.93 model_k=  2.20 blind=  2.20 oracle=  9.45 deg cl/m= 30.4/ 31.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 74 k=2 khat=3 classic=  4.94 model_k= 16.78 blind= 16.78 oracle=  4.90 deg cl/m=  4.4/ 19.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 75 k=2 khat=2 classic= -1.50 model_k= 12.19 blind= 12.19 oracle=  1.24 deg cl/m= 13.2/ 24.7 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 76 k=2 khat=2 classic=  9.03 model_k= 22.10 blind= 22.10 oracle=  9.02 deg cl/m=  3.0/ 22.1 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 77 k=3 khat=3 classic=  1.15 model_k=  8.35 blind=  8.35 oracle=  3.26 deg cl/m=  6.5/ 20.2 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 78 k=2 khat=2 classic=  6.03 model_k= 22.43 blind= 22.43 oracle=  6.09 deg cl/m=  4.6/ 21.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 79 k=3 khat=3 classic=  6.48 model_k= 20.06 blind= 20.06 oracle=  6.73 deg cl/m=  3.9/ 12.4 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+ 80 k=2 khat=2 classic= -1.83 model_k= -1.87 blind= -1.87 oracle=  6.21 deg cl/m= 51.6/ 28.9 comb=  nan (recomp cl   nan, assoc nan) bd: khat=-1 sdr=   nan comb=  nan
+{
+ "ckpt": "runs/a_q8/best.pt",
+ "step": 37000,
+ "side": "val",
+ "n": 80,
+ "v1_json": "runs/v1arm_val_s0_n80.json",
+ "median": {
+  "classic_cond": 4.405758380889893,
+  "oracle_ref": 5.304365783929825,
+  "model_k": 14.267020503679912,
+  "model_blind": 13.900959809621176,
+  "classic_deg": 5.035033523919012,
+  "model_k_deg": 22.017589850779608,
+  "model_blind_deg": 20.313433792741804,
+  "model_blind_strict": 13.799021402994793
+ },
+ "paired_median_model_k_minus_classic_db": [
+  10.633521040280659,
+  8.609868327776592,
+  12.015583038330078
+ ],
+ "paired_median_model_k_minus_classic_deg": [
+  14.514683425823485,
+  12.442661439067923,
+  15.76416695110286
+ ],
+ "paired_median_model_blind_minus_classic_db": [
+  10.560420354207356,
+  7.4707662264506025,
+  11.954425007104877
+ ],
+ "k_acc": 0.5375,
+ "paired_median_model_blind_strict_minus_classic_db": [
+  10.020475546518961,
+  7.673464059829712,
+  11.900024811426798
+ ],
+ "paired_median_model_blind_strict_minus_model_blind_db": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_count_share": 0.325
+}

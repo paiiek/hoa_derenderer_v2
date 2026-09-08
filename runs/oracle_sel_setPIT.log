@@ -1,0 +1,113 @@
+[oomguard] MemoryMax=10G MemoryHigh=9G swap=0 nice=15 :: env OMP_NUM_THREADS=4 python3 tools/eval_oracle_sel.py --ckpt runs/setPIT/best.pt --device cuda:0 --out runs/oracle_sel_setPIT.json
+  1 k=3 classic=  7.86 model_k= 17.17 oracle_sel= 18.41 top=[1, 0, 4] orc=[0, 1, 5] match=False
+  2 k=2 classic=  7.70 model_k= 20.19 oracle_sel= 25.91 top=[1, 0] orc=[1, 3] match=False
+  3 k=3 classic=  4.08 model_k=  5.09 oracle_sel=  7.38 top=[4, 1, 0] orc=[0, 1, 3] match=False
+  4 k=3 classic= -0.48 model_k=  6.19 oracle_sel=  8.92 top=[0, 2, 5] orc=[0, 3, 5] match=False
+  5 k=3 classic=  4.46 model_k=  9.71 oracle_sel= 13.12 top=[4, 1, 5] orc=[2, 4, 5] match=False
+  6 k=2 classic=  0.83 model_k=  2.72 oracle_sel=  2.87 top=[4, 0] orc=[2, 4] match=False
+  7 k=2 classic=  5.44 model_k=  2.87 oracle_sel= 22.35 top=[4, 1] orc=[0, 4] match=False
+  8 k=3 classic=  0.20 model_k= -9.98 oracle_sel=  3.85 top=[2, 5, 0] orc=[0, 4, 5] match=False
+  9 k=3 classic=  5.60 model_k=  5.82 oracle_sel= 18.53 top=[1, 0, 3] orc=[0, 1, 4] match=False
+ 10 k=3 classic=  6.59 model_k=  1.58 oracle_sel= 18.35 top=[1, 0, 4] orc=[0, 1, 5] match=False
+ 11 k=3 classic= -1.60 model_k= -2.53 oracle_sel=  9.41 top=[1, 2, 0] orc=[0, 1, 4] match=False
+ 12 k=2 classic= 12.74 model_k=  6.94 oracle_sel= 27.94 top=[5, 0] orc=[1, 5] match=False
+ 13 k=3 classic=  6.10 model_k= 19.30 oracle_sel= 19.30 top=[4, 5, 0] orc=[0, 4, 5] match=True
+ 14 k=2 classic=  0.15 model_k=  6.49 oracle_sel=  6.49 top=[4, 1] orc=[1, 4] match=True
+ 15 k=2 classic=  7.06 model_k= 19.44 oracle_sel= 19.44 top=[3, 4] orc=[3, 4] match=True
+ 16 k=3 classic=  4.14 model_k=-12.08 oracle_sel= 12.91 top=[0, 1, 2] orc=[1, 2, 5] match=False
+ 17 k=3 classic=  5.98 model_k= -9.04 oracle_sel= 14.02 top=[0, 1, 3] orc=[0, 1, 5] match=False
+ 18 k=3 classic=  2.78 model_k= -7.76 oracle_sel= 10.28 top=[1, 0, 2] orc=[0, 1, 5] match=False
+ 19 k=3 classic= -1.44 model_k=  7.47 oracle_sel= 19.18 top=[0, 1, 3] orc=[0, 2, 4] match=False
+ 20 k=3 classic= -4.96 model_k= 10.39 oracle_sel= 14.77 top=[4, 1, 0] orc=[1, 3, 5] match=False
+ 21 k=2 classic= -2.33 model_k= -4.89 oracle_sel=  7.81 top=[0, 3] orc=[2, 3] match=False
+ 22 k=2 classic=  6.21 model_k=  9.06 oracle_sel= 18.84 top=[1, 0] orc=[1, 3] match=False
+ 23 k=3 classic=  1.00 model_k= -0.13 oracle_sel=  7.12 top=[1, 0, 2] orc=[0, 3, 5] match=False
+ 24 k=2 classic=  2.71 model_k= -0.33 oracle_sel=  2.32 top=[4, 5] orc=[0, 4] match=False
+ 25 k=2 classic=  7.14 model_k=  5.65 oracle_sel= 21.81 top=[4, 1] orc=[3, 4] match=False
+ 26 k=3 classic=  1.09 model_k=  6.01 oracle_sel=  9.06 top=[1, 3, 2] orc=[1, 3, 4] match=False
+ 27 k=3 classic=  3.61 model_k= -1.19 oracle_sel= 10.90 top=[5, 1, 0] orc=[1, 3, 5] match=False
+ 28 k=2 classic=  4.18 model_k= -4.68 oracle_sel= 17.44 top=[1, 0] orc=[2, 3] match=False
+ 29 k=2 classic= -6.62 model_k= -9.35 oracle_sel= 10.28 top=[1, 2] orc=[1, 4] match=False
+ 30 k=3 classic=  3.15 model_k=  3.32 oracle_sel=  7.79 top=[1, 0, 4] orc=[1, 3, 4] match=False
+ 31 k=3 classic=  7.90 model_k= -8.48 oracle_sel= 13.78 top=[1, 0, 2] orc=[2, 4, 5] match=False
+ 32 k=3 classic=  5.42 model_k=  1.79 oracle_sel= 14.54 top=[0, 1, 4] orc=[1, 2, 5] match=False
+ 33 k=2 classic=  7.09 model_k=  6.23 oracle_sel= 17.27 top=[1, 0] orc=[3, 4] match=False
+ 34 k=3 classic=  6.49 model_k=  8.77 oracle_sel= 15.48 top=[1, 0, 3] orc=[1, 2, 3] match=False
+ 35 k=2 classic=  4.42 model_k= -0.55 oracle_sel=  8.02 top=[0, 1] orc=[0, 2] match=False
+ 36 k=3 classic=  7.45 model_k=  1.88 oracle_sel= 16.13 top=[4, 1, 0] orc=[1, 2, 3] match=False
+ 37 k=2 classic=  6.50 model_k= -0.79 oracle_sel= 21.82 top=[1, 4] orc=[3, 4] match=False
+ 38 k=2 classic=  9.44 model_k= -1.97 oracle_sel= 24.00 top=[1, 0] orc=[1, 5] match=False
+ 39 k=3 classic=  7.77 model_k= -7.81 oracle_sel= 17.92 top=[4, 5, 1] orc=[1, 3, 5] match=False
+ 40 k=2 classic=  4.39 model_k=-12.11 oracle_sel= 13.40 top=[1, 0] orc=[0, 4] match=False
+ 41 k=3 classic=  3.22 model_k= -3.18 oracle_sel= 10.20 top=[0, 1, 3] orc=[2, 4, 5] match=False
+ 42 k=2 classic=  1.75 model_k= -9.26 oracle_sel= 16.81 top=[4, 1] orc=[0, 4] match=False
+ 43 k=2 classic=  6.72 model_k= 13.65 oracle_sel= 15.48 top=[4, 1] orc=[1, 5] match=False
+ 44 k=2 classic= -0.59 model_k=  2.54 oracle_sel=  5.59 top=[5, 4] orc=[0, 4] match=False
+ 45 k=3 classic=  3.89 model_k= -6.72 oracle_sel= 18.06 top=[4, 1, 3] orc=[1, 2, 3] match=False
+ 46 k=3 classic= -2.77 model_k=-11.33 oracle_sel= 12.49 top=[3, 0, 1] orc=[1, 4, 5] match=False
+ 47 k=2 classic=  0.87 model_k= 12.77 oracle_sel= 12.77 top=[4, 1] orc=[1, 4] match=True
+ 48 k=3 classic=  6.52 model_k=  1.85 oracle_sel= 17.37 top=[1, 0, 4] orc=[0, 2, 4] match=False
+ 49 k=2 classic= -0.59 model_k= 18.26 oracle_sel= 18.26 top=[0, 4] orc=[0, 4] match=True
+ 50 k=3 classic= 10.22 model_k=  3.86 oracle_sel= 21.35 top=[0, 1, 2] orc=[3, 4, 5] match=False
+ 51 k=3 classic=  4.20 model_k= 10.55 oracle_sel= 11.42 top=[4, 0, 1] orc=[0, 1, 3] match=False
+ 52 k=3 classic= -2.86 model_k= -1.43 oracle_sel=  3.92 top=[4, 0, 1] orc=[1, 2, 5] match=False
+ 53 k=3 classic=  4.68 model_k=  8.64 oracle_sel= 15.97 top=[1, 3, 0] orc=[0, 1, 4] match=False
+ 54 k=2 classic=  6.73 model_k=  3.55 oracle_sel= 21.56 top=[1, 0] orc=[1, 4] match=False
+ 55 k=3 classic=  5.34 model_k=  0.36 oracle_sel= 16.98 top=[4, 1, 0] orc=[0, 3, 4] match=False
+ 56 k=3 classic=  7.76 model_k= 19.41 oracle_sel= 19.62 top=[1, 5, 0] orc=[0, 4, 5] match=False
+ 57 k=3 classic= -3.73 model_k=  8.45 oracle_sel=  9.99 top=[4, 1, 0] orc=[0, 3, 4] match=False
+ 58 k=2 classic=  4.58 model_k=  8.47 oracle_sel= 16.86 top=[0, 1] orc=[1, 5] match=False
+ 59 k=3 classic=  6.79 model_k=  2.20 oracle_sel= 15.51 top=[0, 3, 2] orc=[2, 3, 4] match=False
+ 60 k=2 classic=  5.88 model_k= 14.07 oracle_sel= 25.60 top=[0, 1] orc=[1, 3] match=False
+ 61 k=2 classic=  7.35 model_k= 13.62 oracle_sel= 17.77 top=[4, 5] orc=[3, 4] match=False
+ 62 k=2 classic=  0.72 model_k= -2.14 oracle_sel=  3.11 top=[4, 1] orc=[0, 1] match=False
+ 63 k=3 classic=  0.53 model_k= 15.32 oracle_sel= 20.04 top=[1, 2, 4] orc=[0, 1, 4] match=False
+ 64 k=3 classic=  4.19 model_k= 12.35 oracle_sel= 12.35 top=[0, 1, 3] orc=[0, 1, 3] match=True
+ 65 k=2 classic= -5.28 model_k=  4.51 oracle_sel=  5.64 top=[3, 1] orc=[1, 4] match=False
+ 66 k=3 classic= -1.33 model_k= -8.16 oracle_sel=  3.37 top=[4, 1, 0] orc=[1, 2, 3] match=False
+ 67 k=3 classic= -1.61 model_k= -7.11 oracle_sel= 12.18 top=[4, 0, 1] orc=[2, 3, 4] match=False
+ 68 k=3 classic= 10.22 model_k=  5.77 oracle_sel= 18.60 top=[1, 3, 2] orc=[3, 4, 5] match=False
+ 69 k=2 classic=  6.91 model_k= -0.39 oracle_sel= 22.67 top=[1, 0] orc=[3, 4] match=False
+ 70 k=2 classic=  5.89 model_k= -5.84 oracle_sel= 20.71 top=[0, 1] orc=[2, 3] match=False
+ 71 k=3 classic= -5.06 model_k= -0.13 oracle_sel= 11.41 top=[1, 0, 2] orc=[1, 3, 4] match=False
+ 72 k=2 classic=  5.02 model_k= -9.41 oracle_sel= 22.25 top=[4, 1] orc=[1, 5] match=False
+ 73 k=2 classic=  1.93 model_k=  2.75 oracle_sel=  4.08 top=[4, 1] orc=[0, 4] match=False
+ 74 k=2 classic=  4.94 model_k=  4.70 oracle_sel=  7.90 top=[4, 1] orc=[0, 3] match=False
+ 75 k=2 classic= -1.50 model_k=-12.56 oracle_sel= 10.31 top=[1, 0] orc=[1, 4] match=False
+ 76 k=2 classic=  9.03 model_k= 13.87 oracle_sel= 22.48 top=[1, 0] orc=[1, 3] match=False
+ 77 k=3 classic=  1.15 model_k=  1.95 oracle_sel=  8.91 top=[4, 1, 0] orc=[1, 4, 5] match=False
+ 78 k=2 classic=  6.03 model_k=  9.87 oracle_sel= 24.67 top=[0, 1] orc=[1, 5] match=False
+ 79 k=3 classic=  6.48 model_k= 16.51 oracle_sel= 16.51 top=[4, 3, 0] orc=[0, 3, 4] match=True
+ 80 k=2 classic= -1.83 model_k=  2.28 oracle_sel=  2.80 top=[4, 1] orc=[1, 5] match=False
+{
+ "ckpt": "runs/setPIT/best.pt",
+ "step": 36000,
+ "side": "val",
+ "n": 80,
+ "v1_json": "/home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/v1arm_val_s0_n80.json",
+ "median": {
+  "classic_cond": 4.405758380889893,
+  "oracle_ref": 5.304365783929825,
+  "model_k": 2.7335027158260345,
+  "model_oracle_sel": 15.124253034591675,
+  "classic_deg": 5.035033523919012,
+  "model_k_deg": 27.714230387861505,
+  "model_oracle_sel_deg": 13.143759286410624
+ },
+ "paired_median_oracle_sel_minus_classic_db": [
+  10.698709487915039,
+  9.053236524264019,
+  11.880000611146292
+ ],
+ "paired_median_oracle_sel_minus_model_k_db": [
+  11.52984325091044,
+  6.835338473320007,
+  13.062385956446331
+ ],
+ "paired_median_model_k_minus_classic_db": [
+  -0.897379090388616,
+  -3.1784896850585938,
+  1.886166751384735
+ ],
+ "sel_match_rate": 0.0875
+}

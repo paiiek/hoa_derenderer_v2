@@ -1,0 +1,8 @@
+# Third-party packages imported by the code in this repository.
+# Versions are deliberately unpinned; the reported runs used PyTorch 2.x with CUDA 12.
+torch
+numpy
+scipy
+soundfile
+matplotlib
+pyarrow

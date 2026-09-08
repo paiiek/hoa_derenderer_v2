@@ -1,0 +1,18 @@
+09-02 18:18:40 === seed_check driver start (gpu 0, steps 40000) ===
+09-02 18:18:40 TRAIN setA_seed1 start (resume from 0) args: --seed 1
+09-04 12:39:28 === seed_check driver start (gpu 1, steps 40000) ===
+09-04 12:39:28 TRAIN setA_seed1 already at 0
+0, skip
+09-04 12:39:28 EVAL synth setA_seed1
+09-04 12:39:30 EVAL synth setA_seed1 FAILED
+09-04 12:39:30 EVAL dml val setA_seed1
+09-04 12:39:32 EVAL dml setA_seed1 FAILED
+09-04 12:39:32 DONE setA_seed1
+09-04 12:39:32 === seed_check ALL_DONE ===
+09-04 12:40:25 === seed_check driver start (gpu 1, steps 40000) ===
+09-04 12:40:25 TRAIN setA_seed1 start (resume from 0) args: --seed 1
+09-05 13:56:02 TRAIN setA_seed1 exit 0
+09-05 13:56:02 EVAL synth setA_seed1
+09-05 13:59:04 EVAL dml val setA_seed1
+09-05 13:59:49 DONE setA_seed1
+09-05 13:59:49 === seed_check ALL_DONE ===

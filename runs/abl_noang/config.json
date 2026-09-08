@@ -1,0 +1,29 @@
+{
+ "cfg": "A",
+ "out": "runs/abl_noang",
+ "train_split": "train100,dml_train",
+ "data_dir": "/home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/data/train_render",
+ "val_split": "validation_packed",
+ "steps": 40000,
+ "batch": 2,
+ "accum": 2,
+ "lr": 0.001,
+ "workers": 2,
+ "n_val": 64,
+ "val_every": 1000,
+ "ckpt_every": 250,
+ "kmax": 4,
+ "n_queries": 6,
+ "w_ang": 0.0,
+ "w_exist": 1.0,
+ "cost": "full",
+ "seed": 0,
+ "n_train": null,
+ "model": {
+  "n_fft": 512,
+  "hop": 256,
+  "emb_dim": 48,
+  "lstm_hidden": 128,
+  "n_layers": 4
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "1": {
+  "dip_block_k": 1145,
+  "dip_start": 1172480,
+  "dip_s": 24.4267,
+  "dip_rms_dB": -129.1,
+  "neighbour_median_dB": -87.6,
+  "dip_depth_dB": -41.5,
+  "finest_dip_start": 1172480,
+  "aligned1024": 0
+ },
+ "2": {
+  "dip_block_k": 1250,
+  "dip_start": 1280000,
+  "dip_s": 26.6667,
+  "dip_rms_dB": -121.2,
+  "neighbour_median_dB": -63.3,
+  "dip_depth_dB": -57.8,
+  "finest_dip_start": 1280000,
+  "aligned1024": 0
+ },
+ "3": {
+  "dip_block_k": 1250,
+  "dip_start": 1280000,
+  "dip_s": 26.6667,
+  "dip_rms_dB": -111.9,
+  "neighbour_median_dB": -63.7,
+  "dip_depth_dB": -48.2,
+  "finest_dip_start": 1280000,
+  "aligned1024": 0
+ },
+ "4": {
+  "dip_block_k": 597,
+  "dip_start": 611328,
+  "dip_s": 12.736,
+  "dip_rms_dB": -160.1,
+  "neighbour_median_dB": -103.8,
+  "dip_depth_dB": -56.4,
+  "finest_dip_start": 611328,
+  "aligned1024": 0
+ },
+ "5": {
+  "dip_block_k": 148,
+  "dip_start": 151552,
+  "dip_s": 3.1573,
+  "dip_rms_dB": -240.0,
+  "neighbour_median_dB": -94.9,
+  "dip_depth_dB": -145.1,
+  "finest_dip_start": 151552,
+  "aligned1024": 0
+ },
+ "6": {
+  "dip_block_k": 1253,
+  "dip_start": 1283072,
+  "dip_s": 26.7307,
+  "dip_rms_dB": -240.0,
+  "neighbour_median_dB": -240.0,
+  "dip_depth_dB": 0.0,
+  "finest_dip_start": 1281024,
+  "aligned1024": 0
+ },
+ "7": {
+  "dip_block_k": 414,
+  "dip_start": 423936,
+  "dip_s": 8.832,
+  "dip_rms_dB": -117.9,
+  "neighbour_median_dB": -76.8,
+  "dip_depth_dB": -41.1,
+  "finest_dip_start": 423936,
+  "aligned1024": 0
+ },
+ "8": {
+  "dip_block_k": 414,
+  "dip_start": 423936,
+  "dip_s": 8.832,
+  "dip_rms_dB": -132.4,
+  "neighbour_median_dB": -76.1,
+  "dip_depth_dB": -56.3,
+  "finest_dip_start": 423936,
+  "aligned1024": 0
+ },
+ "9": {
+  "dip_block_k": 414,
+  "dip_start": 423936,
+  "dip_s": 8.832,
+  "dip_rms_dB": -115.0,
+  "neighbour_median_dB": -85.9,
+  "dip_depth_dB": -29.1,
+  "finest_dip_start": 423936,
+  "aligned1024": 0
+ },
+ "10": {
+  "dip_block_k": 414,
+  "dip_start": 423936,
+  "dip_s": 8.832,
+  "dip_rms_dB": -115.4,
+  "neighbour_median_dB": -78.9,
+  "dip_depth_dB": -36.5,
+  "finest_dip_start": 423936,
+  "aligned1024": 0
+ }
+}

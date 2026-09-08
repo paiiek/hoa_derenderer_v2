@@ -1,0 +1,14 @@
+09-04 12:39:32 === ablate_A driver start (gpu 1, steps 40000) ===
+09-04 12:39:32 TRAIN a_q8 start (resume from 0) args: --n-queries 8
+09-05 13:59:49 === ablate_A driver start (gpu 1, steps 40000) ===
+09-05 13:59:49 TRAIN a_q8 start (resume from 0) args: --n-queries 8
+09-06 15:37:13 TRAIN a_q8 exit 0
+09-06 15:37:13 EVAL synth a_q8
+09-06 15:40:10 EVAL dml val a_q8
+09-06 15:40:51 DONE a_q8
+09-06 15:40:51 TRAIN a_wexist3 start (resume from 0) args: --w-exist 3.0
+09-07 16:53:59 TRAIN a_wexist3 exit 0
+09-07 16:53:59 EVAL synth a_wexist3
+09-07 16:57:00 EVAL dml val a_wexist3
+09-07 16:57:40 DONE a_wexist3
+09-07 16:57:40 === ablate_A ALL_DONE ===

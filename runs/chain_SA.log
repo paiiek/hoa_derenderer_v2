@@ -1,0 +1,23 @@
+09-04 12:40:25 === chain seed-1 -> A start (pid 2432892) ===
+09-04 12:40:25 === seed_check driver start (gpu 1, steps 40000) ===
+tools/seed_check.sh: line 24: echo: write error: Broken pipe
+09-04 12:40:25 TRAIN setA_seed1 start (resume from 0) args: --seed 1
+09-05 13:56:02 TRAIN setA_seed1 exit 0
+09-05 13:56:02 EVAL synth setA_seed1
+09-05 13:59:04 EVAL dml val setA_seed1
+09-05 13:59:49 DONE setA_seed1
+09-05 13:59:49 === seed_check ALL_DONE ===
+09-05 13:59:49 === ablate_A driver start (gpu 1, steps 40000) ===
+tools/ablate_A.sh: line 24: echo: write error: Broken pipe
+09-05 13:59:49 TRAIN a_q8 start (resume from 0) args: --n-queries 8
+09-06 15:37:13 TRAIN a_q8 exit 0
+09-06 15:37:13 EVAL synth a_q8
+09-06 15:40:10 EVAL dml val a_q8
+09-06 15:40:51 DONE a_q8
+09-06 15:40:51 TRAIN a_wexist3 start (resume from 0) args: --w-exist 3.0
+09-07 16:53:59 TRAIN a_wexist3 exit 0
+09-07 16:53:59 EVAL synth a_wexist3
+09-07 16:57:00 EVAL dml val a_wexist3
+09-07 16:57:40 DONE a_wexist3
+09-07 16:57:40 === ablate_A ALL_DONE ===
+09-07 16:57:40 === chain SA ALL_DONE ===

@@ -1,0 +1,75 @@
+  0 k=2 khat=4 mixW= -0.51 oracle=  4.69 classic=  3.87 model_k=  2.01 blind=  6.01 deg cl/m=  7.4/ 38.0
+  1 k=3 khat=4 mixW= -5.99 oracle=  4.55 classic= -0.39 model_k= -2.87 blind=  2.64 deg cl/m= 28.8/ 52.3
+  2 k=4 khat=4 mixW= -6.95 oracle=  2.27 classic= -1.87 model_k= -0.38 blind= -0.38 deg cl/m= 16.0/ 36.6
+  3 k=2 khat=4 mixW= -0.34 oracle= 13.13 classic= 13.10 model_k= 11.00 blind= 12.38 deg cl/m=  2.6/ 63.9
+  4 k=3 khat=4 mixW= -4.08 oracle= -0.24 classic= -1.79 model_k= -0.42 blind= -0.42 deg cl/m= 22.3/ 36.1
+  5 k=1 khat=4 mixW=307.37 oracle= 82.85 classic= 44.50 model_k= 20.31 blind= 20.31 deg cl/m=  3.1/ 31.8
+  6 k=4 khat=4 mixW= -5.45 oracle=  6.18 classic=  4.95 model_k=  3.20 blind=  3.20 deg cl/m=  4.8/ 26.6
+  7 k=1 khat=4 mixW= 11.74 oracle= 14.72 classic= 14.63 model_k= 11.09 blind= 11.09 deg cl/m=  2.6/ 20.1
+  8 k=2 khat=4 mixW= -9.33 oracle= -0.35 classic= -5.88 model_k=-15.97 blind= -4.88 deg cl/m= 29.2/ 91.0
+  9 k=4 khat=4 mixW= -7.18 oracle= -0.24 classic= -3.50 model_k= -6.76 blind= -6.76 deg cl/m= 42.1/ 42.8
+ 10 k=2 khat=4 mixW= -0.08 oracle=  2.52 classic=  1.88 model_k= -1.51 blind=  1.37 deg cl/m=  4.2/ 47.5
+ 11 k=1 khat=4 mixW= -1.71 oracle=  3.07 classic=  0.61 model_k= -8.98 blind=  2.14 deg cl/m= 35.8/135.4
+{
+ "ckpt": "runs/setA/last.pt",
+ "step": 1500,
+ "n": 12,
+ "median": {
+  "mixW": -2.891802513539682,
+  "beam_oracle": 3.8107160821342863,
+  "beam_classic": 1.2484292405896165,
+  "model_k": -0.40037713522698204,
+  "model_blind": 2.3938339593316664,
+  "classic_deg": 11.706683548586106,
+  "model_k_deg": 40.427562960417546,
+  "model_blind_deg": 32.626641819683165
+ },
+ "by_k": {
+  "1": {
+   "mixW": 11.741771269621355,
+   "beam_oracle": 14.724102988306612,
+   "beam_classic": 14.62515693105576,
+   "model_k": 11.085244756110608,
+   "model_blind": 11.085244756110608,
+   "classic_deg": 3.131695192939401,
+   "model_k_deg": 31.757864963250835,
+   "model_blind_deg": 31.358453505390138
+  },
+  "2": {
+   "mixW": -0.42242153897501594,
+   "beam_oracle": 3.605081982184013,
+   "beam_classic": 2.877083746709169,
+   "model_k": 0.24663714603050224,
+   "model_blind": 3.691062284822539,
+   "classic_deg": 5.816775615432256,
+   "model_k_deg": 55.69099877037262,
+   "model_blind_deg": 34.58343073454131
+  },
+  "3": {
+   "mixW": -5.034889818588882,
+   "beam_oracle": 2.157271137311198,
+   "beam_classic": -1.091398409941435,
+   "model_k": -1.6454318770052223,
+   "model_blind": 1.111984257575707,
+   "classic_deg": 25.574777901327217,
+   "model_k_deg": 44.17264910082944,
+   "model_blind_deg": 33.72657365626707
+  },
+  "4": {
+   "mixW": -6.949717996330994,
+   "beam_oracle": 2.2683586132862734,
+   "beam_classic": -1.8728694075335985,
+   "model_k": -0.3817167828621204,
+   "model_blind": -0.3817167828621204,
+   "classic_deg": 16.009479535052215,
+   "model_k_deg": 36.60066709065859,
+   "model_blind_deg": 36.60066709065859
+  }
+ },
+ "k_acc": 0.25,
+ "paired_model_k_minus_classic_mean": [
+  -4.9488499572508315,
+  -9.156523213227445,
+  -1.7002892467822932
+ ]
+}

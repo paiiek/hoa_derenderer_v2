@@ -1,0 +1,14 @@
+[oomguard] MemoryMax=10G MemoryHigh=9G swap=0 nice=15 :: env OMP_NUM_THREADS=4 python3 tools/deepasa/test_hoa2tetra.py
+[geometry] mics (az, el) deg: [[45.0, 35.26], [-45.0, -35.26], [135.0, -35.26], [-135.0, 35.26]] | pairwise |d| = 6.859 cm; 24 perms, 12 even
+[addition theorem] worst |Σ_m Y Y - P_n| = 1.11e-15 -> PASS
+[delays] worst abs error 0.077 samples @16k (4.8 us) -> PASS
+    {'az': 0, 'el': 0, 'q': 0, 'advance_expected_samp': 1.131, 'advance_got_samp': 1.102, 'rel_lag_expected': -0.0, 'rel_lag_got': 0.0}
+    {'az': 0, 'el': 0, 'q': 1, 'advance_expected_samp': 1.131, 'advance_got_samp': 1.102, 'rel_lag_expected': -0.0, 'rel_lag_got': 0.0}
+    {'az': 0, 'el': 0, 'q': 2, 'advance_expected_samp': -1.131, 'advance_got_samp': -1.102, 'rel_lag_expected': 2.262, 'rel_lag_got': 2.203}
+    {'az': 0, 'el': 0, 'q': 3, 'advance_expected_samp': -1.131, 'advance_got_samp': -1.102, 'rel_lag_expected': 2.262, 'rel_lag_got': 2.203}
+    {'az': 90, 'el': 0, 'q': 0, 'advance_expected_samp': 1.131, 'advance_got_samp': 1.102, 'rel_lag_expected': -0.0, 'rel_lag_got': 0.0}
+    {'az': 90, 'el': 0, 'q': 1, 'advance_expected_samp': -1.131, 'advance_got_samp': -1.102, 'rel_lag_expected': 2.262, 'rel_lag_got': 2.203}
+    {'az': 90, 'el': 0, 'q': 2, 'advance_expected_samp': 1.131, 'advance_got_samp': 1.102, 'rel_lag_expected': -0.0, 'rel_lag_got': 0.0}
+    {'az': 90, 'el': 0, 'q': 3, 'advance_expected_samp': -1.131, 'advance_got_samp': -1.102, 'rel_lag_expected': 2.262, 'rel_lag_got': 2.203}
+[truncation] N=3, r=0.042 m: kr=N at 3899 Hz; mean err crosses -20 dB at 3416 Hz, -10 dB at 4873 Hz; max-over-dirs/mics err crosses -10 dB at 3441 Hz; mean err at 3 kHz -24.0 dB, at 8 kHz -1.2 dB
+ALL PASS

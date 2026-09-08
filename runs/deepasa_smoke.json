@@ -1,0 +1,61 @@
+{
+ "device": "NVIDIA GeForce RTX 2080 Ti",
+ "capability": [
+  7,
+  5
+ ],
+ "torch": "2.5.1+cu121",
+ "load_s": 5.33,
+ "n_params": 204427300,
+ "first_forward_s": 44.385,
+ "forward_s": 0.314,
+ "peak_vram_MiB": 1523,
+ "peak_vram_reserved_MiB": 2070,
+ "shapes": {
+  "stems": [
+   4,
+   5,
+   64000
+  ],
+  "doa": [
+   5,
+   40,
+   3
+  ],
+  "onoff": [
+   5,
+   40
+  ],
+  "cls": [
+   5,
+   13
+  ],
+  "sed": [
+   5,
+   40,
+   13
+  ]
+ },
+ "finite": {
+  "stems": true,
+  "doa": true,
+  "onoff": true,
+  "cls": true,
+  "sed": true
+ },
+ "active_frames_per_slot": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "stem_rms": [
+  0.024894269183278084,
+  0.012736046686768532,
+  0.01912628673017025,
+  0.024802234023809433,
+  0.01670628972351551
+ ],
+ "triton_mamba2": "ok"
+}

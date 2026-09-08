@@ -1,0 +1,26 @@
+08-31 19:17:06 === ablate_B driver start (gpu 1, steps 40000) ===
+08-31 19:17:06 TRAIN abl_noang start (resume from 0) args: --w-ang 0
+08-31 20:20:15 === ablate_B driver start (gpu 1, steps 40000) ===
+08-31 20:20:15 TRAIN abl_noang start (resume from 1000) args: --w-ang 0
+09-01 13:28:13 === ablate_B driver start (gpu 1, steps 40000) ===
+09-01 13:28:13 TRAIN abl_noang start (resume from 28000) args: --w-ang 0
+09-01 20:43:16 TRAIN abl_noang exit 0
+09-01 20:43:16 EVAL synth abl_noang
+09-01 20:46:18 EVAL dml val abl_noang
+09-01 20:47:03 DONE abl_noang
+09-01 20:47:03 TRAIN abl_q4 start (resume from 0) args: --n-queries 4
+09-02 21:53:47 TRAIN abl_q4 exit 0
+09-02 21:53:47 EVAL synth abl_q4
+09-02 21:57:01 EVAL dml val abl_q4
+09-02 21:57:44 DONE abl_q4
+09-02 21:57:44 TRAIN abl_l2 start (resume from 0) args: --cfg A2
+09-03 11:04:16 TRAIN abl_l2 exit 0
+09-03 11:04:16 EVAL synth abl_l2
+09-03 11:07:06 EVAL dml val abl_l2
+09-03 11:07:42 DONE abl_l2
+09-03 11:07:42 TRAIN abl_half start (resume from 0) args: --n-train 18000
+09-04 12:31:55 TRAIN abl_half exit 0
+09-04 12:31:55 EVAL synth abl_half
+09-04 12:37:05 EVAL dml val abl_half
+09-04 12:38:15 DONE abl_half
+09-04 12:38:15 === ablate_B ALL_DONE ===

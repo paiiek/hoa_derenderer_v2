@@ -1,0 +1,38 @@
+  1 k=3 khat=4 classic=  4.42 model_k= -0.36 blind=  3.30 oracle=  2.90 deg cl/m=  3.2/ 38.1
+  2 k=2 khat=4 classic= 10.11 model_k=  5.61 blind= 15.90 oracle= 10.26 deg cl/m=  4.8/ 45.5
+  3 k=2 khat=4 classic=  4.52 model_k=  6.32 blind=  9.57 oracle=  4.24 deg cl/m=  4.7/ 57.5
+  4 k=3 khat=4 classic=  4.63 model_k=  3.86 blind=  3.86 oracle=  5.34 deg cl/m=  6.2/ 55.1
+  5 k=2 khat=4 classic=  3.78 model_k=  5.64 blind= 10.35 oracle=  3.75 deg cl/m=  3.7/ 87.8
+  6 k=3 khat=4 classic= -5.39 model_k= -0.57 blind=  0.66 oracle=  1.91 deg cl/m= 22.0/ 31.4
+{
+ "ckpt": "runs/setA/last.pt",
+ "step": 1500,
+ "side": "val",
+ "n": 6,
+ "v1_json": "/home/seung/mmhoa-hoa-derender-v2/mmhoa/hoa_derender_v2/runs/v1arm_val_s7_n6.json",
+ "median": {
+  "classic_cond": 4.471321841080984,
+  "oracle_ref": 3.9913623332977295,
+  "model_k": 4.7332567771275835,
+  "model_blind": 6.713542242844899,
+  "classic_deg": 4.760690068797059,
+  "model_k_deg": 50.295448289487005,
+  "model_blind_deg": 28.32852924205222
+ },
+ "paired_median_model_k_minus_classic_db": [
+  0.5118413368860881,
+  -4.638362030188243,
+  3.3410561084747314
+ ],
+ "paired_median_model_k_minus_classic_deg": [
+  44.81502352913034,
+  22.14170571136697,
+  68.4667746186725
+ ],
+ "paired_median_model_blind_minus_classic_db": [
+  5.421965181827545,
+  -0.9463235338528952,
+  6.306313018004099
+ ],
+ "k_acc": 0.0
+}

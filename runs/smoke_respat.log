@@ -1,0 +1,22 @@
+  0 k=3 model_identity=  0.51 model_si_identity=  2.31 beam_si_identity=  9.49 model_swap=  0.29 model_si_swap= -0.10 beam_si_swap=  8.24 model_orbit=  0.56 model_si_orbit=  3.08 beam_si_orbit=  9.13
+  1 k=2 model_identity=  0.02 model_si_identity= -1.78 beam_si_identity= 13.29 model_swap=  0.02 model_si_swap= -1.81 beam_si_swap= 13.29 model_orbit=  0.10 model_si_orbit=  0.30 beam_si_orbit= 13.42
+  2 k=2 model_identity=  0.02 model_si_identity= -1.09 beam_si_identity=  7.52 model_swap=  0.02 model_si_swap= -1.09 beam_si_swap=  7.52 model_orbit=  0.05 model_si_orbit= -0.02 beam_si_orbit=  5.73
+  3 k=3 model_identity=  0.54 model_si_identity=  2.47 beam_si_identity=  7.38 model_swap=  0.16 model_si_swap= -1.15 beam_si_swap=  7.34 model_orbit=  0.59 model_si_orbit=  3.66 beam_si_orbit=  7.32
+  4 k=2 model_identity=  0.31 model_si_identity=  0.09 beam_si_identity=  9.62 model_swap=  0.08 model_si_swap= -1.61 beam_si_swap=  9.62 model_orbit=  0.32 model_si_orbit=  0.08 beam_si_orbit=  9.63
+  5 k=3 model_identity=  0.56 model_si_identity=  1.17 beam_si_identity=  6.54 model_swap=  0.46 model_si_swap=  0.79 beam_si_swap=  4.69 model_orbit=  0.51 model_si_orbit=  0.99 beam_si_orbit=  4.43
+{
+ "ckpt": "runs/setA/last.pt",
+ "step": 1500,
+ "n": 6,
+ "median": {
+  "model_identity": 0.408774683199593,
+  "model_si_identity": 0.6277273117666692,
+  "beam_si_identity": 8.504369570370093,
+  "model_swap": 0.11754326751325424,
+  "model_si_swap": -1.1201764894994444,
+  "beam_si_swap": 7.877429870390295,
+  "model_orbit": 0.417944266691785,
+  "model_si_orbit": 0.6468617218898334,
+  "beam_si_orbit": 8.222141274688465
+ }
+}
