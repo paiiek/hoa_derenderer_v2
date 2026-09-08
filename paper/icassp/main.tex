@@ -337,9 +337,9 @@ windows against \SI{76.3}{\percent} for the full model, which loses
 \SI{0.00}{\dB}. Synthetic val agrees. % NUMBERS: V2-PIT-SEL
 Training the same backbone with the uPIT cost and exactly $k_{\max}$ slots turns
 that oracle reading into a deployable learned fixed-$k$ baseline: separation
-indistinguishable from the full model (\SI{13.60}{\dB} blind, \SI{-0.43}{\dB}
-$[-0.93,+0.57]$ paired), count accuracy \num{0.39} against \num{0.66}, and
-over-counting on \SI{52.5}{\percent} of windows.
+indistinguishable from the full model (\SI{13.60}{\dB} blind, paired
+$-0.43$ $[-0.93,+0.57]$; strict $-0.57$ $[-1.24,-0.04]$), count accuracy
+\num{0.39} against \num{0.66}, and over-counting on \SI{52.5}{\percent} of windows.
 % NUMBERS: V2-R-PIT_Q4
 The set cost therefore buys selection and counting, not separation.
 
