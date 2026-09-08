@@ -9,7 +9,7 @@ Seungryeol Paik<sup>1,2</sup>
 
 This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).
 
-**Status: learned fixed-k baselines (chain R) training as of 2026-09-08.** Their results are not in the paper and not in this repository.
+**Status (2026-09-08 20:00):** the first chain-R run, the learned fixed-slot uPIT baseline `pit_q4`, is finished and in the paper (Table 2 and Sec. 5, NUMBERS row V2-R-PIT_Q4); `libri_only` and `slot_fixed` are still training and are not in the paper.
 
 ## What it is
 

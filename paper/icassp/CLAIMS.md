@@ -121,3 +121,12 @@ two held-out reads are closed.
   and training-scene wording, §6's image-source detail (already in §3) and §7.
   No number was dropped (gate MISSING: none).
 - No font or margin shrinking was used to reach 4 pages.
+
+- **V2-R-PIT_Q4 (2026-09-08, §4 baseline paragraph, §5 uPIT paragraph, Table 2 row).**
+  The deployable learned fixed-$k$ baseline: same backbone, uPIT cost, exactly
+  $k_{\max}=4$ query slots, cfg A otherwise identical, best.pt@37000, tuning
+  split n=80. Sentences bound to the row: separation indistinguishable from the
+  full model (13.60 dB blind; paired −0.43 [−0.93,+0.57]), count accuracy 0.39
+  against 0.66, over-counting 52.5 % of windows, Δ vs classic +10.07
+  [+6.03,+11.48]. Tuning/synthetic only, no test read. The oracle sentence
+  (V2-PIT-SEL) is kept; the new evidence is deployable, not oracle.

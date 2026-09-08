@@ -1,7 +1,7 @@
-updated: 2026-09-08 17:39:34  (chain R)
+updated: 2026-09-08 19:59:37  (chain R)
 units: v2-chain-R.service=running v2-memwd.service=running v2-progress-R.service=running 
-host: used 8319 MB, avail 23558 MB; watchdog hits: 0
-pit_q4: step 36550/40000 (2.249468975067139s/step, train ETA 09-08 19:48) | val@36000: si_sdr 9.07 ang 22.2 k_acc 0.81 qdiv -9.1
-libri_only: not started
+host: used 12992 MB, avail 18885 MB; watchdog hits: 0
+pit_q4: DONE (evaluated)
+libri_only: step 100/40000 (2.281220917701721s/step, train ETA 09-09 21:16) | 
 slot_fixed: not started
-chain log: 09-07 18:44:12 TRAIN pit_q4 start (resume from 0) args: --cost pit --n-queries 4
+chain log: 09-08 19:53:47 TRAIN libri_only start (resume from 0) args: --train-split train100 --data-dir 

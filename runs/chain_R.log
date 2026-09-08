@@ -1,2 +1,8 @@
 09-07 18:44:11 === chain_R driver start (gpu 1, steps 40000) ===
 09-07 18:44:12 TRAIN pit_q4 start (resume from 0) args: --cost pit --n-queries 4
+09-08 19:49:18 TRAIN pit_q4 exit 0
+09-08 19:49:18 EVAL synth pit_q4
+09-08 19:52:24 EVAL dml val pit_q4
+09-08 19:53:09 EVAL oracle-sel pit_q4
+09-08 19:53:47 DONE pit_q4
+09-08 19:53:47 TRAIN libri_only start (resume from 0) args: --train-split train100 --data-dir 

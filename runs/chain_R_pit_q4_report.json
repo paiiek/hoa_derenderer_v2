@@ -1,0 +1,34 @@
+{
+ "base": {
+  "dml": "runs/final_dml_A.json",
+  "synth": "runs/final_synth_A.json",
+  "step": 38000
+ },
+ "runs": {
+  "pit_q4": {
+   "step": 37000,
+   "median_model_blind": 13.598092794418335,
+   "paired_model_blind_minus_setA": [
+    -0.42798344294230084,
+    -0.9270199139912938,
+    0.5717461903889962
+   ],
+   "verdict": "indistinguishable",
+   "k_acc": 0.3875,
+   "k3_acc": 0.3023255813953488,
+   "k3_over": 25,
+   "n_k3": 43,
+   "synth_model_k": 8.66377736965956,
+   "paired_deg_minus_setA": [
+    -1.298099399254883,
+    -1.7920424953616738,
+    0.2573674312148846
+   ],
+   "paired_model_k_minus_setA": [
+    -0.5621085809543729,
+    -1.1076320012410488,
+    -0.20468870798746508
+   ]
+  }
+ }
+}
