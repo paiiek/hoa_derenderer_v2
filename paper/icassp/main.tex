@@ -45,7 +45,7 @@ ambisonics, under a Hungarian matching to the true sources. On a pre-registered
 rendered held-out read, the \num{5.3}\,M-parameter model beats our companion
 submission's known-count classical chain by \SI{+7.23}{\dB} paired median
 SI-SDR; a disjoint second read gives \SI{+6.22}{\dB}, and the gain survives
-oracle trajectories, so the separator carries it. Ablating the set cost to utterance-level PIT leaves
+oracle trajectories, so the gain does not come from better trajectories. Ablating the set cost to utterance-level PIT leaves
 separation intact and destroys selection. The count head is correct in
 \SI{37}{\percent} of three-source windows and direction stays $5\times$ worse
 than the front end on read A, so we deliver a hybrid arm.
@@ -95,7 +95,7 @@ separation rather than to counting or localisation, since supplying the true
 count moves the headline by
 \SI{0.21}{\dB} % NUMBERS: V2-G2-TEST-1
 and direction must still come from the classical front end. The corpus is
-rendered rather than recorded, and the results come from one model, one GPU and
+rendered rather than recorded, and the results come from one model and
 two seeds.
 
 \vspace{-6pt}
@@ -352,7 +352,7 @@ indistinguishable from the full model (\SI{13.60}{\dB} blind, paired
 $-0.43$ $[-0.93,+0.57]$; strict $-0.57$ $[-1.24,-0.04]$), count accuracy
 \num{0.39} against \num{0.66}, and over-counting on \SI{52.5}{\percent} of windows.
 % NUMBERS: V2-R-PIT_Q4
-The set cost therefore buys selection and counting, not separation.
+On the tuning split, the set cost therefore buys selection and counting, not separation.
 
 Dropping only the angular term ($w_{\mathrm{ang}}{=}0$ in cost and loss) costs
 less on separation, \SI{+7.12}{\dB} $[+3.78,+8.68]$ against \SI{+9.52}{\dB} for
@@ -427,7 +427,7 @@ confined angular metrics to the 14 records with a defined reference, leaving
 \num{13} fully in-scope windows whose medians, classic \ang{5.47}
 $[3.78,26.35]$, model \ang{19.58} and combined \ang{33.7}
 $[5.59,65.38]$, % NUMBERS: V2-G2-TEST-2
-are too wide to establish anything. A re-spatialisation decomposition (synthetic
+are too wide to support a conclusion. A re-spatialisation decomposition (synthetic
 val, $n=40$) shows the asymmetry from the other side: true trajectories are
 worth \SI{+6.82}{\dB} $[+4.42,+8.35]$ (40/40) against \SI{+0.42}{\dB}
 $[+0.22,+0.74]$ for true stems. On true trajectories the model's stems beat
@@ -464,7 +464,7 @@ the existence threshold buys accuracy (\num{0.56} at $\tau=0.3$ to \num{0.75} at
 $\tau=0.7$) at the cost of SI-SDR (\num{13.38} to \num{12.65}), % NUMBERS: V2-COUNT-1
 and transplanting v1's existence counter counts better (\num{0.75}) only by
 under-counting, at \num{10.27} SI-SDR, % NUMBERS: V2-COMB-3
-so the counting error must be addressed in training.
+so neither inference-time lever addresses the counting error.
 
 \emph{Limitations.} The tuning-split gain (\SI{+9.5}{\dB}) exceeds both held-out
 gains (\SI{+7.2}{\dB},
@@ -482,7 +482,7 @@ asymmetric: against the model in input order, in its favour in training data.
 \label{sec:conclusion}
 
 Training existence, trajectory and stem jointly under a Hungarian matching makes
-counting and linking consequences of the assignment and beats a known-$k$
+counting and linking consequences of the assignment and beats our companion's known-$k$
 classical chain by \num{+7.23} and \SI{+6.22}{\dB} on two held-out
 reads. % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
 A stem-only cost separates as well but cannot count, and direction is weaker:
