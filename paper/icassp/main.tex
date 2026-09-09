@@ -14,11 +14,6 @@
 \sisetup{detect-weight=true,detect-family=true,retain-explicit-plus}
 \usepackage[T1]{fontenc}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-% ICASSP 2027 kit: 9 pt floor for ALL text. article's \thanks footnote would set
-% the funding line in 8 pt, so raise the footnote size to \small (9 pt).
-\makeatletter
-\renewcommand{\footnotesize}{\small}
-\makeatother
 \emergencystretch=2em
 \setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
 \setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
@@ -33,7 +28,7 @@
 \title{Counting, Linking and Separating at Once:\\
 Set-Prediction De-rendering of Higher-Order Ambisonic Scenes}
 
-\name{Seungryeol Paik$^{1,2}$\thanks{This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).}}
+\name{Seungryeol Paik$^{1,2}$\thanks{\small This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).}}
 \address{$^1$KAIST InnoCORE AI Meta-Scientist, Korea Advanced Institute of Science and Technology (KAIST)\\
 $^2$Department of Intelligence and Information, Seoul National University (SNU)}
 
@@ -50,10 +45,10 @@ ambisonics, under a Hungarian matching to the true sources. On a pre-registered
 rendered held-out read, the \num{5.3}\,M-parameter model beats our companion
 submission's known-count classical chain by \SI{+7.23}{\dB} paired median
 SI-SDR; a disjoint second read gives \SI{+6.22}{\dB}, and the gain survives
-oracle trajectories. Ablating the set cost to utterance-level PIT leaves
+oracle trajectories, so the separator carries it. Ablating the set cost to utterance-level PIT leaves
 separation intact and destroys selection. The count head is correct in
 \SI{37}{\percent} of three-source windows and direction stays $5\times$ worse
-than the front end, so we deliver a hybrid arm.
+than the front end on read A, so we deliver a hybrid arm.
 \end{abstract}
 
 \begin{keywords}

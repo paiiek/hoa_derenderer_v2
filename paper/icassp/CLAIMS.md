@@ -182,4 +182,4 @@ ICASSP 2027 paper kit의 9 pt 하한을 적용하면서 **수치는 하나도 �
 - **초록 150 단어**(kit 상한). 초록에서 뺀 수치(23.1, 4.25, 4.96)는 **§5 본문에 그대로** 있고,
   5.3 M·+7.23·+6.22·37 %·5x는 초록에 남겼다.
 - 이전 "no font or margin shrinking" 및 `\resizebox` 관련 서술은 **폐기**: `\resizebox`는 전부
-  제거되었고 표는 `\small`(9 pt) 자연 크기다. 각주는 `\footnotesize`를 `\small`로 재정의해 9 pt.
+  제거되었고 표는 `\small`(9 pt) 자연 크기다. 각주(연구비 문장)는 `\thanks{\small ...}`로 9 pt.
