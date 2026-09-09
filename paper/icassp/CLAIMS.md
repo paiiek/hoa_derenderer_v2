@@ -130,3 +130,39 @@ two held-out reads are closed.
   against 0.66, over-counting 52.5 % of windows, Δ vs classic +10.07
   [+6.03,+11.48]. Tuning/synthetic only, no test read. The oracle sentence
   (V2-PIT-SEL) is kept; the new evidence is deployable, not oracle.
+
+## 프레이밍 패스 2026-09-09 (수치 불변)
+
+Wording-only pass for conservative reviewers; **no ledger row changed, no number
+added or removed** (`check_tex_numbers.py --distinct`, MISSING none / ADDED none;
+the only allow-listed tokens are the ORCID URL another lane inserted into the
+address block and the `\\[-2pt]` of the deleted `split` environment).
+`% NUMBERS:` tag count 49 -> 49. Sentence-level old -> new is in
+`REVIEW_2026-09-07b_cold.md` §「프레이밍 패스 2026-09-09」.
+
+Rows whose *sentence* changed while the value stayed identical:
+
+- **V2-G2-TEST-1** — abstract now reads "…(23.1 vs 4.25), so the hybrid arm,
+  which recovers 4.96 there, is the deliverable"; §5 merges the strict-scoring
+  and count-oracle sentences ("so the gain depends on neither convention nor
+  count"). Each number keeps its own `% NUMBERS:` tag.
+- **V2-G2-TEST-1 / V2-G2-TEST-2** — §1 states the two reads in one clause
+  instead of two sentences.
+- **V2-PIT-SEL / V2-R-PIT_Q4** — the "selection and counting, not separation"
+  reading is now also an explicit **contribution** in §1 (no new number; the
+  oracle upper bound and the deployable arm are still never mixed in a sentence).
+- **V2-ORDER3** — the order-matched control is additionally named in §1 as a
+  fairness clause ("shows that comparison to be the one unfavourable to us");
+  the numbers stay only in §4.
+
+New citations (no numbers in text): `lee2024septda`, `zhu2021multidecoder`,
+`guzik2022ntf` in §2; `guzik2024ambisonic` added to `refs.bib` but **not cited**
+(page budget). All four bibtex entries are copied verbatim from
+`docs/PRIOR_ART_DEEP_2026-09-09.md` §7 (verified against primary sources).
+
+Layout note superseding the earlier "no font or margin shrinking" bullet: the
+page budget for the related-work paragraph was paid by prose compression plus
+**scaling of existing floats** — eq. (2) collapsed from a two-line `split` to one
+line, Fig. 1 to `0.38\columnwidth`, Table 1 to `\resizebox{0.95\textwidth}`,
+Table 2 to `\resizebox{0.88\columnwidth}`. Margins and the document font are
+untouched.
