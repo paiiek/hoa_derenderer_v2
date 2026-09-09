@@ -166,3 +166,20 @@ page budget for the related-work paragraph was paid by prose compression plus
 line, Fig. 1 to `0.38\columnwidth`, Table 1 to `\resizebox{0.95\textwidth}`,
 Table 2 to `\resizebox{0.88\columnwidth}`. Margins and the document font are
 untouched.
+
+## 형식 준수 패스 2026-09-09 (수치 불변, Fig. 1 삭제)
+
+ICASSP 2027 paper kit의 9 pt 하한을 적용하면서 **수치는 하나도 바뀌지 않았다**
+(`check_tex_numbers.py --distinct`: MISSING none / ADDED none; `% NUMBERS:` 49 -> 49).
+
+- **Fig. 1 (`fig_window_delta`) 삭제.** 9 pt 글자로 `width=\columnwidth`에 넣으면 어떤 높이로도
+  4쪽에 들어가지 않는다(1.85/1.50/1.30/1.15 in 전부 6쪽). 그림이 그리던 수치는 전부
+  **표 1과 §5**에 있으므로 distinct 수치 집합은 불변이고, 원장 id `V2-G2-TEST-1`/`V2-G2-TEST-2`는
+  표 1 블록의 주석으로 옮겨 태그 수를 유지했다. 재생성 경로는
+  `PAPER_FIG_PROFILE=icassp PAPER_FIG1_HEIGHT=<in> python3 tools/paper_figs.py`.
+- **표 헤더·팔 이름 축약**(값 불변): 표 1의 `$\Delta$ blind $-$ classic` -> `$\Delta$ blind`
+  (정의는 캡션), `model_blind` -> `blind`; 표 2의 팔 이름 6건. 행·수치·구간 불변.
+- **초록 150 단어**(kit 상한). 초록에서 뺀 수치(23.1, 4.25, 4.96)는 **§5 본문에 그대로** 있고,
+  5.3 M·+7.23·+6.22·37 %·5x는 초록에 남겼다.
+- 이전 "no font or margin shrinking" 및 `\resizebox` 관련 서술은 **폐기**: `\resizebox`는 전부
+  제거되었고 표는 `\small`(9 pt) 자연 크기다. 각주는 `\footnotesize`를 `\small`로 재정의해 9 pt.
