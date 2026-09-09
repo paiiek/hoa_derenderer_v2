@@ -37,18 +37,19 @@ $^2$Department of Intelligence and Information, Seoul National University (SNU)}
 
 \begin{abstract}
 De-rendering a higher-order ambisonic (HOA) mixture separates an unknown number
-of moving sources, recovering each one's dry stem and trajectory. For a classical chain the hard part is selection rather than separation: the
-count and the peak-to-track link. A set-prediction de-renderer removes both. Its queries emit an
-existence probability, a per-frame direction and a complex dry stem from
-third-order ambisonics, matched to the sources by a Hungarian assignment.
+of moving sources, recovering their dry stems and trajectories. For a classical
+chain the hard part is selection rather than separation: it must decide the
+count and the peak-to-track link. A set-prediction de-renderer removes both. Its
+queries emit an existence probability, a per-frame direction and a complex dry
+stem from third-order ambisonics, matched to sources by a Hungarian assignment.
 On a pre-registered rendered held-out read, the \num{5.3}\,M-parameter model
-beats a concurrent submission's known-count classical chain by
-\SI{+7.23}{\dB} paired median SI-SDR. A disjoint second read gives
+beats a known-count classical chain by
+\SI{+7.23}{\dB} paired median SI-SDR. A disjoint read gives
 \SI{+6.22}{\dB}; the gain survives oracle trajectories. On the tuning split,
 ablating the set cost to utterance-level PIT leaves separation intact under
-oracle selection and destroys selection. The count head is correct in
-\SI{37}{\percent} of three-source windows, and direction stays $5\times$ worse
-than the front end on read A, so we add a hybrid arm.
+oracle selection and destroys it. The count head is correct in
+\SI{37}{\percent} of three-source windows; direction stays $5\times$ worse
+than the front end on read A, hence the hybrid arm.
 \end{abstract}
 
 \begin{keywords}
@@ -206,7 +207,7 @@ Read & Subset & $n$ & \texttt{classic} & \texttt{oracle\_ref} & \texttt{blind} &
 % NUMBERS: V2-G2-TEST-1 (strict median, read A)
 % NUMBERS: V2-G2-TEST-1 (count-oracle median, read A)
 % NUMBERS: V2-G2-TEST-1 (model_blind vs oracle_ref, read A)
-\textbf{A}: split of \cite{paik2027v1}
+\textbf{A}: original split
  & all          & 80 & 5.37 & 5.94 & 11.34 & \textbf{+7.23} $[+4.22,+8.73]$ & +7.24 $[+4.42,+8.64]$ & 65/80 \\
  & count oracle & 80 & 5.37 & 5.94 & 12.41$^{\dagger}$ & +7.44 $[+4.94,+8.86]$ & & \\
  & $k=2$        & 37 &      &      &       & +8.65 & & \\
@@ -276,8 +277,8 @@ least \SI{+3}{\dB}, strict scoring a mandatory secondary metric. A second, disjo
 sample-dropout artefact had made unusable and untouched by any model or read,
 was read the same way, under the weaker rule ``interval excludes
 zero'' because its domain differs, with mandatory decompositions by group and
-$k$. The paired median is primary because the rule fixed it; \cite{paik2027v1} uses the
-paired mean, its effect being sparse, and scores \num{160} windows to our
+$k$. The paired median is primary because the rule fixed it; the concurrent
+submission \cite{paik2027v1} uses the paired mean, its effect being sparse, and scores \num{160} windows to our
 \num{80}. No further read will be made without a new pre-registration;
 everything else is tuning split (val) or synthetic val, labelled as such.
 
