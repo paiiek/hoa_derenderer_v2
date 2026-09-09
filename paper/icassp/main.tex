@@ -45,7 +45,8 @@ ambisonics, under a Hungarian matching to the true sources. On a pre-registered
 rendered held-out read, the \num{5.3}\,M-parameter model beats our companion
 submission's known-count classical chain by \SI{+7.23}{\dB} paired median
 SI-SDR; a disjoint second read gives \SI{+6.22}{\dB}, and the gain survives
-oracle trajectories, so the gain does not come from better trajectories. Ablating the set cost to utterance-level PIT leaves
+oracle trajectories, so it does not come from better trajectories. Ablating
+the set cost to utterance-level PIT leaves
 separation intact and destroys selection. The count head is correct in
 \SI{37}{\percent} of three-source windows and direction stays $5\times$ worse
 than the front end on read A, so we deliver a hybrid arm.
@@ -109,7 +110,7 @@ orders its outputs by PIT, on single-channel speech; Multi-Decoder DPRNN
 count-then-separate arrangement our uPIT contrast poses inside one architecture;
 and Guzik and Kowalczyk \cite{guzik2022ntf} track and separate moving sources in
 the spherical harmonic domain, but with a known count, a non-learned tensor
-factorisation and no trajectory output. MFTS \cite{wu2025trajectories} also
+factorisation \cite{guzik2024ambisonic} and no trajectory output. MFTS \cite{wu2025trajectories} also
 emits per-frame trajectories, so trajectory output is not new either, but it
 takes first-order input, its count must be pre-specified, and its permutation is
 resolved by utterance-level PIT \cite{kolbaek2017,yu2017pit}. Kienegger
@@ -440,9 +441,9 @@ resynthesis.
 \label{sec:analysis}
 
 The aggregate gain conceals a failure at the higher source count. At $k=3$ on
-split A the gain falls to \SI{+3.51}{\dB} and the count head is correct in only
-\SI{37}{\percent} of those 43 windows, over-counting to four in 19 and to two in
-eight, against \SI{86}{\percent} correct and \SI{+8.65}{\dB} at $k=2$. Accuracy
+split A the gain falls to \SI{+3.51}{\dB} and, of those 43 windows, the count
+head is correct in only \SI{37}{\percent}, over-counting to four in 19 and to
+two in eight, against \SI{86}{\percent} correct and \SI{+8.65}{\dB} at $k=2$. Accuracy
 over the 80 windows is \num{0.60} at \SI{27.5}{\percent}
 over-counts, % NUMBERS: V2-G2-TEST-1
 and read B is sharper still at \SI{25}{\percent}. % NUMBERS: V2-G2-TEST-2
