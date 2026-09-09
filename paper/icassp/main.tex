@@ -15,11 +15,11 @@
 \usepackage[T1]{fontenc}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \emergencystretch=2em
-\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{2pt}
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{1pt}
 \setlength{\belowcaptionskip}{1pt}
-\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
 \setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
 \setlength{\abovedisplayshortskip}{2pt}
@@ -98,7 +98,7 @@ and direction must still come from the classical front end. The corpus is
 rendered rather than recorded, and the results come from one model, one GPU and
 two seeds.
 
-\vspace{-2pt}
+\vspace{-6pt}
 \section{Related work}
 \label{sec:related}
 
@@ -125,7 +125,7 @@ assignment at once; we then measure what that cost buys. The backbone components
 are standard: TF-GridNet \cite{wang2023tfgridnet,espnet2018}, DETR-style query
 decoding \cite{carion2020} and Hungarian assignment \cite{kuhn1955}.
 
-\vspace{-2pt}
+\vspace{-6pt}
 \section{Method}
 \label{sec:method}
 
@@ -186,19 +186,18 @@ gains within \SI{\pm5}{\dB}, and random-walk trajectories at
 Generating one scene costs \SI{0.54}{\second}, % NUMBERS: V2-G1-1
 so scenes are made on the fly. Training uses AdamW \cite{loshchilov2019} at peak learning rate \num{1e-3},
 batch \num{2} with \num{2}-step accumulation, for \num{40000} steps, the
-reported checkpoint being the best-validation one at step \num{38000}, % NUMBERS: V2-CFG
+reported checkpoint the best-validation one at step \num{38000}, % NUMBERS: V2-CFG
 about \SI{24.5}{\hour} on one GTX 2080 Ti, a small budget. % NUMBERS: V2-TRAIN-COST
 
 \begin{table*}[!t]
 \caption{Held-out reads, each performed exactly once under a rule fixed
-beforehand. Values are per-window medians in \si{\dB} (SI-SDR on dry stems); $\Delta$ columns are
-paired medians with moving-block bootstrap \SI{95}{\percent} intervals.
+beforehand. Values are per-window medians in \si{\dB} (SI-SDR on dry stems);
+$\Delta$ columns are paired medians of \texttt{model\_blind} $-$
+\texttt{classic} with moving-block bootstrap \SI{95}{\percent} intervals,
+$\Delta$ strict the same under strict scoring, which charges surplus outputs.
 \texttt{blind} = count from the existence head, \texttt{model\_k} = count oracle
-(reported, never a criterion), \texttt{strict} charges surplus outputs,
-\texttt{classic} is the known-$k$ classical chain of \cite{paik2027v1} and
-\texttt{oracle\_ref} its oracle-trajectory arm. $\Delta$ blind $=$
-\texttt{model\_blind} $-$ \texttt{classic}, $\Delta$ strict the same under strict
-scoring.}
+(reported, never a criterion), \texttt{classic} is the known-$k$ classical chain
+of \cite{paik2027v1} and \texttt{oracle\_ref} its oracle-trajectory arm.}
 \label{tab:main}
 \centering
 \small
@@ -207,9 +206,12 @@ scoring.}
 \toprule
 Read & Subset & $n$ & \texttt{classic} & \texttt{oracle\_ref} & \texttt{blind} & $\Delta$ blind & $\Delta$ strict & wins \\
 \midrule
-% NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2 (the per-window draws that Fig. 1 plotted
-% until 2026-09-09, when the 9 pt floor cost it its space, are these two reads)
 % NUMBERS: V2-G2-TEST-1 (all rows in this block)
+% The three sentences that restated these rows in prose were cut for the ICASSP
+% page budget on 2026-09-09; their tags live here with the rows they cited:
+% NUMBERS: V2-G2-TEST-1 (strict median, read A)
+% NUMBERS: V2-G2-TEST-1 (count-oracle median, read A)
+% NUMBERS: V2-G2-TEST-1 (model_blind vs oracle_ref, read A)
 \textbf{A}: v1 split
  & all          & 80 & 5.37 & 5.94 & 11.34 & \textbf{+7.23} $[+4.22,+8.73]$ & +7.24 $[+4.42,+8.64]$ & 65/80 \\
  & count oracle & 80 & 5.37 & 5.94 & 12.41$^{\dagger}$ & +7.44 $[+4.94,+8.86]$ & & \\
@@ -229,7 +231,7 @@ Read & Subset & $n$ & \texttt{classic} & \texttt{oracle\_ref} & \texttt{blind} &
 \end{tabular}
 \end{table*}
 
-\vspace{-2pt}
+\vspace{-6pt}
 \section{Evaluation protocol}
 \label{sec:protocol}
 
@@ -282,22 +284,20 @@ or read, was registered and read the same way, under the weaker rule ``interval
 excludes zero'' because its domain differs, with mandatory decompositions by
 group and by $k$. The paired median is primary here because the rule fixed it;
 the companion submission uses the paired mean, its effect being sparse, and
-scores \num{160} windows to our \num{80}. No further read of either split will
-be made without a new pre-registration, and everything else below is tuning
-split (val) or synthetic val, labelled as such.
+scores \num{160} windows to our \num{80}. No further read will be made without
+a new pre-registration; everything else below is tuning split (val) or synthetic
+val, labelled as such.
 
-\vspace{-2pt}
+\vspace{-6pt}
 \section{Results}
 \label{sec:results}
 
-The model passes the fixed decision rule on both held-out reads
-(Table~\ref{tab:main}), beating \texttt{classic} on split A by a paired median
+The model passes the fixed decision rule on both held-out reads, beating
+\texttt{classic} on split A by a paired median
 of \SI{+7.23}{\dB} $[+4.22,+8.73]$ % NUMBERS: V2-G2-TEST-1
-over 65 of 80 windows. Strict scoring gives
-\SI{+7.24}{\dB} $[+4.42,+8.64]$ % NUMBERS: V2-G2-TEST-1
-and the true count moves the median only to
-\SI{+7.44}{\dB}, % NUMBERS: V2-G2-TEST-1
-so the gain depends on neither convention nor count. The second read reproduces
+over 65 of 80 windows (Fig.~\ref{fig:delta}). Strict scoring and the true count
+move the median hardly at all (Table~\ref{tab:main}),
+so the gain depends on neither convention nor count; the second read reproduces
 it at \SI{+6.22}{\dB} $[+4.32,+7.98]$ over 63 of
 80 windows. % NUMBERS: V2-G2-TEST-2
 Its mandatory group decomposition is uneven: the expedition-only subset gives
@@ -305,9 +305,20 @@ Its mandatory group decomposition is uneven: the expedition-only subset gives
 static, zero-elevation, anechoic material being a much smaller domain; sign,
 magnitude and structure nevertheless survive the change of held-out set.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_window_delta_overlay}
+\vspace{-7pt}
+\caption{Per-window $\Delta$ (SI-SDR) against \texttt{classic}, each read's
+windows sorted with improvements first; dashed lines are the paired medians.}
+% NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
+\label{fig:delta}
+\vspace{-8pt}
+\end{figure}
+
 Most of the margin is due to the separator: the model also beats
-\texttt{oracle\_ref}, the same chain given the true trajectories (\num{11.34}
-against \num{5.94} on read A), % NUMBERS: V2-G2-TEST-1
+\texttt{oracle\_ref}, the same chain given the true trajectories
+(Table~\ref{tab:main}),
 so the gain cannot be credited to removing the discrete decisions, which a
 perfect front end would supply. What remains is multichannel complex spectral
 mapping instead of a beamformer and a mask.
@@ -398,7 +409,7 @@ Arm & SI-SDR & $k$ acc.\ & $\Delta$ vs classic / note \\
 \quad second seed & 9.46  & 0.41 & $+5.28\,[+4.32,+8.72]$ \\
 \bottomrule
 \end{tabular}
-\vspace{-4pt}
+\vspace{-6pt}
 \end{table}
 
 The advantage does not extend to direction. On split A the model's median
@@ -407,8 +418,8 @@ MUSIC, % NUMBERS: V2-G2-TEST-1
 five times worse. The combined arm pairs each model stem with a classical
 track, matched by direction then fixed for scoring, and recovers the angle where
 we can test it: \ang{4.96} on read A, % NUMBERS: V2-G2-TEST-1
-\ang{5.57} against \ang{5.04} on the tuning split with the pairing correct in
-\SI{92}{\percent} of assignments, % NUMBERS: V2-COMB-1
+\ang{5.57} against \ang{5.04} on the tuning split with
+\SI{92}{\percent} of pairings correct, % NUMBERS: V2-COMB-1
 and \ang{5.51} against \ang{4.74} on synthetic scenes ($n=60$). % NUMBERS: V2-COMB-2
 Recomputing the classical estimate inside the combined arm changes it by \ang{0.0}. % NUMBERS: V2-COMB-1, V2-G2-TEST-1
 Read B supports no angular conclusion and we draw none: its registered scope
@@ -424,7 +435,7 @@ beamformed ones by \SI{+1.43}{\dB}, % NUMBERS: V2-RESPAT-D
 so the re-render loss is the price of the direction head, not of stem
 resynthesis.
 
-\vspace{-2pt}
+\vspace{-6pt}
 \section{Analysis and limitations}
 \label{sec:analysis}
 
@@ -452,7 +463,7 @@ Inference-time levers (tuning split, exploratory) were null or negative: raising
 the existence threshold buys accuracy (\num{0.56} at $\tau=0.3$ to \num{0.75} at
 $\tau=0.7$) at the cost of SI-SDR (\num{13.38} to \num{12.65}), % NUMBERS: V2-COUNT-1
 and transplanting v1's existence counter counts better (\num{0.75}) only by
-under-counting, dropping SI-SDR to \num{10.27}, % NUMBERS: V2-COMB-3
+under-counting, at \num{10.27} SI-SDR, % NUMBERS: V2-COMB-3
 so the counting error must be addressed in training.
 
 \emph{Limitations.} The tuning-split gain (\SI{+9.5}{\dB}) exceeds both held-out
@@ -466,16 +477,16 @@ about \SI{2}{\dB} lower
 so the claim is the effect size, not the point estimate. The comparison is
 asymmetric: against the model in input order, in its favour in training data.
 
-\vspace{-2pt}
+\vspace{-6pt}
 \section{Conclusion}
 \label{sec:conclusion}
 
-Training existence, trajectory and dry stem jointly under a Hungarian matching
-makes counting and linking consequences of the assignment, and beats a known-$k$
-classical chain by \SI{+7.23}{\dB} and \SI{+6.22}{\dB} on two held-out
+Training existence, trajectory and stem jointly under a Hungarian matching makes
+counting and linking consequences of the assignment and beats a known-$k$
+classical chain by \num{+7.23} and \SI{+6.22}{\dB} on two held-out
 reads. % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
-A stem-only cost separates as well but cannot count, and direction remains
-weaker, so we recommend the hybrid arm.
+A stem-only cost separates as well but cannot count, and direction is weaker:
+hence the hybrid arm.
 
 \clearpage
 \bibliographystyle{IEEEbib}

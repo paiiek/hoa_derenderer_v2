@@ -78,6 +78,7 @@ FS_NOTE = 9.0 if ICASSP else 7.5
 FS_LEG = 9.0 if ICASSP else 6.5
 # height overridable so the four-page budget can be tuned without editing code
 FIG1_H = float(os.environ.get("PAPER_FIG1_HEIGHT", "1.85"))
+FIG1_OVERLAY_H = float(os.environ.get("PAPER_FIG1_OVERLAY_HEIGHT", "1.10"))
 FIG1_SIZE = (3.386, FIG1_H) if ICASSP else (3.45, 3.15)
 OUTDIR = "paper/icassp" if ICASSP else "paper"
 
@@ -117,6 +118,40 @@ def fig1():
                  handlelength=1.1, columnspacing=1.0, borderpad=0.1)
     fig.tight_layout(pad=0.35)
     out = os.path.join(ROOT, OUTDIR, "fig_window_delta.pdf")
+    fig.savefig(out)
+    plt.close(fig)
+    print("wrote", out)
+
+
+def fig1_overlay():
+    """ICASSP single-panel Fig. 1: both held-out reads overlaid in one axes.
+
+    Same JSONs, same `check()` assertions, same sorted per-window Delta as the
+    two-panel figure; only the layout changes, so the 9 pt floor of the paper
+    kit is met inside a panel short enough for the four-page budget.
+    """
+    print("Fig. 1 (overlay) checks:")
+    fig, a = plt.subplots(1, 1, figsize=(3.386, FIG1_OVERLAY_H))
+    for d, name, lab, col in ((TEST, "test", "read A", C_UP),
+                              (REC, "rec", "read B", C_DN)):
+        x, xs, k = deltas(d)
+        med, lo, hi, wins = check(name, x, d)
+        s = np.sort(x)[::-1]                      # improvements first
+        idx = np.arange(len(s))
+        a.step(idx, s, where="mid", lw=1.1, color=col, label=lab)
+        a.axhline(med, lw=0.8, ls="--", color=col)
+    a.axhline(0, lw=0.6, color="k")
+    a.set_ylabel(r"$\Delta$ SI-SDR (dB)", fontsize=FS, labelpad=1)
+    a.set_xlabel("window, sorted (improvements first)", fontsize=FS, labelpad=1)
+    a.tick_params(labelsize=FS_TICK, length=2, pad=1)
+    a.set_xlim(-0.5, 79.5)
+    for sp in ("top", "right"):
+        a.spines[sp].set_visible(False)
+    a.legend(fontsize=FS_LEG, ncol=2, loc="upper right", frameon=False,
+             handlelength=1.2, columnspacing=1.0, borderpad=0.0,
+             handletextpad=0.4)
+    fig.tight_layout(pad=0.25)
+    out = os.path.join(ROOT, OUTDIR, "fig_window_delta_overlay.pdf")
     fig.savefig(out)
     plt.close(fig)
     print("wrote", out)
@@ -177,6 +212,8 @@ if __name__ == "__main__":
     plt.rcParams.update({"font.size": FS, "pdf.fonttype": 42, "axes.linewidth": 0.6,
                          "font.family": "serif", "mathtext.fontset": "dejavuserif"})
     fig1()
+    if ICASSP:
+        fig1_overlay()
     if not ICASSP:
         # fig. 2 belongs to the eight-page draft only; do not rewrite it with the
         # ICASSP font profile.
