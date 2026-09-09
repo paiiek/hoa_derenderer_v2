@@ -65,9 +65,26 @@ def check(name, x, key):
     return med, lo, hi, wins
 
 
+# ICASSP 2027 profile: the paper kit sets a 9 pt floor for ALL text, figure text
+# included, and the figure is included at width=\columnwidth (244.69 pt = 3.386 in),
+# so the on-page size equals the size set here. PAPER_FIG_PROFILE=icassp switches
+# every fontsize to >= 9 pt, squats the panels to keep the four-page budget, and
+# writes into paper/icassp/. Unset, the function is byte-for-byte the old figure
+# used by the eight-page draft.
+ICASSP = os.environ.get("PAPER_FIG_PROFILE") == "icassp"
+FS = 9.0 if ICASSP else 8.0
+FS_TICK = 9.0 if ICASSP else 7.0
+FS_NOTE = 9.0 if ICASSP else 7.5
+FS_LEG = 9.0 if ICASSP else 6.5
+# height overridable so the four-page budget can be tuned without editing code
+FIG1_H = float(os.environ.get("PAPER_FIG1_HEIGHT", "1.85"))
+FIG1_SIZE = (3.386, FIG1_H) if ICASSP else (3.45, 3.15)
+OUTDIR = "paper/icassp" if ICASSP else "paper"
+
+
 def fig1():
     print("Fig. 1 checks:")
-    fig, ax = plt.subplots(2, 1, figsize=(3.45, 3.15), sharex=True)
+    fig, ax = plt.subplots(2, 1, figsize=FIG1_SIZE, sharex=True)
     for a, d, name, title in ((ax[0], TEST, "test", "held-out read A (v1 test split)"),
                               (ax[1], REC, "rec", "held-out read B (recovered split)")):
         x, xs, k = deltas(d)
@@ -84,22 +101,22 @@ def fig1():
         a.axhline(0, lw=0.6, color="k")
         a.axhspan(lo, hi, color="k", alpha=0.10, lw=0, zorder=0)
         a.axhline(med, lw=0.9, ls="--", color="k")
-        a.set_title(title, fontsize=8, pad=3)
-        a.set_ylabel(r"$\Delta$ SI-SDR (dB)", fontsize=8)
-        a.tick_params(labelsize=7, length=2, pad=1)
+        a.set_title(title, fontsize=FS, pad=3)
+        a.set_ylabel(r"$\Delta$ SI-SDR (dB)", fontsize=FS)
+        a.tick_params(labelsize=FS_TICK, length=2, pad=1)
         a.set_xlim(-0.5, len(s) - 0.5)
         for sp in ("top", "right"):
             a.spines[sp].set_visible(False)
         a.annotate(f"median {med:+.2f} [{lo:+.2f}, {hi:+.2f}] dB\n{wins}/80 windows improve",
                    xy=(0.98, 0.94), xycoords="axes fraction", ha="right", va="top",
-                   fontsize=7.5)
-    ax[1].set_xlabel("window, sorted (improvements first)", fontsize=8)
+                   fontsize=FS_NOTE)
+    ax[1].set_xlabel("window, sorted (improvements first)", fontsize=FS)
     h = [plt.Rectangle((0, 0), 1, 1, fc=c) for c in (C_UP, C_UP3, C_DN, C_DN3)]
     ax[0].legend(h, ["$k{=}2$ gain", "$k{=}3$ gain", "$k{=}2$ loss", "$k{=}3$ loss"],
-                 fontsize=6.5, ncol=2, loc="lower left", frameon=False,
+                 fontsize=FS_LEG, ncol=2, loc="lower left", frameon=False,
                  handlelength=1.1, columnspacing=1.0, borderpad=0.1)
     fig.tight_layout(pad=0.35)
-    out = os.path.join(ROOT, "paper/fig_window_delta.pdf")
+    out = os.path.join(ROOT, OUTDIR, "fig_window_delta.pdf")
     fig.savefig(out)
     plt.close(fig)
     print("wrote", out)
@@ -157,7 +174,10 @@ def fig2():
 
 
 if __name__ == "__main__":
-    plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42, "axes.linewidth": 0.6,
+    plt.rcParams.update({"font.size": FS, "pdf.fonttype": 42, "axes.linewidth": 0.6,
                          "font.family": "serif", "mathtext.fontset": "dejavuserif"})
     fig1()
-    fig2()
+    if not ICASSP:
+        # fig. 2 belongs to the eight-page draft only; do not rewrite it with the
+        # ICASSP font profile.
+        fig2()
