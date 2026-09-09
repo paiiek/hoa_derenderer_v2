@@ -25,7 +25,7 @@
 \setlength{\abovedisplayshortskip}{2pt}
 \setlength{\belowdisplayshortskip}{2pt}
 
-\title{Counting, Linking and Separating at Once:\\
+\title{What the Set Cost Buys:\\
 Set-Prediction De-rendering of Higher-Order Ambisonic Scenes}
 
 \name{Seungryeol Paik$^{1,2}$\thanks{\small This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).}}
@@ -37,17 +37,17 @@ $^2$Department of Intelligence and Information, Seoul National University (SNU)}
 
 \begin{abstract}
 De-rendering a higher-order ambisonic (HOA) mixture recovers each source's dry
-stem and its trajectory, the hard part being selection, not separation: a
-classical chain must decide the count and the peak-to-track link. We remove both
-decisions with a set-prediction de-renderer whose queries emit an existence
+stem and its trajectory, the hard part for a classical chain being selection,
+not separation: it must decide the count and the peak-to-track link. We remove
+both decisions with a set-prediction de-renderer whose queries emit an existence
 probability, a per-frame direction and a complex dry stem from third-order
 ambisonics, under a Hungarian matching to the true sources. On a pre-registered
 rendered held-out read, the \num{5.3}\,M-parameter model beats our companion
 submission's known-count classical chain by \SI{+7.23}{\dB} paired median
 SI-SDR; a disjoint second read gives \SI{+6.22}{\dB}, and the gain survives
-oracle trajectories, so it does not come from better trajectories. Ablating
-the set cost to utterance-level PIT leaves
-separation intact and destroys selection. The count head is correct in
+oracle trajectories. On the tuning split, ablating the set cost to
+utterance-level PIT leaves separation intact under oracle selection and destroys
+selection. The count head is correct in
 \SI{37}{\percent} of three-source windows and direction stays $5\times$ worse
 than the front end on read A, so we deliver a hybrid arm.
 \end{abstract}
@@ -80,24 +80,24 @@ We therefore ask what is gained when neither decision is made by the pipeline,
 and train a set-prediction de-renderer in the manner of DETR \cite{carion2020}.
 A fixed number of queries each emit an existence logit, a per-frame unit
 direction and a complex dry stem, matched to the true sources by a Hungarian
-assignment \cite{kuhn1955} inside the loss. A query is supervised to exist only
-when it wins a source and to carry that source's whole trajectory and stem, so
-the existence head counts and the matching links.
+assignment \cite{kuhn1955} inside the loss. A query exists only when it wins a
+source and carries that source's whole trajectory and stem, so the existence
+head counts and the matching links.
 
-We propose a set-prediction HOA de-renderer and report three things. It beats
+We propose a set-prediction HOA de-renderer. It beats
 \texttt{classic}, the classical chain of \cite{paik2027v1} given the true count,
 by \SI{+7.23}{\dB} paired median SI-SDR on the same rendered held-out split and
-again on a second, disjoint read; an order-matched control, degrading the whole
-classical chain to the model's input order, shows that comparison to be the one
-unfavourable to us. Replacing the set cost by utterance-level PIT, scored under
-a selection oracle and as a deployable fixed-slot arm, shows what the cost buys:
-selection and counting, not separation. The improvement is otherwise due to
-separation rather than to counting or localisation, since supplying the true
-count moves the headline by
-\SI{0.21}{\dB} % NUMBERS: V2-G2-TEST-1
+again on a second, disjoint read; an order-matched control (tuning split,
+exploratory), degrading the whole classical chain to the model's input order,
+shows that comparison to be the one unfavourable to us. Replacing the set cost
+by utterance-level PIT, scored under a selection oracle and as a deployable
+fixed-slot arm, isolates what the cost buys on the tuning split: counting and
+query ranking, at no cost and no benefit to separation. The improvement is
+otherwise due to separation: supplying the true count moves the headline by
+\SI{0.21}{\dB}, % NUMBERS: V2-G2-TEST-1
 and direction must still come from the classical front end. The corpus is
-rendered rather than recorded, and the results come from one model and
-two seeds.
+rendered rather than recorded, and the results come from one model and two
+seeds differing by \SI{2.06}{\dB}. % NUMBERS: V2-SEED-1
 
 \vspace{-6pt}
 \section{Related work}
@@ -122,7 +122,7 @@ the count through $J{+}1$ object slots, but removes permutation
 architecturally rather than by bipartite matching. Our contribution is the
 combination of order-$\ge3$ input, unknown count, moving sources, and one
 bipartite cost over existence, trajectory and stem that decides count, link and
-assignment at once; we then measure what that cost buys. The backbone components
+assignment at once, plus the measured decomposition of what that set cost buys. The backbone components
 are standard: TF-GridNet \cite{wang2023tfgridnet,espnet2018}, DETR-style query
 decoding \cite{carion2020} and Hungarian assignment \cite{kuhn1955}.
 
@@ -133,8 +133,7 @@ decoding \cite{carion2020} and Hungarian assignment \cite{kuhn1955}.
 \noindent\textbf{Task.} From a third-order ambisonic mixture
 $\mathbf{x}\in\mathbb{R}^{16\times T}$ (ACN/SN3D) with $k$ moving sources, $k$
 unknown and at most $k_{\max}=4$, recover a set
-$\{(\hat{e}_i,\hat{\mathbf{u}}_i(t),\hat{s}_i(t))\}$ of existence probabilities,
-per-frame unit directions and dry stems.
+$\{(\hat{e}_i,\hat{\mathbf{u}}_i(t),\hat{s}_i(t))\}$.
 
 \noindent\textbf{Architecture.} A \num{512}-point STFT with hop \num{256}
 (Hann, \SI{16}{\kHz}) transforms the mixture; real and imaginary parts of the
@@ -259,10 +258,12 @@ the whole chain (tuning split, exploratory) drops
 \texttt{classic} from \SI{4.41}{\dB} to \SI{2.59}{\dB} and widens the paired
 margin to \SI{+10.84}{\dB}
 $[+9.54,+13.07]$, % NUMBERS: V2-ORDER3
-so order 5 is the baseline less favourable to the model.
-The learned fixed-$k$ comparison is this backbone's uPIT ablation, scored on the
-tuning split as shipped, under a selection oracle, and as a deployable arm with
-$k_{\max}$ queries (\S\ref{sec:results}).
+so order 5 is the baseline less favourable to the model. The symmetric control,
+retraining the model at order 5, was not run. Every held-out comparison is
+therefore against the companion chain; the only learned comparison is
+same-backbone and tuning-split, this backbone's uPIT ablation as shipped, under
+a selection oracle, and as a deployable arm with $k_{\max}$ queries
+(\S\ref{sec:results}).
 
 \noindent\textbf{Windows, arms and scoring.} Each read scores $n=80$ windows of
 \SI{4}{\second} with $k\in\{2,3\}$, seed \num{0}, equal-RMS mixing, drawn and
@@ -286,8 +287,8 @@ excludes zero'' because its domain differs, with mandatory decompositions by
 group and by $k$. The paired median is primary here because the rule fixed it;
 the companion submission uses the paired mean, its effect being sparse, and
 scores \num{160} windows to our \num{80}. No further read will be made without
-a new pre-registration; everything else below is tuning split (val) or synthetic
-val, labelled as such.
+a new pre-registration; everything else is tuning split (val) or synthetic val,
+labelled as such.
 
 \vspace{-6pt}
 \section{Results}
@@ -296,15 +297,14 @@ val, labelled as such.
 The model passes the fixed decision rule on both held-out reads, beating
 \texttt{classic} on split A by a paired median
 of \SI{+7.23}{\dB} $[+4.22,+8.73]$ % NUMBERS: V2-G2-TEST-1
-over 65 of 80 windows (Fig.~\ref{fig:delta}). Strict scoring and the true count
-move the median hardly at all (Table~\ref{tab:main}),
-so the gain depends on neither convention nor count; the second read reproduces
-it at \SI{+6.22}{\dB} $[+4.32,+7.98]$ over 63 of
+over 65 of 80 windows (Fig.~\ref{fig:delta}). On read A, strict scoring and the
+true count move the median hardly at all (Table~\ref{tab:main}); the second read
+reproduces it at \SI{+6.22}{\dB} $[+4.32,+7.98]$ over 63 of
 80 windows. % NUMBERS: V2-G2-TEST-2
 Its mandatory group decomposition is uneven: the expedition-only subset gives
-\SI{+1.15}{\dB} $[-6.97,+11.56]$ and we claim nothing from it, seven windows of
-static, zero-elevation, anechoic material being a much smaller domain; sign,
-magnitude and structure nevertheless survive the change of held-out set.
+\SI{+1.15}{\dB} $[-6.97,+11.56]$, seven windows of static, zero-elevation,
+anechoic material, and we claim nothing from it; sign, magnitude and structure
+nevertheless survive the change of held-out set.
 
 \begin{figure}[t]
 \centering
@@ -319,9 +319,9 @@ windows sorted with improvements first; dashed lines are the paired medians.}
 
 Most of the margin is due to the separator: the model also beats
 \texttt{oracle\_ref}, the same chain given the true trajectories
-(Table~\ref{tab:main}),
+(Table~\ref{tab:main}), which are worth little to the chain,
 so the gain cannot be credited to removing the discrete decisions, which a
-perfect front end would supply. What remains is multichannel complex spectral
+perfect front end would supply; what remains is multichannel complex spectral
 mapping instead of a beamformer and a mask.
 
 
@@ -339,8 +339,8 @@ fail: \SI{1.71}{\dB} blind, \SI{-0.90}{\dB} $[-3.18,+1.89]$ against
 \texttt{classic}, and count accuracy \num{0.11} against
 \num{0.66}. % NUMBERS: V2-PIT, V2-G2
 Its stems, however, are not worse: scoring the best $k$-subset of its six
-queries against the references, a selection oracle and hence an upper bound, not
-a deployable number, gives \SI{15.12}{\dB}, a paired \SI{+10.70}{\dB}
+queries against the references, under a selection oracle, gives
+\SI{15.12}{\dB}, an upper bound and not a deployable number, a paired \SI{+10.70}{\dB}
 $[+9.05,+11.88]$ over \texttt{classic}, against \SI{13.47}{\dB} for the full
 model under the same oracle. What it loses is the existence head's ranking: its
 top $k$ by existence scores \SI{2.73}{\dB}, a loss of \SI{11.53}{\dB}
@@ -369,7 +369,8 @@ cure over-counting: 19 of 43 $k{=}3$ tuning windows against the full model's
 \caption{Tuning split (val) and synthetic val; no held-out read. Under oracle
 best-$k$ selection the stem-only (uPIT) cost separates, but its deployable arm
 cannot count. $\Delta$ = paired median against the v1 classical arm;
-\emph{upper bound} rows and \texttt{model\_k} use oracle information.}
+\emph{upper bound} rows and \texttt{model\_k} use oracle information.
+Synthetic-val rows carry no $\Delta$.}
 \label{tab:abl}
 \centering
 \small
@@ -422,14 +423,14 @@ we can test it: \ang{4.96} on read A, % NUMBERS: V2-G2-TEST-1
 \ang{5.57} against \ang{5.04} on the tuning split with
 \SI{92}{\percent} of pairings correct, % NUMBERS: V2-COMB-1
 and \ang{5.51} against \ang{4.74} on synthetic scenes ($n=60$). % NUMBERS: V2-COMB-2
-Recomputing the classical estimate inside the combined arm changes it by \ang{0.0}. % NUMBERS: V2-COMB-1, V2-G2-TEST-1
-Read B supports no angular conclusion and we draw none: its registered scope
-confined angular metrics to the 14 records with a defined reference, leaving
-\num{13} fully in-scope windows whose medians, classic \ang{5.47}
-$[3.78,26.35]$, model \ang{19.58} and combined \ang{33.7}
+Recomputing the classical estimate inside it changes it by \ang{0.0}. % NUMBERS: V2-COMB-1, V2-G2-TEST-1
+Read B supports no angular conclusion: its registered scope confined angular
+metrics to the 14 records with a defined reference, leaving \num{13} fully
+in-scope windows whose medians, classic \ang{5.47} $[3.78,26.35]$, model
+\ang{19.58} and combined \ang{33.7}
 $[5.59,65.38]$, % NUMBERS: V2-G2-TEST-2
-are too wide to support a conclusion. A re-spatialisation decomposition (synthetic
-val, $n=40$) shows the asymmetry from the other side: true trajectories are
+are too wide to read. A re-spatialisation decomposition (synthetic
+val, $n=40$) shows the same asymmetry: true trajectories are
 worth \SI{+6.82}{\dB} $[+4.42,+8.35]$ (40/40) against \SI{+0.42}{\dB}
 $[+0.22,+0.74]$ for true stems. On true trajectories the model's stems beat
 beamformed ones by \SI{+1.43}{\dB}, % NUMBERS: V2-RESPAT-D
@@ -464,8 +465,7 @@ Inference-time levers (tuning split, exploratory) were null or negative: raising
 the existence threshold buys accuracy (\num{0.56} at $\tau=0.3$ to \num{0.75} at
 $\tau=0.7$) at the cost of SI-SDR (\num{13.38} to \num{12.65}), % NUMBERS: V2-COUNT-1
 and transplanting v1's existence counter counts better (\num{0.75}) only by
-under-counting, at \num{10.27} SI-SDR, % NUMBERS: V2-COMB-3
-so neither inference-time lever addresses the counting error.
+under-counting, at \num{10.27} SI-SDR. % NUMBERS: V2-COMB-3
 
 \emph{Limitations.} The tuning-split gain (\SI{+9.5}{\dB}) exceeds both held-out
 gains (\SI{+7.2}{\dB},
@@ -482,10 +482,10 @@ asymmetric: against the model in input order, in its favour in training data.
 \section{Conclusion}
 \label{sec:conclusion}
 
-Training existence, trajectory and stem jointly under a Hungarian matching makes
-counting and linking consequences of the assignment and beats our companion's known-$k$
-classical chain by \num{+7.23} and \SI{+6.22}{\dB} on two held-out
-reads. % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
+A Hungarian matching over existence, trajectory and stem makes counting and
+linking consequences of the assignment, and beats our companion's
+known-$k$ classical chain, the only system we could run on this input, by
+\num{+7.23} and \SI{+6.22}{\dB} on two held-out reads. % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
 A stem-only cost separates as well but cannot count, and direction is weaker:
 hence the hybrid arm.
 

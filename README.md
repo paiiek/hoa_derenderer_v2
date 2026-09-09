@@ -1,7 +1,7 @@
 # Set-Prediction De-rendering of Higher-Order Ambisonic Scenes
 
 Companion code for the ICASSP 2027 submission
-**"Counting, Linking and Separating at Once: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes."**
+**"What the Set Cost Buys: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes."**
 
 Seungryeol Paik<sup>1,2</sup>
 <sup>1</sup> KAIST InnoCORE AI Meta-Scientist, Korea Advanced Institute of Science and Technology (KAIST)
@@ -136,7 +136,7 @@ because the delivered corpus carries no talker identity labels.
 ```bibtex
 @inproceedings{paik2027setderender,
   author    = {Seungryeol Paik},
-  title     = {Counting, Linking and Separating at Once: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes},
+  title     = {What the Set Cost Buys: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes},
   year      = {2026},
   note      = {Submitted to ICASSP 2027}
 }

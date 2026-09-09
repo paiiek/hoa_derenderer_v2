@@ -1,5 +1,11 @@
 # CLAIMS — every number in `paper/icassp/main.tex` and where it comes from
 
+**Title (2026-09-09, author-authorised):** *What the Set Cost Buys: Set-Prediction
+De-rendering of Higher-Order Ambisonic Scenes.* Previously *Counting, Linking and
+Separating at Once: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes*;
+changed under the final cold review (R-7) because two of the three advertised verbs
+are the paper's own stated limitations. No number changed with it.
+
 Same rule as `paper/CLAIMS.md`: a number may enter `main.tex` only with a
 `% NUMBERS: <id>` comment and a row here. Ids resolve in `docs/NUMBERS.md`
 unless the source column says otherwise. Exception (made explicit 2026-09-07,
@@ -40,7 +46,7 @@ numbers plus one new ledger row (`V2-ABL-NOANG`). Started 2026-09-02.
 | §5, Table 2 | four-query ablation. Wording fixed 2026-09-07 to "19 of 43 k=3 **tuning** windows against the full model's 14" so it cannot be confused with read A's 19-of-43 over-count (V2-G2-TEST-1) | val model_blind 11.63, paired +8.26 [+6.80,+9.81] vs classic; −0.82 [−1.32,+0.02] vs full (indistinguishable); k_acc 0.55; k=3 over-count 19/43 (full 14/43) | **V2-ABL-Q4** (2026-09-04) |
 | §5, Table 2 | two-block ablation. The text now writes the paired delta with its sign, **−1.87 dB**, and says "paired against the full model" | val model_blind 8.12, +5.15 [+4.18,+8.17] vs classic; −1.87 [−2.97,−0.93] vs full (differs); k_acc 0.53 | **V2-ABL-L2** (2026-09-04) |
 | §5, Table 2 | half-data ablation | val model_blind 12.74, +8.59 [+5.94,+10.56] vs classic; −0.26 [−0.82,+0.00] vs full (indistinguishable); k_acc 0.54 | **V2-ABL-HALF** (2026-09-04) |
-| §5, §6, Table 2 | second training seed (seed 1, otherwise identical). **2026-09-07**: the paired spread −2.06 [−3.53,−0.89] moved to the head of §5's ablation paragraph as an interpretation floor ("we do not interpret differences below about 2 dB"), and the four-query row is accordingly read as *failing to reduce* over-counting rather than increasing it. §6 keeps only the prose "about 2 dB lower (Table 2)"; the full row (9.46, +5.28 [+4.32,+8.72], k_acc 0.41) stays in Table 2 | **V2-SEED-1** (2026-09-07) |
+| §1, §5, §6, Table 2 | second training seed (seed 1, otherwise identical). **2026-09-07**: the paired spread −2.06 [−3.53,−0.89] moved to the head of §5's ablation paragraph as an interpretation floor ("we do not interpret differences below about 2 dB"), and the four-query row is accordingly read as *failing to reduce* over-counting rather than increasing it. **2026-09-09** (R-7 minor 6): §1's design-limit sentence now reads "one model and two seeds differing by 2.06 dB", reusing the same value with its own `% NUMBERS: V2-SEED-1` tag (tag count 49 -> 50). §6 keeps only the prose "about 2 dB lower (Table 2)"; the full row (9.46, +5.28 [+4.32,+8.72], k_acc 0.41) stays in Table 2 | **V2-SEED-1** (2026-09-07) |
 | §5 | ablation k_acc range | 0.45–0.55 vs full 0.66 | V2-ABL-NOANG/Q4/L2/HALF, V2-G2 |
 | Table 2 | strict val | 13.78, +9.97 [8.62,12.14] | V2-COMB-4 |
 | §6 | strict helps over-counting windows | +1.06 dB over 21 windows; correct-count windows bit-identical | V2-COMB-4 |
@@ -183,3 +189,22 @@ ICASSP 2027 paper kit의 9 pt 하한을 적용하면서 **수치는 하나도 �
   5.3 M·+7.23·+6.22·37 %·5x는 초록에 남겼다.
 - 이전 "no font or margin shrinking" 및 `\resizebox` 관련 서술은 **폐기**: `\resizebox`는 전부
   제거되었고 표는 `\small`(9 pt) 자연 크기다. 각주(연구비 문장)는 `\thanks{\small ...}`로 9 pt.
+
+
+## 2026-09-09 최종 냉정 리뷰(R-7) 상환 — 수치 불변
+
+문구만 고쳤다. `check_tex_numbers.py --distinct main_pre_final_2026-09-09.tex main.tex`
+= MISSING none / ADDED none (distinct 233 -> 233). 문장 단위 old -> new는
+`paper/icassp/REVIEW_2026-09-07b_cold.md` §「최종 냉정 리뷰 상환 2026-09-09」.
+
+- **제목 변경**(위 머리말).
+- **초록 150 -> 148 단어.** 뺀 것은 수치가 아니라 절 하나(", so it does not come from
+  better trajectories") 뿐이고, 그 주장은 바로 앞 "the gain survives oracle trajectories"가
+  이미 담고 있다. 초록의 수치 집합은 불변(5.3 M, +7.23, +6.22, 37 %, 5x).
+- **범위 라벨 3건 추가**(초록 uPIT 문장 = tuning split + oracle selection, §1 order-matched
+  대조 = tuning split/exploratory, §5 strict scoring = read A 한정). 값은 전부 그대로.
+- **리뷰가 제안한 "0.57 dB"(oracle_ref − classic)는 넣지 않았다**: 본문에 없는 새 수치라
+  ADDED none 게이트를 깬다. 대신 "which are worth little to the chain"로 말했고 두 값은
+  표 1에 있다.
+- **그림 1 재생성**(`bbox_inches="tight"`): y축 라벨·눈금 잘림 수정. `tools/paper_figs.py`가
+  원장 대비 자체 assert(+7.23 65/80, +6.22 63/80)를 통과했으므로 플롯된 값은 불변.
