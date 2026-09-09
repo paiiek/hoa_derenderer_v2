@@ -4,7 +4,7 @@ Companion code for the ICASSP 2027 submission
 **"Counting, Linking and Separating at Once: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes."**
 
 Seungryeol Paik<sup>1,2</sup>
-<sup>1</sup> InnoCORE AI Meta-Scientist, Korea Advanced Institute of Science and Technology (KAIST)
+<sup>1</sup> KAIST InnoCORE AI Meta-Scientist, Korea Advanced Institute of Science and Technology (KAIST)
 <sup>2</sup> Department of Intelligence and Information, Seoul National University (SNU)
 
 This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).
