@@ -9,7 +9,7 @@ Seungryeol Paik<sup>1,2</sup>
 
 This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).
 
-**Status (2026-09-08 20:00):** the first chain-R run, the learned fixed-slot uPIT baseline `pit_q4`, is finished and in the paper (Table 2 and Sec. 5, NUMBERS row V2-R-PIT_Q4); `libri_only` and `slot_fixed` are still training and are not in the paper.
+**Status (2026-09-09 22:00):** `pit_q4` and `libri_only` registered; `slot_fixed` training. Both are in the paper (Table 2 and Sec. 5, NUMBERS rows V2-R-PIT_Q4 and V2-R-LIBRI_ONLY); `libri_only`, trained with no corpus stems at all, keeps +6.36 dB over the classical chain.
 
 ## What it is
 

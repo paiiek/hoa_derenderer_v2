@@ -206,3 +206,9 @@
 - **돌아가는 것**: `v2-chain-R`(GPU1) `pit_q4` 35 350/40 000, ETA 19:44 → `libri_only` → `slot_fixed`, 전체 ≈09-11. TASLP용, ICASSP 4쪽 미수록. 학습 1개·9G 캡·워치독 유지.
 - **원고 상태**: 완료. 남은 것 = 09-16 제출(사용자).
 - **2026-09-08 저녁, V2-R-PIT_Q4 등재 + 본문 반영**: 체인 R 1/3 `pit_q4`(학습 fixed-slot uPIT, k_max=4 슬롯) 완료. 튜닝 n=80에서 model_blind 13.60 / classic 대비 +10.07 [+6.03, +11.48], setA 대비 blind −0.43 [−0.93, +0.57](구분 안 됨), k_acc 0.39(setA 0.66), 과대계수 52.5 %. ⇒ 리뷰 M4 "학습 베이스라인 부재" 상환: 세트 비용이 사는 것은 개수/선택이라는 읽기가 이제 **오라클이 아니라 배포 가능한 학습 팔**로 뒷받침된다. ICASSP 원고 §4·§5·표 2 반영(5쪽·overfull 0·5쪽=참고문헌만 유지, 다른 문장 압축으로 자리 확보, 수치 삭제 0). 남은 체인 R: `libri_only` 09-08 19:53부터 학습 중 → `slot_fixed`.
+
+## 2026-09-09 (밤) — chain R `libri_only` 등재
+- `V2-R-LIBRI_ONLY` 원장 등재(49c0a84) 후 원고 반영: §5 두 문장 + 표 2 행 "no corpus stems", §4 talker 절에 대조 포인터.
+- DML val n=80: model_blind 9.53, classic 대비 +6.36 [+5.02,+8.28], setA 대비 −1.49 [−3.57,−0.44], k acc 0.55, 각오차 17.5°.
+- 5쪽·overfull 0 유지(문구 무손실 압축으로 지불, 수치 MISSING none). 리뷰 M1 = **부분 상환**(화자 disjointness 검증 아님).
+- 다음: `slot_fixed` 학습 중, ETA 09-10 22시.

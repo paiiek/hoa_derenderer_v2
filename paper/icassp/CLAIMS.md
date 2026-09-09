@@ -208,3 +208,26 @@ ICASSP 2027 paper kit의 9 pt 하한을 적용하면서 **수치는 하나도 �
   표 1에 있다.
 - **그림 1 재생성**(`bbox_inches="tight"`): y축 라벨·눈금 잘림 수정. `tools/paper_figs.py`가
   원장 대비 자체 assert(+7.23 65/80, +6.22 63/80)를 통과했으므로 플롯된 값은 불변.
+
+
+## 2026-09-09 (밤) libri_only 등재 — 코퍼스 스템 0 대조
+
+원장 행 `V2-R-LIBRI_ONLY`(`docs/NUMBERS.md`). 학습에 DML 코퍼스 스템을 전혀 쓰지 않고
+LibriSpeech train-clean-100만 온더플라이 렌더, 그 외 cfg A 동일. 튜닝 분할(val) n=80.
+
+| 주장(본문 §5, 표 2) | 값 | 출처 |
+|---|---|---|
+| `model_blind` SI-SDR | 9.53 dB (strict 10.31) | `runs/eval_dml_val_libri_only_final.json` |
+| classic 대비 짝 median | +6.36 dB [+5.02, +8.28] | 같은 파일 |
+| setA 대비 짝 median(같은 80창) | −1.49 dB [−3.57, −0.44] (구분됨) | `runs/chain_R_libri_only_report.json` |
+| 개수 정확도 | 0.55 (setA 0.66) | `runs/eval_dml_val_libri_only_final.json` |
+| 각오차 median | 17.5° | 같은 파일 |
+
+읽기(본문과 동일): 코퍼스 스템을 전혀 보지 않아도 고전 사슬 대비 **+6.36 dB**가 남으므로
+헬드아웃 이득은 같은 프로덕션 스템 노출의 산물이 아니다. 그 노출의 가격은 짝 1.49 dB와
+개수 0.11이며, 온더플라이 렌더가 장면 다양성에서 이 팔에 유리하므로 **상한**으로 읽는다.
+리뷰 M1(화자/프로덕션 누설)의 **부분 상환**이며 화자 disjointness 검증이 아니다.
+§4의 미검증 진술은 그대로 두고 이 대조를 가리키는 절만 덧붙였다.
+게이트: `check_tex_numbers.py --distinct main_pre_libri_2026-09-09.tex main.tex`
+= MISSING none, ADDED = {9.53, 6.36, 5.02, 8.28, −1.49, −3.57, −0.44, 17.5} (모두 이 행의 수치),
+NUMBERS 태그 50 → 52, 5쪽·overfull 0.
