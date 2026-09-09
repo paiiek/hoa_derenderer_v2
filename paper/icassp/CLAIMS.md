@@ -1,10 +1,11 @@
 # CLAIMS — every number in `paper/icassp/main.tex` and where it comes from
 
-**Title (2026-09-09, author-authorised):** *What the Set Cost Buys: Set-Prediction
-De-rendering of Higher-Order Ambisonic Scenes.* Previously *Counting, Linking and
-Separating at Once: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes*;
-changed under the final cold review (R-7) because two of the three advertised verbs
-are the paper's own stated limitations. No number changed with it.
+**Title (2026-09-10, author decision):** *Separating an Unknown Number of Moving
+Sources from Higher-Order Ambisonics by Set Prediction.* Previously *What the Set
+Cost Buys: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes*
+(2026-09-09) and, before that, *Counting, Linking and Separating at Once*. The
+09-09 change dropped verbs the paper's own numbers qualify; the 09-10 change names
+the task rather than the analysis. No number changed with either.
 
 Same rule as `paper/CLAIMS.md`: a number may enter `main.tex` only with a
 `% NUMBERS: <id>` comment and a row here. Ids resolve in `docs/NUMBERS.md`

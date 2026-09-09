@@ -1,7 +1,7 @@
-# Set-Prediction De-rendering of Higher-Order Ambisonic Scenes
+# Separating an Unknown Number of Moving Sources from Higher-Order Ambisonics by Set Prediction
 
 Companion code for the ICASSP 2027 submission
-**"What the Set Cost Buys: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes."**
+**"Separating an Unknown Number of Moving Sources from Higher-Order Ambisonics by Set Prediction."**
 
 Seungryeol Paik<sup>1,2</sup>
 <sup>1</sup> KAIST InnoCORE AI Meta-Scientist, Korea Advanced Institute of Science and Technology (KAIST)
@@ -136,7 +136,7 @@ because the delivered corpus carries no talker identity labels.
 ```bibtex
 @inproceedings{paik2027setderender,
   author    = {Seungryeol Paik},
-  title     = {What the Set Cost Buys: Set-Prediction De-rendering of Higher-Order Ambisonic Scenes},
+  title     = {Separating an Unknown Number of Moving Sources from Higher-Order Ambisonics by Set Prediction},
   year      = {2026},
   note      = {Submitted to ICASSP 2027}
 }
