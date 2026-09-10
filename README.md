@@ -9,7 +9,7 @@ Seungryeol Paik<sup>1,2</sup>
 
 This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).
 
-**Status (2026-09-10 23:30):** chain R complete: `pit_q4`, `libri_only` and `slot_fixed` registered. All three are in the paper (Table 2 and Sec. 5, NUMBERS rows V2-R-PIT_Q4, V2-R-LIBRI_ONLY, V2-R-SLOT_FIXED). Removing the Hungarian matching (ordered slots) costs 6.87 dB of separation and 32.4 deg of direction while count accuracy falls less far, so the assignment buys separation and direction and the existence term buys the count.
+**Status (2026-09-11):** final review round applied (`paper/icassp/REVIEW_2026-09-11_final.md`). Two corrections of record: the held-out intervals are i.i.d. percentile bootstraps of the paired median (4000 resamples), not moving-block; and the set-cost reading is now "permutation invariance carries separation and direction, the content of the cost sets the ranking and with it the count; counting falls in every ablation, so it is not attributed to the existence term alone" (the earlier "assignment buys separation, existence term buys the count" was not supported by Table 2: `pit_q4`, with no existence term in its cost, separates indistinguishably from the full model, and `slot_fixed`, with the existence term kept, still counts worse). chain R (`pit_q4`, `libri_only`, `slot_fixed`) is fully registered (Table 2, Sec. 5).
 
 ## What it is
 

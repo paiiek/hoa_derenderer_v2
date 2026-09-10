@@ -141,7 +141,7 @@ def fig1_overlay():
         a.step(idx, s, where="mid", lw=1.1, color=col, label=lab)
         a.axhline(med, lw=0.8, ls="--", color=col)
     a.axhline(0, lw=0.6, color="k")
-    a.set_ylabel(r"$\Delta$ SI-SDR (dB)", fontsize=FS, labelpad=1)
+    a.set_ylabel(r"$\Delta$ (dB)", fontsize=FS, labelpad=1)
     a.set_xlabel("window, sorted (improvements first)", fontsize=FS, labelpad=1)
     a.tick_params(labelsize=FS_TICK, length=2, pad=1)
     a.set_xlim(-0.5, 79.5)
@@ -152,7 +152,7 @@ def fig1_overlay():
              handletextpad=0.4)
     fig.tight_layout(pad=0.25)
     out = os.path.join(ROOT, OUTDIR, "fig_window_delta_overlay.pdf")
-    fig.savefig(out)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.01)
     plt.close(fig)
     print("wrote", out)
 
