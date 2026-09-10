@@ -81,6 +81,7 @@ def main():
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--v1-json", default=None, help="reuse a finished v1 run instead of re-running it")
     ap.add_argument("--i-mean-test", action="store_true")
+    ap.add_argument("--prereg", default=None, help="path of a NEW pre-registration document that licenses one further test read of a different checkpoint")
     ap.add_argument("--no-combined", action="store_true",
                     help="skip the combined (v2 stems + v1 tracks) arm; it re-runs the classical front end")
     ap.add_argument("--counter", default="model", choices=["model", "softbd", "both"],
@@ -104,9 +105,19 @@ def main():
         if not a.i_mean_test or "_아직 없음._" in plan.split("## 5.")[-1]:
             sys.exit("refusing to read v1 test without --i-mean-test and a filled PLAN.md §5")
         done = os.path.join(ROOT, "runs", "final_dml_A_TEST.json")
-        if os.path.exists(done):
+        if os.path.exists(done) and not a.prereg:
             sys.exit(f"test was read ONCE on 2026-08-31 ({done}, NUMBERS V2-G2-TEST-1); "
-                     "it is closed -- a second read needs a new pre-registration and a new split")
+                     "it is closed -- a second read needs a new pre-registration (--prereg <doc>)")
+        if a.prereg:
+            # a further pre-registered read of the SAME windows for a DIFFERENT
+            # checkpoint (e.g. docs/PITQ4_TEST_prereg.md): the document must exist,
+            # be committed, and the output must not be the original read file.
+            if not os.path.exists(a.prereg) or "사전등록" not in open(a.prereg).read():
+                sys.exit(f"--prereg {a.prereg}: not a pre-registration document")
+            if not a.out or os.path.abspath(a.out) == os.path.abspath(done):
+                sys.exit("--prereg reads must write to a new --out, never to final_dml_A_TEST.json")
+            if os.path.exists(a.out):
+                sys.exit(f"{a.out} exists: this pre-registered read was already made once")
 
     tag = f"{a.side}_s{a.seed}_n{a.n}" if not a.pairs else f"{a.pairs}_s{a.seed}_n{a.n}"
     v1_json = a.v1_json or os.path.join(ROOT, "runs", f"v1arm_{tag}.json")
@@ -147,7 +158,7 @@ def main():
         dry = np.stack([p["dry"][: len(mix)] * s for p, s in zip(parts, scale)])
         az_ref = np.stack([to_ctrl(p["az"], n_ctrl) for p in parts])
         el_ref = np.stack([to_ctrl(p["el"], n_ctrl) for p in parts])
-        x = torch.from_numpy(mix[:, :16].T.astype(np.float32)).unsqueeze(0).to(device)   # order 3 = ACN 0..15
+        x = torch.from_numpy(mix[:, :model.n_ch].T.astype(np.float32)).unsqueeze(0).to(device)   # ACN 0..n_ch-1 (order 3 -> 16, order 5 -> 36)
         with torch.no_grad():
             out = model(x)
         p = torch.sigmoid(out["exist"][0]).cpu().numpy()

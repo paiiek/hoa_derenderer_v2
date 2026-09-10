@@ -87,10 +87,11 @@ assignment rather than separate stages.
 Our de-renderer beats \texttt{classic}, the chain of \cite{paik2027v1} given
 the true count, by \SI{+7.23}{\dB} paired median SI-SDR on the rendered
 held-out split, and passes again on a second, disjoint read. An order-matched
-control (tuning split) only widens the margin. Two ablations locate what the set cost does, on the tuning split and so as a
-mechanism study rather than a held-out result: a stem-only cost still separates
-but ranks its own queries poorly, and tying queries to references in fixed
-order loses separation and direction.
+control (tuning split) only widens the margin. Two ablations locate what the
+set cost does: a stem-only cost still separates but ranks its own queries
+poorly, and tying queries to references in fixed order loses separation and
+direction. A stem-only cost with $k_{\max}$ slots, read once held out, matches
+the model within \SI{0.2}{\dB}; its held-out price is needing $k_{\max}$.
 Supplying the true count moves the headline by
 \SI{0.21}{\dB}, % NUMBERS: V2-G2-TEST-1
 and direction must still come from the classical front end. The results come
@@ -111,8 +112,7 @@ domain, but with a known count, a non-learned tensor factorisation
 \cite{wu2025trajectories} also emit per-frame trajectories, but they take first-order input, the count must be
 pre-specified, and the permutation is resolved by utterance-level PIT (uPIT)
 \cite{kolbaek2017}. Kienegger \emph{et al.}\ \cite{kienegger2026} extract one target speaker
-from ambisonics of order 1--4 given an initial direction, with neither count
-nor matching. DeepASA
+from order 1--4 ambisonics given an initial direction. DeepASA
 \cite{deepasa2025} predicts the count through $J{+}1$ object slots; it does not
 tie count, link and assignment to one bipartite cost. We combine order-3 input, an
 unknown count, moving sources and one bipartite cost over existence,
@@ -155,9 +155,8 @@ matched:
  + w_{\mathrm{ang}}\overline{(1-\cos\theta_{ij})}\Big] + w_{e}\mathcal{L}_{e}.
 \label{eq:loss}
 \end{equation}
-The reported run uses $w_{\mathrm{ang}}=2.0$ and $w_e=1.0$ in \eqref{eq:loss};
-the angular term of the cost \eqref{eq:cost} is weighted \num{1.0}, an
-implementation default, not tuned. % NUMBERS: V2-CFG
+The run uses $w_{\mathrm{ang}}=2.0$ and $w_e=1.0$ in \eqref{eq:loss}; the
+cost's angular weight is \num{1.0}, an untuned default. % NUMBERS: V2-CFG
 The cost, not only the loss, governs the existence head (Sec.~\ref{sec:results}).
 
 \noindent\textbf{Training scenes.} Everything spatial is imported unchanged from
@@ -201,6 +200,7 @@ Read & Subset & $n$ & \texttt{classic} & \texttt{oracle\_ref} & \texttt{blind} &
 \textbf{A}: original split
  & all          & 80 & 5.37 & 5.94 & 11.34 & \textbf{+7.23} $[+4.22,+8.73]$ & +7.24 $[+4.42,+8.64]$ & 65/80 \\
  & count oracle & 80 & 5.37 & 5.94 & 12.41$^{\dagger}$ & +7.44$^{\dagger}$ $[+4.94,+8.86]$ & & \\
+ & fixed slots$^{\ddagger}$ & 80 & 5.37 & 5.94 & 11.50 & +8.32 $[+6.69,+9.55]$ & +8.20 $[+6.95,+10.26]$ & 69/80 \\ % NUMBERS: V2-PITQ4-TEST
  & $k=2$        & 37 &      &      &       & +8.65 & & \\
  & $k=3$        & 43 &      &      &       & \textbf{+3.51} & & \\
 \midrule
@@ -213,7 +213,7 @@ Read & Subset & $n$ & \texttt{classic} & \texttt{oracle\_ref} & \texttt{blind} &
  & $k=2$       & 44 &      &      &      & +7.51 $[+5.00,+10.46]$ & & \\
  & $k=3$       & 36 &      &      &      & +4.37 $[+0.58,+7.32]$  & & \\
 \bottomrule
-\multicolumn{9}{@{}l}{$^{\dagger}$\,\texttt{model\_k}, not \texttt{model\_blind}. Blank = not applicable to a subset.}
+\multicolumn{9}{@{}l}{$^{\dagger}$\,\texttt{model\_k}, not \texttt{model\_blind}. $^{\ddagger}$\,stem-only cost, $k_{\max}$ slots; second pre-registered read, same windows. Blank = n/a.}
 \end{tabular}
 \end{table*}
 
@@ -235,12 +235,11 @@ of the order-5 render.
 \noindent\textbf{The baseline.} The \texttt{classic} arm is the classical chain of
 \cite{paik2027v1} sketched in Sec.~\ref{sec:intro}: per-frame narrowband MUSIC
 peaks, a link that assigns peaks to tracks with a Cauchy IRLS weight in place
-of a hard angular gate, and a per-source matched beamformer followed by a
-learned mask. It runs at order 5 (36 channels) in its single-pass setting and
+of a hard angular gate, and a matched beamformer plus learned mask. It runs at order 5 (36 channels) in its single-pass setting and
 is given the true count $k$, while the model must estimate it. It is that
-chain's primary policy, tuned before either read and not retuned. No external learned system matches the task (order-3 HOA, unknown
+chain's primary policy, not retuned. No external learned system matches the task (order-3 HOA, unknown
 count, stems and trajectories), so the learned controls are same-backbone cost
-ablations, on the tuning split only (Sec.~\ref{sec:results}).
+ablations, one of them also read held out (Sec.~\ref{sec:results}).
 Matching the order does not close the gap: truncating the render to order 3 for
 the chain (tuning split, exploratory) drops \texttt{classic} from \SI{4.41}{\dB}
 to \SI{2.59}{\dB} and widens the paired margin to \SI{+10.84}{\dB}
@@ -253,7 +252,7 @@ retraining at order 5, was not run.
 scored by the classical chain's code \cite{paik2027v1}, so every comparison is
 paired per window.
 \texttt{model\_blind} is primary, its count from the existence head at threshold
-\num{0.5}, with no post-processing, ensembling or test-time augmentation. SI-SDR \cite{leroux2019} on dry stems is primary, as paired per-window
+\num{0.5}, with no post-processing. SI-SDR \cite{leroux2019} on dry stems is primary, as paired per-window
 differences with a percentile-bootstrap \SI{95}{\percent} interval (4000
 resamples of the paired median, i.i.d. over windows), under two conventions:
 \emph{lenient}, letting a surplus estimate go unused, and \emph{strict}, summing
@@ -301,11 +300,10 @@ are the paired medians (\SI{+7.23}{} and \SI{+6.22}{\dB}).}
 \vspace{-8pt}
 \end{figure}
 
-The margin is not explained by front-end trajectory error: the model also
-beats \texttt{oracle\_ref}, the same chain given the true trajectories
-(Table~\ref{tab:main}). What differs is the separator itself, multichannel
-complex spectral mapping in place of a beamformer and a mask; we do not
-decompose the two further.
+The margin is not front-end trajectory error: the model also beats
+\texttt{oracle\_ref}, the chain given true trajectories (Table~\ref{tab:main});
+what differs is the separator, complex spectral mapping in place of a beamformer
+and a mask, which we do not decompose further.
 
 Table~\ref{tab:abl} reports the tuning split (val) and synthetic val, where the
 seed spread bounds what can be said: a second seed loses \SI{2.06}{\dB}
@@ -337,14 +335,20 @@ windows. That arm is the closest learned control to the model at this task and
 not a substitute for it: it must be told $k_{\max}$, and given it, it counts at
 \num{0.39}.
 % NUMBERS: V2-R-PIT_Q4
+Read once held out under a second pre-registration on the read-A windows
+(Table~\ref{tab:main}), it matches the model, full $-$ fixed-slot
+\SI{-0.18}{\dB} $[-0.59,+0.27]$ ($m=2$), counts at \num{0.46} against
+\num{0.60}, below our \num{0.15} line, over-counts more (\SI{42.5}{\percent}
+against \SI{27.5}{\percent}) and localises better (\ang{15.8} against
+\ang{23.1}): held out, the set cost buys freedom from a slot budget and fewer
+over-counts, not separation. % NUMBERS: V2-PITQ4-TEST
 Removing permutation invariance instead, query $i$ tied to reference $i$ in
 fixed order and the rest of the cost intact, costs separation and direction:
 \SI{4.77}{\dB} blind, \SI{-6.87}{\dB} $[-8.82,-5.42]$ against the full model and
 \ang{52.7} angular error, \ang{32.4} worse paired, while count accuracy falls
 less far, to \num{0.49}. % NUMBERS: V2-R-SLOT_FIXED
-So on the tuning split, permutation invariance of some kind carries separation
-and direction, while the content of the cost sets the ranking and with it the
-count. Counting falls in every ablation, ordered slots included, so we do not
+So permutation invariance carries separation and direction, while the cost's
+content sets the ranking; counting falls in every ablation, so we do not
 attribute it to the existence term alone.
 
 Trained on no corpus stem at all (LibriSpeech rendered on the fly, otherwise
@@ -371,7 +375,7 @@ the full model on the same windows. % NUMBERS: V2-ABL-Q4, V2-ABL-L2, V2-ABL-HALF
 $\Delta$ = paired median against the classical chain;
 \emph{upper bound} rows and \texttt{model\_k} use oracle information;
 \emph{no corpus stems} trains on LibriSpeech alone; synthetic-val rows carry no
-$\Delta$. Paired medians against different references do not subtract.}
+$\Delta$.}
 \label{tab:abl}
 \centering
 \small
@@ -461,19 +465,18 @@ Strict scoring helps those windows by \SI{+1.06}{\dB} and leaves correctly
 counted ones bit-identical, % NUMBERS: V2-COMB-4
 and merging by direction cannot repair them: a partial stem's direction is
 unreliable (\ang{52.4} against \ang{34.9}). % NUMBERS: V2-COUNT-2
-Inference-time levers (tuning split, exploratory) were null or negative: a higher
-threshold buys accuracy (\num{0.56} at $\tau=0.3$ to \num{0.75} at
-$\tau=0.7$) at the cost of SI-SDR (\num{13.38} to \num{12.65}); % NUMBERS: V2-COUNT-1
-transplanting the counter of \cite{paik2027v1} counts better (\num{0.75}) only by
-under-counting, at \num{10.27} SI-SDR. % NUMBERS: V2-COMB-3
+Inference-time levers (tuning split) were null: a higher threshold trades
+SI-SDR for accuracy (\num{13.38} to \num{12.65} for \num{0.56} to \num{0.75},
+$\tau$ 0.3 to 0.7); % NUMBERS: V2-COUNT-1
+the transplanted counter of \cite{paik2027v1} counts better (\num{0.75}) only
+by under-counting, at \num{10.27} SI-SDR. % NUMBERS: V2-COMB-3
 
 \emph{Limitations.} The tuning-split gain (\SI{+9.5}{\dB}) exceeds both held-out
 gains (\SI{+7.2}{\dB},
 \SI{+6.2}{\dB}), % NUMBERS: V2-G2, V2-G2-TEST-1, V2-G2-TEST-2
-which we read as selection on the tuning split, where checkpoint and
-hyper-parameters were chosen, rather than a domain difference, since both
-splits share corpus and renderer. Every cost ablation is on the tuning split, a
-mechanism study, not a held-out result. Both
+which we read as selection on the tuning split rather than a domain
+difference. All cost ablations but the fixed-slot arm are
+on the tuning split, a mechanism study rather than a held-out result. Both
 reads use one frozen checkpoint; the second seed is \SI{2.06}{\dB} lower paired
 (Table~\ref{tab:abl}). % NUMBERS: V2-SEED-1
 The comparison is also
@@ -487,9 +490,10 @@ its favour.
 A Hungarian matching over existence, trajectory and stem makes counting and
 linking consequences of the assignment, and beats the known-$k$ classical chain
 of \cite{paik2027v1} on two held-out reads. % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
-A stem-only cost separates as well but cannot rank its own outputs; removing
-permutation invariance costs separation and direction. Direction remains weaker
-than the classical front end, hence the hybrid arm.
+A stem-only cost separates as well, held out too, but needs a slot budget to
+rank its outputs; removing permutation invariance costs separation and
+direction, which remains weaker than the classical front end, hence the hybrid
+arm.
 
 \clearpage
 \bibliographystyle{IEEEbib}
