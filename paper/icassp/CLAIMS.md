@@ -232,3 +232,25 @@ LibriSpeech train-clean-100만 온더플라이 렌더, 그 외 cfg A 동일. 튜
 게이트: `check_tex_numbers.py --distinct main_pre_libri_2026-09-09.tex main.tex`
 = MISSING none, ADDED = {9.53, 6.36, 5.02, 8.28, −1.49, −3.57, −0.44, 17.5} (모두 이 행의 수치),
 NUMBERS 태그 50 → 52, 5쪽·overfull 0.
+
+## 2026-09-10 (밤) slot_fixed 등재 — 매칭 없는 고정 슬롯(chain R 3/3)
+
+원장 행 `V2-R-SLOT_FIXED`. 같은 백본·4 쿼리·전체 손실(스템·각도·존재)에서 Hungarian
+매칭만 제거하고 쿼리 i ↔ 참조 i 고정 순서(DeepASA식 ordered slots)로 학습. 튜닝/합성 전용,
+헬드아웃 판독 0.
+
+| 수치(본문·표 2) | 값 | 출처 |
+|---|---|---|
+| `model_blind` SI-SDR (DML val n=80) | 4.77 dB (`model_k` 5.48) | `runs/eval_dml_val_slot_fixed_final.json` |
+| classic 대비 짝 median | +1.80 dB [+0.20, +4.39] | 같은 파일 |
+| setA 대비 짝 median(같은 80창) | −6.87 dB [−8.82, −5.42] (구분됨) | `runs/chain_R_slot_fixed_report.json` |
+| 각오차 median | 52.7° (setA 대비 +32.4° 악화) | 같은 파일 |
+| 개수 정확도 | 0.49 (setA 0.66) | `runs/eval_dml_val_slot_fixed_final.json` |
+
+읽기(본문과 동일): 매칭을 빼면 분리(−6.87 dB)와 방향(+32.4°)이 무너지고 개수는 덜 무너진다
+(0.49). pit_q4(매칭 유지·존재 항 제거 → 분리는 동률, 개수 붕괴)와 짝을 이루어 세트 비용이
+양쪽으로 분해된다: **배정이 분리와 방향을, 존재 항이 개수를 산다.** 리뷰 M4(학습 베이스라인)
+상환 완료.
+게이트: `check_tex_numbers.py --distinct main_pre_slot_2026-09-10.tex main.tex`
+= MISSING none, ADDED = {4.77, 0.49, 1.80, 0.20, 4.39, −6.87, −8.82, −5.42, 52.7, 32.4}
+(모두 이 행의 수치), NUMBERS 태그 52 → 54, 5쪽·overfull 0·초록 147단어.

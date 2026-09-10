@@ -1,0 +1,34 @@
+{
+ "base": {
+  "dml": "runs/final_dml_A.json",
+  "synth": "runs/final_synth_A.json",
+  "step": 38000
+ },
+ "runs": {
+  "slot_fixed": {
+   "step": 38000,
+   "median_model_blind": 4.768750607967377,
+   "paired_model_blind_minus_setA": [
+    -6.874537527561188,
+    -8.821735938390097,
+    -5.419503688812256
+   ],
+   "verdict": "differs",
+   "k_acc": 0.4875,
+   "k3_acc": 0.4186046511627907,
+   "k3_over": 16,
+   "n_k3": 43,
+   "synth_model_k": 5.319607575148147,
+   "paired_deg_minus_setA": [
+    32.388443928477514,
+    25.661990805332593,
+    37.82255251061971
+   ],
+   "paired_model_k_minus_setA": [
+    -6.509852508703868,
+    -8.036884173750877,
+    -5.18850040435791
+   ]
+  }
+ }
+}

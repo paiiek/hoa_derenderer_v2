@@ -212,3 +212,10 @@
 - DML val n=80: model_blind 9.53, classic 대비 +6.36 [+5.02,+8.28], setA 대비 −1.49 [−3.57,−0.44], k acc 0.55, 각오차 17.5°.
 - 5쪽·overfull 0 유지(문구 무손실 압축으로 지불, 수치 MISSING none). 리뷰 M1 = **부분 상환**(화자 disjointness 검증 아님).
 - 다음: `slot_fixed` 학습 중, ETA 09-10 22시.
+
+## 2026-09-10 (밤) — chain R `slot_fixed` 등재, 체인 R 닫힘
+- `V2-R-SLOT_FIXED` 원장 등재(f226c7f) 후 원고 반영: §5 두 문장 + 표 2 행 "ordered slots", §1 기여 문장·§7 결론을 양방향 분해로 조정.
+- DML val n=80: model_blind 4.77, classic 대비 +1.80 [+0.20,+4.39], setA 대비 −6.87 [−8.82,−5.42], 각오차 52.7°(+32.4°), k acc 0.49.
+- 읽기: 매칭이 분리·방향을, 존재 항이 개수를 산다(pit_q4와 짝). 리뷰 M4 **상환 완료**.
+- 5쪽·overfull 0·초록 147단어 유지(§4 baseline 문장의 §1 중복 서술 제거 등 무손실 압축으로 지불, 수치 MISSING none).
+- chain R 3/3 완료. 남은 것 = arXiv id 반영·저자 통독·09-16 제출.

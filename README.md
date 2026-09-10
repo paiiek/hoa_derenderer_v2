@@ -9,7 +9,7 @@ Seungryeol Paik<sup>1,2</sup>
 
 This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).
 
-**Status (2026-09-09 22:00):** `pit_q4` and `libri_only` registered; `slot_fixed` training. Both are in the paper (Table 2 and Sec. 5, NUMBERS rows V2-R-PIT_Q4 and V2-R-LIBRI_ONLY); `libri_only`, trained with no corpus stems at all, keeps +6.36 dB over the classical chain.
+**Status (2026-09-10 23:30):** chain R complete: `pit_q4`, `libri_only` and `slot_fixed` registered. All three are in the paper (Table 2 and Sec. 5, NUMBERS rows V2-R-PIT_Q4, V2-R-LIBRI_ONLY, V2-R-SLOT_FIXED). Removing the Hungarian matching (ordered slots) costs 6.87 dB of separation and 32.4 deg of direction while count accuracy falls less far, so the assignment buys separation and direction and the existence term buys the count.
 
 ## What it is
 
