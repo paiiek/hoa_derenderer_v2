@@ -147,7 +147,7 @@ def fig1_overlay():
     a.set_xlim(-0.5, 79.5)
     for sp in ("top", "right"):
         a.spines[sp].set_visible(False)
-    a.legend(fontsize=FS_LEG, ncol=2, loc="upper right", frameon=False,
+    a.legend(fontsize=FS_LEG, ncol=2, loc="lower left", frameon=False,
              handlelength=1.2, columnspacing=1.0, borderpad=0.0,
              handletextpad=0.4)
     fig.tight_layout(pad=0.25)

@@ -427,8 +427,6 @@ end; % NUMBERS: V2-G2-TEST-1
 on the tuning split \ang{5.57} against \ang{5.04} with
 \SI{92}{\percent} of pairings correct, % NUMBERS: V2-COMB-1
 and \ang{5.51} against \ang{4.74} on synthetic scenes ($n=60$). % NUMBERS: V2-COMB-2
-Re-running MUSIC inside the hybrid arm, rather than reusing its cached
-estimate, changes its error by \ang{0.0}. % NUMBERS: V2-COMB-1, V2-G2-TEST-1
 Read B supports no angular conclusion: its registered scope confined angular
 metrics to the 14 records with a reference, leaving \num{13} windows whose
 intervals (classic \ang{5.47} $[3.78,26.35]$, hybrid \ang{33.7} $[5.59,65.38]$;
@@ -457,8 +455,7 @@ Over-counts look like temporal splits of one source (tuning split, exploratory;
 21 windows, 23 surplus pairs, 49 controls): surplus and partner have a temporal
 split index of \num{0.853} $[0.518,0.941]$ against \num{0.461} for controls, a
 spectral cosine of \num{0.955} against \num{0.290} and a frequency split index
-of \num{0.033} against \num{0.913} (indices in $[0,1]$). Nor are they hallucinations: a surplus stem's best reference beats its worst by
-\SI{14.2}{\dB} and is its partner's in \SI{87}{\percent} of pairs.
+of \num{0.033} against \num{0.913} (indices in $[0,1]$).
 % NUMBERS: V2-COUNT-2
 Strict scoring helps those windows by \SI{+1.06}{\dB} and leaves correctly
 counted ones bit-identical, % NUMBERS: V2-COMB-4
@@ -475,8 +472,7 @@ gains (\SI{+7.2}{\dB},
 \SI{+6.2}{\dB}), % NUMBERS: V2-G2, V2-G2-TEST-1, V2-G2-TEST-2
 which we read as selection on the tuning split, where checkpoint and
 hyper-parameters were chosen, rather than a domain difference, since both
-splits share corpus and renderer. We measure neither capture-side effects nor cross-production
-generalisation. Every cost ablation is on the tuning split, a
+splits share corpus and renderer. Every cost ablation is on the tuning split, a
 mechanism study, not a held-out result. Both
 reads use one frozen checkpoint; the second seed is \SI{2.06}{\dB} lower paired
 (Table~\ref{tab:abl}). % NUMBERS: V2-SEED-1
