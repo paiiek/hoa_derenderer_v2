@@ -13,8 +13,10 @@
 \usepackage{siunitx}
 \sisetup{detect-weight=true,detect-family=true,retain-explicit-plus}
 \usepackage[T1]{fontenc}
+\usepackage[hidelinks,pdfusetitle]{hyperref} % clickable citations, sections, tables, equations
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \emergencystretch=2em
+\raggedbottom % spconf forces \flushbottom, which stretches paragraph gaps
 \setlength{\textfloatsep}{2pt plus 1pt minus 1pt}
 \setlength{\dblfloatsep}{2pt plus 1pt minus 1pt}
 \setlength{\abovecaptionskip}{1pt}
@@ -297,7 +299,7 @@ B, each read's 80 windows sorted by rank with improvements first; dashed lines
 are the paired medians (\SI{+7.23}{} and \SI{+6.22}{\dB}).}
 % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
 \label{fig:delta}
-\vspace{-8pt}
+% (no negative \vspace here: it pulled the next paragraph onto the caption)
 \end{figure}
 
 The margin is not front-end trajectory error: the model also beats
