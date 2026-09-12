@@ -242,7 +242,12 @@ Matching the order does not close the gap: truncating the render to order 3 for
 the chain (tuning split, exploratory) drops \texttt{classic} from \SI{4.41}{\dB}
 to \SI{2.59}{\dB} and widens the paired margin to \SI{+10.84}{\dB}
 $[+9.54,+13.07]$; % NUMBERS: V2-ORDER3
-retraining the model at order 5 was not run.
+retraining the model on all 36 channels moves the margin the other way, to
+\SI{+8.83}{\dB} $[+7.88,+10.54]$ on the same windows (Table~\ref{tab:abl}),
+$-0.53$ $[-1.04,-0.04]$ against the order-3 model. That arm renders its scenes
+on the fly, so its order and its scene sampling change together, and both shifts
+are smaller than the seed spread of Sec.~\ref{sec:results}, so we read a
+direction from neither. % NUMBERS: V2-ORDER5
 
 \noindent\textbf{Windows, arms and scoring.} Each read scores $n=80$ windows of
 \SI{4}{\second} with $k\in\{2,3\}$, window seed \num{0}, equal-RMS mixing, drawn and
@@ -397,6 +402,8 @@ Arm & SI-SDR & $k$ acc.\ & $\Delta$ vs classic / note \\
 \quad two TF-GridNet blocks           & 8.12  & 0.53 & $+5.15\,[+4.18,+8.17]$ \\
 % NUMBERS: V2-ABL-HALF
 \quad half the scenes & 12.74 & 0.54 & $+8.59\,[+5.94,+10.56]$ \\
+% NUMBERS: V2-ORDER5
+\quad order-5 input & 12.99 & 0.66 & $+8.83\,[+7.88,+10.54]$ \\
 % NUMBERS: V2-R-LIBRI_ONLY
 \quad no corpus stems & 9.53 & 0.55 & $+6.36\,[+5.02,+8.28]$ \\
 % NUMBERS: V2-SEED-1
@@ -466,7 +473,8 @@ reads use one frozen checkpoint, subject to the seed spread of
 Sec.~\ref{sec:results}. % NUMBERS: V2-SEED-1
 The comparison is also
 asymmetric: input order runs against the model, and the training data runs in
-its favour.
+its favour; an order-matched retrain closes none of the gap either way
+(Sec.~\ref{sec:protocol}). % NUMBERS: V2-ORDER5
 
 \vspace{-8pt}
 \section{Conclusion}
