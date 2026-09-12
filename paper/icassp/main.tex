@@ -30,7 +30,7 @@
 \title{Separating an Unknown Number of Moving Sources\\
 from Higher-Order Ambisonics by Set Prediction}
 
-\name{Seungryeol Paik$^{1,2}$\thanks{\small This work was supported by the InnoCORE program of the Ministry of Science and ICT (AI Meta-Scientist, N10260110).}}
+\name{Seungryeol Paik$^{1,2}$}
 \address{$^1$KAIST InnoCORE AI Meta-Scientist, Korea Advanced Institute of Science and Technology (KAIST)\\
 $^2$Department of Intelligence and Information, Seoul National University (SNU)}
 
@@ -351,9 +351,7 @@ separation (Table~\ref{tab:abl}) but destroys direction (\ang{86.7} against
 \ang{20.9}). % NUMBERS: V2-ABL-NOANG, V2-G2
 Halving the blocks costs \SI{-1.87}{\dB} $[-2.97,-0.93]$, at the seed spread;
 four queries and half the scenes lose less ($-0.82$ $[-1.32,+0.02]$ and $-0.26$
-$[-0.82,+0.00]$). Dropping the spare slots does not cure over-counting: with
-four queries, 19 of the 43 $k{=}3$ tuning windows over-count, against 14 for
-the full model on the same windows. % NUMBERS: V2-ABL-Q4, V2-ABL-L2, V2-ABL-HALF, V2-COUNT-2
+$[-0.82,+0.00]$). % NUMBERS: V2-ABL-Q4, V2-ABL-L2, V2-ABL-HALF
 
 \begin{table}[t]
 \caption{Tuning split and synthetic val; no held-out read.
@@ -422,6 +420,9 @@ Re-spatialisation is limited by direction (synthetic val, $n=40$): replacing the
 model's trajectories with true ones gains \SI{+6.82}{\dB} $[+4.42,+8.35]$
 (40/40), replacing its stems \SI{+0.42}{\dB} $[+0.22,+0.74]$; on true
 trajectories its stems beat beamformed ones by \SI{+1.43}{\dB}. % NUMBERS: V2-RESPAT-D
+On classical trajectories the hybrid re-render ties the classical one
+(\SI{+0.01}{\dB} $[-0.92,+0.83]$) and oracle pairing changes nothing, so the
+bound is classical trajectory error, not the pairing. % NUMBERS: V2-RESPAT-D
 
 \vspace{-8pt}
 \section{Analysis and limitations}
@@ -448,6 +449,12 @@ Inference-time levers (tuning split) did not help: raising $\tau$ from 0.3 to
 \num{0.75}); % NUMBERS: V2-COUNT-1
 the transplanted counter of \cite{paik2027v1} counts better (\num{0.75}) only
 by under-counting, at \SI{10.27}{\dB}. % NUMBERS: V2-COMB-3
+Training-time levers show that the slot budget does not set over-counting:
+four, six and eight queries over-count 19, 14 and 19 of the 43 $k{=}3$ tuning
+windows. Of all runs, only a tripled existence loss weight counts slightly
+better than the full model ($k{=}3$ accuracy \num{0.63} against \num{0.53}, 12
+over-counts against 14), at \SI{-0.87}{\dB} $[-1.27,-0.03]$ paired; in that
+run counting was bought with separation. % NUMBERS: V2-ABL-Q4, V2-A-Q8, V2-A-WEXIST3, V2-G2
 
 \emph{Limitations.} The tuning-split gain (\SI{+9.5}{\dB}) exceeds both held-out
 gains (\SI{+7.2}{\dB},
@@ -471,9 +478,16 @@ of \cite{paik2027v1} on two held-out reads. % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-
 A stem-only cost separates as well, held out too, but needs a slot budget to
 rank its outputs; removing permutation invariance costs separation and
 direction. The model's direction stays weaker than the classical front end,
-hence the hybrid arm.
+hence the hybrid arm. With \cite{paik2027v1}, where softening the link is
+worth \SI{+1.14}{\dB}, and the model beating the chain even given true
+trajectories, stem quality on this corpus is limited by the separator, not by
+track linking.
 
-\clearpage
+\section{Acknowledgements}
+
+This work was supported by the InnoCORE program of the Ministry of Science and
+ICT (AI Meta-Scientist, N10260110).
+
 \bibliographystyle{IEEEbib}
 \bibliography{refs}
 
