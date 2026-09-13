@@ -47,11 +47,12 @@ stem from third-order ambisonics, matched by a Hungarian assignment.
 On a pre-registered held-out read, the \num{5.3}\,M-parameter model
 beats a known-count classical chain by
 \SI{+7.23}{\dB} paired median SI-SDR. A disjoint read gives
-\SI{+6.22}{\dB}; the gain survives oracle trajectories. A stem-only PIT cost loses the blind ranking (tuning split); with
-$k_{\max}$ slots it matches the model held out but must be told $k_{\max}$. The estimated
-count is correct in \SI{37}{\percent} of three-source windows, and direction
-stays $5\times$ worse than the classical front end, so we pair the model's stems with
-classical tracks.
+\SI{+6.22}{\dB}; the gain survives oracle trajectories. The strongest learned
+control, a stem-only PIT cost with $k_{\max}$ slots, ties the model's separation held out and localises better, but its
+slots must equal $k_{\max}$. Direction
+stays $5\times$ worse than the classical front end, so trajectories come from
+classical tracks paired with the model's stems, and the
+count is correct in \SI{37}{\percent} of three-source windows.
 \end{abstract}
 
 \begin{keywords}
@@ -86,15 +87,16 @@ assignment rather than separate stages.
 
 Our de-renderer beats \texttt{classic}, the chain of \cite{paik2027v1} given
 the true count, by \SI{+7.23}{\dB} paired median SI-SDR on the rendered
-held-out split, and passes again on a second, disjoint read. Matching the input
-order either way (tuning split) moves the margin by less than the seed spread given below. Two ablations locate what the
-set cost does: a stem-only cost still separates but ranks its own queries
+held-out split, and passes again on a second, disjoint read. Two ablations locate what the
+set cost does: a stem-only cost with six queries still separates but ranks them
 poorly, and tying queries to references in fixed order loses separation and
-direction. A stem-only cost with $k_{\max}$ slots, read once held out, is not
-distinguished from the model in separation but needs $k_{\max}$ and over-counts more.
+direction. The strongest learned control, a stem-only cost with $k_{\max}$ slots,
+ties the model in separation held out and localises better; the set cost buys
+tolerance of surplus queries.
 Supplying the true count moves the headline by
 \SI{0.21}{\dB}. % NUMBERS: V2-G2-TEST-1
-Direction must still come from the classical front end. Both reads use one
+Dry stems are the primary result: direction must still come from the
+classical front end, and counting stays weak. Both reads use one
 checkpoint; a second seed scores \SI{2.06}{\dB} lower on tuning. % NUMBERS: V2-SEED-1
 
 \vspace{-8pt}
@@ -114,10 +116,12 @@ pre-specified or bounded by a known maximum, and the permutation is resolved by 
 \cite{kolbaek2017}. Kienegger \emph{et al.}\ \cite{kienegger2026} extract one target speaker
 from order 1--4 ambisonics given an initial direction. DeepASA
 \cite{deepasa2025} fixes $J{+}1$ object slots, one for noise, and marks absent
-sources by zero activation; it does not
-tie count, link and assignment to one bipartite cost. We combine order-3 input, an
-unknown count, moving sources and one bipartite cost over existence,
-trajectory and stem, then measure what that cost is worth.
+sources by zero activation. DCASE 2025 Task 4 (S5) \cite{nguyen2025s5}
+separates up to three labelled events from first-order input by tagging and
+label-queried separation; in localisation, multi-ACCDOA with ADPIT
+\cite{shimada2022multiaccdoa} assigns fixed track slots by PIT, the closest
+analogue of our $k_{\max}$-slot control. We measure what one bipartite cost over
+all three outputs is worth.
 
 \vspace{-8pt}
 \section{Method}
@@ -156,7 +160,7 @@ matched:
  + w_{\mathrm{ang}}\overline{(1-\cos\theta_{ij})}\Big] + w_{e}\mathcal{L}_{e}.
 \label{eq:loss}
 \end{equation}
-The run uses $w_{\mathrm{ang}}=2.0$, $w_e=1.0$ and an untuned
+We use $w_{\mathrm{ang}}=2.0$, $w_e=1.0$ and an untuned
 $\lambda_{\mathrm{ang}}=1.0$. % NUMBERS: V2-CFG
 
 \noindent\textbf{Training scenes.} Everything spatial is imported unchanged from
@@ -170,11 +174,11 @@ gains within \SI{\pm5}{\dB}, and random-walk trajectories at
 \SI{25}{\degree\per\second}; all \SI{4}{\second}, \SI{16}{\kHz}, third order.
 Rendering takes \SI{0.54}{\second} per scene; % NUMBERS: V2-G1-1
 training draws from a fixed set of 36\,000 scenes, and a separate fixed set of
-200, never trained on, is \emph{synthetic val}. Training uses AdamW \cite{loshchilov2019} at peak
+200, never trained on, is \emph{synthetic val}. Training runs AdamW \cite{loshchilov2019} at peak
 learning rate \num{1e-3}, batch \num{2} with \num{2}-step accumulation, for
-\num{40000} steps, the reported checkpoint the one best on synthetic val, at step
-\num{38000}, % NUMBERS: V2-CFG
-about \SI{24.5}{\hour} on one RTX 2080 Ti. % NUMBERS: V2-TRAIN-COST
+\num{40000} steps (best synthetic-val checkpoint at step
+\num{38000}), % NUMBERS: V2-CFG
+taking about \SI{24.5}{\hour} on one RTX 2080 Ti. % NUMBERS: V2-TRAIN-COST
 
 \begin{table*}[!t]
 \caption{Held-out reads. Values are per-window medians in \si{\dB} (SI-SDR on dry stems);
@@ -238,7 +242,8 @@ of the order-5 render.
 is given the true count $k$, while the model must estimate it. It is that
 chain's soft-link policy, not retuned. No external learned system matches the task (order-3 HOA, unknown
 count, stems and trajectories), so the learned controls are same-backbone cost
-ablations, one of them also read held out (Sec.~\ref{sec:results}).
+ablations; the strongest, a stem-only PIT cost with $k_{\max}$ slots, is also read
+held out (Sec.~\ref{sec:results}).
 Matching the order does not close the gap: truncating the render to order 3 for
 the chain (tuning split, exploratory) drops \texttt{classic} from \SI{4.41}{\dB}
 to \SI{2.59}{\dB} and widens the paired margin to \SI{+10.84}{\dB}
@@ -306,7 +311,7 @@ and a mask, which we do not decompose further.
 
 Table~\ref{tab:abl} reports the tuning split and synthetic val, where the
 seed spread bounds what can be said: a second seed loses \SI{2.06}{\dB}
-$[-3.53,-0.89]$ as a paired median on the same windows, % NUMBERS: V2-SEED-1
+$[-3.53,-0.89]$ paired on the same windows, % NUMBERS: V2-SEED-1
 so we do not interpret SI-SDR differences below about \SI{2}{\dB}.
 Count accuracies carry no interval; at $n=80$ we read nothing below
 \num{0.15}.
@@ -321,28 +326,28 @@ the seed spread. It loses the ranking: given the true $k$, its top $k$ by existe
 scores \SI{2.73}{\dB}, \SI{-11.53}{\dB} $[-13.06,-6.84]$ against its own oracle
 subset, which it matches in \SI{8.75}{\percent} of windows against
 \SI{76.3}{\percent} for the full model, whose ranked top $k$ costs it nothing. % NUMBERS: V2-PIT-SEL
-With exactly $k_{\max}$ slots the same cost becomes deployable. This
-$k_{\max}$-slot arm separates like the full model (\SI{13.60}{\dB} blind; paired $k_{\max}$-slot $-$ full
+With exactly $k_{\max}$ slots the same cost separates like the full model (\SI{13.60}{\dB} blind; paired $k_{\max}$-slot $-$ full
 $-0.43$ $[-0.93,+0.57]$, strict $-0.57$ $[-1.24,-0.04]$, both below the seed
 spread, taken directly rather than from Table~\ref{tab:abl} rows) but counts at
 \num{0.39} against \num{0.66} and over-counts on \SI{52.5}{\percent} of windows.
-It is the closest learned control, but it must be told $k_{\max}$.
+Stem-only PIT thus needs as many slots as $k_{\max}$, while the set cost, trained
+with the same $k_{\max}=4$, tolerates surplus queries.
 % NUMBERS: V2-R-PIT_Q4
 Read once held out under a second pre-registration on the read-A windows
-(Table~\ref{tab:main}), it matches the model (full $-$ $k_{\max}$-slot
+(Table~\ref{tab:main}), the $k_{\max}$-slot arm ties the model in separation (full $-$ $k_{\max}$-slot
 \SI{-0.18}{\dB} $[-0.59,+0.27]$, Bonferroni-corrected over the two registered
-tests). It counts at \num{0.46} against the model's \num{0.60}, a gap below our
-\num{0.15} line, over-counts more (\SI{42.5}{\percent} against
-\SI{27.5}{\percent}) and localises better (\ang{15.8} against \ang{23.1}); held
-out, the set cost saves the slot budget and over-counts less, while separation
-is equal. % NUMBERS: V2-PITQ4-TEST
+tests) and localises better (\ang{15.8} against \ang{23.1}). The registered count
+endpoint, a gap of at least \num{0.15}, failed (\num{0.60} against
+\num{0.46}), so the tuning-split count gap did not replicate; as a registered
+secondary, that arm over-counts more often (\SI{42.5}{\percent} against
+\SI{27.5}{\percent} of windows). % NUMBERS: V2-PITQ4-TEST
 Removing permutation invariance instead, query $i$ tied to reference $i$ in
 fixed order (ordered slots) and the rest of the cost intact, costs separation and direction:
 \SI{4.77}{\dB} blind, \SI{-6.87}{\dB} $[-8.82,-5.42]$ against the full model and
 \ang{52.7} angular error, \ang{32.4} worse paired, while count accuracy falls
 less far, to \num{0.49}. % NUMBERS: V2-R-SLOT_FIXED
 Permutation invariance is needed for separation and direction, and a stem-only
-cost cannot rank; counting falls in every cost ablation, so we do not attribute
+PIT with six queries cannot rank; counting falls in every cost ablation, so we do not attribute
 it to the existence term alone.
 
 Trained on no corpus stem at all (LibriSpeech only, rendered on the fly, otherwise
@@ -440,7 +445,7 @@ At $k=3$ on read A the gain falls to \SI{+3.51}{\dB}, and the estimated count is
 correct in only \SI{37}{\percent} of those 43 windows (19 over-counts to four,
 eight under-counts to two), against \SI{86}{\percent} and \SI{+8.65}{\dB} at
 $k=2$. % NUMBERS: V2-G2-TEST-1
-Read B's three-source accuracy is lower still, \SI{25}{\percent}. % NUMBERS: V2-G2-TEST-2
+Read B's three-source accuracy is \SI{25}{\percent}. % NUMBERS: V2-G2-TEST-2
 
 Over-counts look like temporal splits of one source (tuning split, exploratory;
 21 windows, 23 surplus pairs, 49 controls): surplus and partner have a temporal
@@ -462,7 +467,7 @@ four, six and eight queries over-count 19, 14 and 19 of the 43 $k{=}3$ tuning
 windows. Of the cost ablations and count levers, only a tripled existence loss weight counts slightly
 better than the full model ($k{=}3$ accuracy \num{0.63} against \num{0.53}, 12
 over-counts against 14), at \SI{-0.87}{\dB} $[-1.27,-0.03]$ paired; both shifts
-sit below our reading lines. % NUMBERS: V2-ABL-Q4, V2-A-Q8, V2-A-WEXIST3, V2-G2
+sit below the \SI{2}{\dB} and \num{0.15} lines of Sec.~\ref{sec:results}. % NUMBERS: V2-ABL-Q4, V2-A-Q8, V2-A-WEXIST3, V2-G2
 
 \emph{Limitations.} The tuning-split gain (\SI{+9.5}{\dB}) exceeds both held-out
 gains (\SI{+7.2}{\dB},
@@ -471,10 +476,10 @@ which we read as selection on the tuning split rather than a domain
 difference. All ablations but the $k_{\max}$-slot arm are
 on the tuning split, a mechanism study rather than a held-out result. Both
 reads use one frozen checkpoint, subject to the seed spread of
-Sec.~\ref{sec:results}. % NUMBERS: V2-SEED-1
-The comparison is also
+Sec.~\ref{sec:results}; % NUMBERS: V2-SEED-1
+intervals resample windows, not training seeds or productions. The comparison is also
 asymmetric: input order runs against the model, and the training data runs in
-its favour; an order-matched retrain keeps the margin within the seed spread
+its favour; an order-matched retrain stays within the seed spread
 (Sec.~\ref{sec:protocol}). % NUMBERS: V2-ORDER5
 
 \vspace{-8pt}
@@ -484,19 +489,22 @@ its favour; an order-matched retrain keeps the margin within the seed spread
 Hungarian matching over existence, trajectory and stem makes counting and
 linking consequences of one assignment; the model beats the known-count classical chain
 of \cite{paik2027v1} on two held-out reads. % NUMBERS: V2-G2-TEST-1, V2-G2-TEST-2
-A stem-only cost separates as well, held out too, but needs a slot budget to
-rank its outputs; removing permutation invariance costs separation and
-direction. The model's direction stays weaker than the classical front end,
-hence the hybrid arm. With \cite{paik2027v1}, where softening the link is
-worth \SI{+1.14}{\dB}, and the model beating the chain even given true
-trajectories, stem quality on this corpus is limited by the separator, not by
-track linking.
+A stem-only cost separates as well, held out too, but only with as many slots
+as $k_{\max}$; removing permutation invariance costs separation and
+direction. Trajectories come from the hybrid arm; counting remains a limitation. Given the \SI{+1.14}{\dB} soft-link gain of \cite{paik2027v1}
+and the model beating the chain even given true
+trajectories, the separator, more than track linking, bounds stem quality on
+this corpus.
 
 \section{Acknowledgements}
 
 This work was supported by the InnoCORE program of the Ministry of Science and
 ICT (AI Meta-Scientist, N10260110).
 
+\makeatletter
+\let\origthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\origthebibliography{#1}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatother
 \bibliographystyle{IEEEbib}
 \bibliography{refs}
 
