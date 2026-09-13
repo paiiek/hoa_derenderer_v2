@@ -70,7 +70,7 @@ number.
 
 Our concurrent submission \cite{paik2027v1}, under review at this
 venue, addresses that gap with a classical chain on the same rendered material:
-narrowband MUSIC \cite{schmidt1986} directions, a soft Cauchy IRLS link whose
+narrowband multiple signal classification (MUSIC) \cite{schmidt1986} directions, a soft Cauchy-weighted link whose
 weight mass doubles as an existence counter, and a beamformer-plus-mask
 separator conditioned on the recovered tracks. It finds that softening the link
 is worth \SI{+1.14}{\dB} in scale-invariant signal-to-distortion ratio (SI-SDR), and that a \num{14.6}\,M-parameter learned
@@ -87,7 +87,7 @@ assignment rather than separate stages.
 Our de-renderer beats \texttt{classic}, the chain of \cite{paik2027v1} given
 the true count, by \SI{+7.23}{\dB} paired median SI-SDR on the rendered
 held-out split, and passes again on a second, disjoint read. Matching the input
-order either way (tuning split) moves the margin by less than the seed spread. Two ablations locate what the
+order either way (tuning split) moves the margin by less than the seed spread given below. Two ablations locate what the
 set cost does: a stem-only cost still separates but ranks its own queries
 poorly, and tying queries to references in fixed order loses separation and
 direction. A stem-only cost with $k_{\max}$ slots, read once held out, is not
@@ -129,7 +129,7 @@ unknown and at most $k_{\max}=4$, we recover a set
 $\{(\hat{e}_i,\hat{\mathbf{u}}_i(t),\hat{s}_i(t))\}$. A \num{512}-point STFT with hop \num{256}
 (Hann, \SI{16}{\kHz}) transforms the mixture; real and imaginary parts of the 16
 channels stack into 32 planes, projected to \num{48} channels. Four TF-GridNet
-blocks \cite{wang2023tfgridnet,espnet2018} (intra- and inter-frame BLSTMs of
+blocks \cite{wang2023tfgridnet,espnet2018} (intra- and inter-frame bidirectional LSTMs of
 \num{128} units plus full-band attention) give a time--frequency embedding $z$.
 A frame summary flattens the frequency axis of $z$; six learned queries cross-attend it
 through two DETR-style pre-norm decoder layers. Each query feeds a linear existence logit, a direction MLP whose
@@ -164,7 +164,7 @@ the renderer of \cite{paik2027v1}, which encodes dry stems onto synthetic
 trajectories in a simulated room; only the stimulus changes, LibriSpeech
 train-clean-100 \cite{panayotov2015} dry stems mixed with the
 training-side stems of the evaluation corpus. Per scene, $k\sim\mathcal{U}\{1,\dots,4\}$, $T_{60}\sim\mathcal{U}[0.2,1.0]\,$s,
-$\mathrm{DRR}\sim\mathcal{U}[-5,15]\,$dB with probability \num{0.1} anechoic, a
+direct-to-reverberant ratio $\sim\mathcal{U}[-5,15]\,$dB with probability \num{0.1} anechoic, a
 shoebox room between $4\times4\times2.5$ and $10\times8\times4$\,m, per-source
 gains within \SI{\pm5}{\dB}, and random-walk trajectories at
 \SI{25}{\degree\per\second}; all \SI{4}{\second}, \SI{16}{\kHz}, third order.
@@ -181,7 +181,7 @@ about \SI{24.5}{\hour} on one RTX 2080 Ti. % NUMBERS: V2-TRAIN-COST
 $\Delta$ columns are paired medians of the row's arm $-$
 \texttt{classic} with percentile-bootstrap \SI{95}{\percent} intervals,
 $\Delta$ strict the same under strict scoring, which charges surplus outputs.
-\texttt{blind} = \texttt{model\_blind}, count from the existence head, \texttt{model\_k} = count oracle,
+\texttt{blind} = the row's arm, count from its existence head, \texttt{model\_k} = count oracle,
 \texttt{classic} is the known-count classical chain
 of \cite{paik2027v1} and \texttt{oracle\_ref} its oracle-trajectory arm; wins: windows with $\Delta>0$; n.s.: interval includes 0.}
 \label{tab:main}
@@ -198,7 +198,7 @@ Read & Subset & $n$ & \texttt{classic} & \texttt{oracle\_ref} & \texttt{blind} &
 % NUMBERS: V2-G2-TEST-1 (strict median, read A)
 % NUMBERS: V2-G2-TEST-1 (count-oracle median, read A)
 % NUMBERS: V2-G2-TEST-1 (model_blind vs oracle_ref, read A)
-\textbf{A}: original split
+\textbf{A}: held-out split
  & all          & 80 & 5.37 & 5.94 & 11.34 & \textbf{+7.23} $[+4.22,+8.73]$ & +7.24 $[+4.42,+8.64]$ & 65/80 \\
  & count oracle & 80 & 5.37 & 5.94 & 12.41$^{\dagger}$ & +7.44$^{\dagger}$ $[+4.94,+8.86]$ & & \\
  & $k_{\max}$ slots$^{\ddagger}$ & 80 & 5.37 & 5.94 & 11.50 & +8.32 $[+6.69,+9.55]$ & +8.20 $[+6.95,+10.26]$ & 69/80 \\ % NUMBERS: V2-PITQ4-TEST
@@ -236,7 +236,7 @@ of the order-5 render.
 \noindent\textbf{The baseline.} The \texttt{classic} arm is the chain of
 \cite{paik2027v1} sketched in Sec.~\ref{sec:intro}. It runs at order 5 (36 channels) in its single-pass setting and
 is given the true count $k$, while the model must estimate it. It is that
-chain's primary policy, not retuned. No external learned system matches the task (order-3 HOA, unknown
+chain's soft-link policy, not retuned. No external learned system matches the task (order-3 HOA, unknown
 count, stems and trajectories), so the learned controls are same-backbone cost
 ablations, one of them also read held out (Sec.~\ref{sec:results}).
 Matching the order does not close the gap: truncating the render to order 3 for
@@ -254,7 +254,7 @@ direction from neither. % NUMBERS: V2-ORDER5
 \SI{4}{\second} with $k\in\{2,3\}$, window seed \num{0}, equal-RMS mixing, drawn and
 scored by the classical chain's code \cite{paik2027v1}, so every comparison is
 paired per window.
-\texttt{model\_blind} takes its count from the existence head at threshold
+\texttt{model\_blind} takes its count $\hat{k}$ from the existence head at threshold
 $\tau=\num{0.5}$, with no post-processing. SI-SDR \cite{leroux2019} on dry stems is primary, as paired per-window
 differences with a percentile-bootstrap \SI{95}{\percent} interval (4000
 resamples of the paired median, i.i.d. over windows), under two conventions:
@@ -337,7 +337,7 @@ tests). It counts at \num{0.46} against the model's \num{0.60}, a gap below our
 out, the set cost saves the slot budget and over-counts less, while separation
 is equal. % NUMBERS: V2-PITQ4-TEST
 Removing permutation invariance instead, query $i$ tied to reference $i$ in
-fixed order and the rest of the cost intact, costs separation and direction:
+fixed order (ordered slots) and the rest of the cost intact, costs separation and direction:
 \SI{4.77}{\dB} blind, \SI{-6.87}{\dB} $[-8.82,-5.42]$ against the full model and
 \ang{52.7} angular error, \ang{32.4} worse paired, while count accuracy falls
 less far, to \num{0.49}. % NUMBERS: V2-R-SLOT_FIXED
