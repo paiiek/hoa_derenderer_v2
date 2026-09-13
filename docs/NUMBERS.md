@@ -37,3 +37,5 @@
 | V2-CODE-PARAM | 파라미터 수 **5.307 M**(초록 5.3 M), cfg A(`v2model/setnet.py`) — 원고 §3 주석 ID, 원장 누락분 09-13 추가(값 불변, CLAIMS.md L69) | `v2model/setnet.py` cfg A | 2026-09-13 |
 | V2-CFG | STFT 512/256, 48 ch, TF-GridNet 4블록, LSTM 128, 쿼리 6, k_max 4, AdamW lr 1e-3, batch 2×accum 2, 40 000 스텝, best @38 000; 손실 w_ang 2.0 / w_e 1.0, 비용 각도 가중 λ_ang 1.0(미튜닝) — 원장 누락분 09-13 추가(CLAIMS.md L70–71) | `runs/setA/config.json`; `v2model/train.py --w-exist` 기본값; `v2model/setnet.py pair_costs(w_ang=1.0)` | 2026-09-13 |
 | V2-TRAIN-COST | 학습 비용 2.21 s/step ≈ **24.5 h**, RTX 2080 Ti 1장 — 원장 누락분 09-13 추가(CLAIMS.md L72) | `docs/STATUS.md` 2026-08-31 | 2026-09-13 |
+
+> **정정 메모 (2026-09-13, 최종 교차 검증)** — V2-PITQ4-TEST 행의 "튜닝 분할의 −0.43 [−0.93, +0.57]도 held-out −0.18로 재현" 서술은 부호 규약이 다른 두 수를 나란히 놓았다: 튜닝 −0.43은 `ablate_B_report.py`의 pit_q4 − setA(full 약간 우세), held-out −0.18은 setA − pit_q4(pit_q4 약간 우세). 결론(분리 구분 안 됨)은 같지만 방향은 반대이며, 원고는 두 차이를 각각 "$k_{\max}$-slot − full"과 "full − $k_{\max}$-slot"으로 올바르게 표기한다. 또 이 행과 `PITQ4_TEST_prereg.md`의 "사용자 승인 03:50"은 표기 오류이고, git 순서는 사전등록 커밋 eb7df21(09-11 03:15:22) → 평가 출력(03:21:17)이다. 수치는 바뀌지 않았다.
