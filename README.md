@@ -1,7 +1,7 @@
-# Separating an Unknown Number of Moving Sources from Higher-Order Ambisonics by Set Prediction
+# What One Assignment Buys: Separating Moving Sources from Higher-Order Ambisonics without a Count or Link Stage
 
 Companion code for the ICASSP 2027 submission
-**"Separating an Unknown Number of Moving Sources from Higher-Order Ambisonics by Set Prediction."**
+**"What One Assignment Buys: Separating Moving Sources from Higher-Order Ambisonics without a Count or Link Stage."**
 
 Seungryeol Paik<sup>1,2</sup>
 <sup>1</sup> KAIST InnoCORE AI Meta-Scientist, Korea Advanced Institute of Science and Technology (KAIST)
@@ -136,7 +136,7 @@ because the delivered corpus carries no talker identity labels.
 ```bibtex
 @inproceedings{paik2027setderender,
   author    = {Seungryeol Paik},
-  title     = {Separating an Unknown Number of Moving Sources from Higher-Order Ambisonics by Set Prediction},
+  title     = {What One Assignment Buys: Separating Moving Sources from Higher-Order Ambisonics without a Count or Link Stage},
   year      = {2026},
   note      = {Submitted to ICASSP 2027}
 }
