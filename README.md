@@ -1,4 +1,4 @@
-# What One Assignment Buys: Separating Moving Sources from Higher-Order Ambisonics without a Count or Link Stage
+# Separating Moving Sources from Higher-Order Ambisonics without a Count or Link Stage
 
 Companion code for a paper submitted to ICASSP 2027.
 
