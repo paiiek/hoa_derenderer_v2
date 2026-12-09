@@ -135,8 +135,7 @@ Each held-out read was performed exactly once under a rule committed beforehand.
 pre-registrations are `docs/A_count_prereg.md`, `docs/B_ablation_prereg.md`,
 `docs/D_respat_prereg.md`, `docs/E_deepasa_prereg.md`, `docs/S_seed_prereg.md`. `docs/NUMBERS.md` is
 the numeric ledger: every paper number carries an identifier that also appears as a `% NUMBERS:`
-comment in `main.tex` and a row in `paper/icassp/CLAIMS.md`. `docs/REVIEW_STATUS.md` tracks six
-review rounds; the round ledgers are `paper/icassp/REVIEW_*.md` and `paper/icassp/gpt_v2.md`.
+comment in `main.tex` and a row in `paper/icassp/CLAIMS.md`.
 
 One correction of record, kept visible: the set-cost reading is "permutation invariance carries
 separation and direction, the content of the cost sets the ranking and with it the count; counting
